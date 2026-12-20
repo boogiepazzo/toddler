@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8FD8FF">
+<title>Tiny Talk – letters, numbers, colours &amp; animals</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%A5%3C/text%3E%3C/svg%3E">
+<!-- One-time online dependencies (cached by the browser; the app still works offline with system fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Color+Emoji&display=swap">
+<style>
+:root{
+  --ink:#1B1F3B; --paper:#FFFFFF; --cream:#FFF9E8;
+  --red:#FF4D4F; --blue:#2F7BFF; --green:#1FB25A; --yellow:#FFC81A; --purple:#8E5CF7; --orange:#FF8A1F; --pink:#FF6FB5; --teal:#14C3C3;
+  --r:28px; --bw:5px; --lift:8px;
+  --ui-font:"Fredoka","Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --glyph-font:"Andika","Fredoka","Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;
+  --emoji-font:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--ui-font); color:var(--ink); overflow:hidden;
+  background:linear-gradient(180deg,#8FD8FF 0%,#C4EEFF 45%,#FFF2B3 100%);
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.emoji{font-family:var(--emoji-font);line-height:1}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+
+/* ---------- top bar ---------- */
+#topbar{display:flex;align-items:center;gap:clamp(6px,1.4vw,14px);padding:10px clamp(8px,2vw,18px);padding-top:max(10px,env(safe-area-inset-top));flex:0 0 auto}
+.round{width:clamp(56px,9vmin,72px);height:clamp(56px,9vmin,72px);border-radius:50%;border:var(--bw) solid var(--ink);background:#fff;box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;padding:0;font-size:clamp(26px,4.6vmin,36px);transition:transform .08s,box-shadow .08s;flex:0 0 auto}
+.round:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.round svg{width:58%;height:58%}
+.round[hidden]{display:none}
+#stars{display:flex;align-items:center;gap:6px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;padding:4px 16px 4px 10px;font-weight:700;font-size:clamp(22px,4vmin,32px);box-shadow:0 6px 0 var(--ink)}
+#stars .emoji{font-size:1.15em}
+#stars.bump{animation:bump .5s}
+.spacer{flex:1}
+#flags{display:flex;gap:clamp(6px,1.4vw,14px)}
+.flag{width:clamp(56px,9vmin,72px);height:clamp(56px,9vmin,72px);border-radius:50%;border:var(--bw) solid var(--ink);padding:0;overflow:hidden;background:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .08s;position:relative}
+.flag svg{width:100%;height:100%;display:block}
+.flag.on{transform:scale(1.14);box-shadow:0 0 0 5px var(--yellow),0 6px 0 5px var(--ink)}
+.flag:active{transform:translateY(4px) scale(1.05)}
+#btnAdmin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(27,31,59,.35);background:rgba(255,255,255,.55);display:grid;place-items:center;font-size:20px;padding:0;position:relative;opacity:.75}
+#btnAdmin::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p,0)*1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+
+main{flex:1;position:relative;min-height:0}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:clamp(8px,2vw,22px);padding-bottom:max(clamp(8px,2vw,22px),env(safe-area-inset-bottom));overflow:hidden;overflow:clip}
+.screen.active{display:flex;animation:screenIn .35s ease-out}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* chunky toy buttons */
+.chunky{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:0 var(--lift) 0 var(--ink);transition:transform .08s,box-shadow .08s;position:relative}
+.chunky:active,.chunky.pressed{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+
+/* ---------- splash ---------- */
+#scr-splash{align-items:center;justify-content:center;gap:clamp(16px,4vmin,40px);text-align:center}
+.logo{font-size:clamp(48px,12vmin,120px);font-weight:700;letter-spacing:1px;line-height:1;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink)}
+.logo span:nth-child(1){color:var(--red)}.logo span:nth-child(2){color:var(--yellow)}.logo span:nth-child(3){color:var(--green)}.logo span:nth-child(4){color:var(--blue)}
+.parade{font-size:clamp(40px,10vmin,96px);display:flex;gap:clamp(6px,2vmin,20px)}
+.parade span{display:inline-block;animation:hop 1.4s ease-in-out infinite}
+.parade span:nth-child(2){animation-delay:.15s}.parade span:nth-child(3){animation-delay:.3s}.parade span:nth-child(4){animation-delay:.45s}.parade span:nth-child(5){animation-delay:.6s}
+#btnStart{width:clamp(140px,30vmin,240px);height:clamp(140px,30vmin,240px);border-radius:50%;background:var(--green);border:var(--bw) solid var(--ink);box-shadow:0 10px 0 var(--ink);display:grid;place-items:center;animation:pulse 1.6s ease-in-out infinite}
+#btnStart svg{width:50%;height:50%;margin-left:8%}
+#btnStart:active{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+
+/* ---------- tiles (home + categories) ---------- */
+.tiles{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:clamp(12px,3vmin,30px);min-height:0}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;min-height:0;overflow:hidden}
+.tile .big{font-size:clamp(54px,15vmin,150px);line-height:1}
+.tile .lbl{font-size:clamp(18px,3.4vmin,32px);font-weight:700;text-align:center}
+.tile.c-red{background:#FF7A7C}.tile.c-green{background:#53D18A}.tile.c-blue{background:#6EA6FF}.tile.c-yellow{background:#FFD95A}.tile.c-purple{background:#B595FF}.tile.c-orange{background:#FFAE5E}
+.tile.c-rainbow{background:linear-gradient(135deg,#FF7A7C,#FFD95A,#53D18A,#6EA6FF,#B595FF)}
+.abc{font-family:var(--glyph-font);font-weight:700;font-size:clamp(54px,14vmin,140px);line-height:1;letter-spacing:-2px}
+.abc b:nth-child(1){color:var(--red)}.abc b:nth-child(2){color:var(--yellow)}.abc b:nth-child(3){color:var(--blue)}
+.abc b{-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.mode-badge{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:clamp(8px,2vmin,18px);font-weight:700;font-size:clamp(20px,3.6vmin,32px)}
+.mode-badge .emoji{font-size:1.6em}
+body.nolabels .lbl,body.nolabels .label,body.nolabels .mode-badge span:last-child,body.nolabels .ptext{display:none}
+
+/* ---------- explore grid & item visuals ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(112px,19vmin,180px),1fr));gap:clamp(10px,2.2vmin,22px);padding:4px 4px 30px}
+.card{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;overflow:hidden;--lift:7px;container-type:inline-size}
+.card .glyph{font-size:46cqw!important}.card .lower{font-size:21cqw!important}.card .big-emoji{font-size:52cqw!important}.card .mini{font-size:20cqw!important}
+.glyph{font-family:var(--glyph-font);font-weight:700;line-height:1;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.card .glyph{font-size:clamp(54px,11vmin,104px)}
+.card .lower{font-family:var(--glyph-font);font-weight:700;font-size:.42em;opacity:.85;margin-left:4px}
+.card .gl{display:flex;align-items:baseline}
+.card .mini{position:absolute;right:8px;top:6px;font-size:clamp(22px,4vmin,36px)}
+.card .big-emoji{font-size:clamp(56px,11.5vmin,110px)}
+.card .label,.choice .label{font-size:clamp(14px,2.4vmin,22px);font-weight:600;margin-top:4px;text-align:center;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:6px;width:68%}
+.dots i{display:block;width:calc(20% - 3px);aspect-ratio:1;border-radius:50%;background:var(--c,#FF4D4F);border:2px solid var(--ink)}
+.dots i.ten{background:#2F7BFF}
+.dots.many{width:86%;gap:2px}
+.dots.many i{width:calc(10% - 2px);border-width:1px}
+.blob{width:72%;aspect-ratio:1;border:var(--bw) solid var(--ink);background:var(--c);border-radius:46% 54% 52% 48%/55% 45% 55% 45%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),inset 10px 10px 0 rgba(255,255,255,.35)}
+.blob.gold{background:linear-gradient(135deg,#FFF1A6 0%,#E5B522 40%,#B8860B 70%,#FFE27A 100%)}
+.blob.silver{background:linear-gradient(135deg,#FFFFFF 0%,#C9CDD6 40%,#8F96A3 70%,#EEF0F4 100%)}
+.card.boing,.choice.boing{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
+.card.wiggle .big-emoji{animation:wiggle .7s ease-in-out}
+
+/* ---------- quiz ---------- */
+#scr-quiz{align-items:center;gap:clamp(10px,2.5vmin,26px)}
+.prompt{display:flex;align-items:center;gap:16px;padding:10px 26px 10px 12px;border-radius:999px;max-width:100%}
+.prompt .speak{width:clamp(70px,12vmin,104px);height:clamp(70px,12vmin,104px);border-radius:50%;background:var(--yellow);border:var(--bw) solid var(--ink);display:grid;place-items:center;flex:0 0 auto}
+.prompt .speak svg{width:60%;height:60%}
+.prompt .ptext{font-size:clamp(18px,3.4vmin,30px);font-weight:700}
+.prompt.talking .speak{animation:pulse .9s ease-in-out infinite}
+.choices{flex:1;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);grid-template-rows:repeat(var(--rows,1),minmax(0,1fr));gap:clamp(12px,3vmin,34px);align-items:center;justify-items:center;min-height:0;container-type:size}
+.choice{aspect-ratio:1/1;width:100%;width:min(100%,calc(100cqh / var(--rows,1) - 18px));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;--lift:10px;container-type:inline-size;padding:4px}
+.choice .glyph{font-size:clamp(70px,18vmin,190px);font-size:52cqw}
+.choice .big-emoji{font-size:clamp(70px,18vmin,180px);font-size:60cqw}
+.choice .dots{width:62%}.choice .dots.many{width:86%}
+.choice .blob{width:70%}
+.choice.correct{background:#C9F7D9;animation:winner .8s cubic-bezier(.3,1.6,.5,1)}
+.choice.wrong{opacity:.4;animation:nope .5s ease-in-out;pointer-events:none}
+.progress-stars{display:flex;gap:clamp(4px,1vmin,10px);font-size:clamp(24px,5vmin,44px)}
+.progress-stars span{filter:grayscale(1) opacity(.35);transition:filter .3s,transform .3s}
+.progress-stars span.on{filter:none;transform:scale(1.15)}
+
+/* ---------- drawing screens ---------- */
+.draw-wrap{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:clamp(8px,1.8vmin,16px);min-height:0}
+.draw-head{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vmin,18px)}
+.target{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 8px;border-radius:999px;min-width:0}
+.target .speak{width:clamp(58px,9vmin,80px);height:clamp(58px,9vmin,80px);border-radius:50%;background:var(--yellow);border:4px solid var(--ink);display:grid;place-items:center;flex:0 0 auto}
+.target .speak svg{width:60%;height:60%}
+.target .tv{font-size:clamp(40px,8vmin,72px);line-height:1;display:flex;align-items:center;gap:8px}
+.target .tv .glyph{-webkit-text-stroke:2px var(--ink)}
+.target .ptext{font-size:clamp(16px,2.8vmin,24px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.target.talking .speak{animation:pulse .9s ease-in-out infinite}
+.nav-btn{background:var(--blue);color:#fff}
+.nav-btn.next.ready{animation:pulse 1s ease-in-out infinite;background:var(--green)}
+.board{position:relative;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);overflow:hidden;min-height:0;touch-action:none;box-shadow:0 8px 0 var(--ink)}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.board .ink{transition:opacity .6s}
+.board.faded .ink{opacity:.3}
+.board.win{animation:boardWin .7s cubic-bezier(.3,1.6,.5,1)}
+.board .meter{position:absolute;left:14px;right:14px;bottom:12px;height:14px;border-radius:99px;background:rgba(27,31,59,.1);overflow:hidden;pointer-events:none}
+.board .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF4D4F,#FFC81A,#1FB25A,#2F7BFF,#8E5CF7);border-radius:99px;transition:width .2s}
+.palette{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(8px,1.6vmin,14px);align-content:center;justify-items:center;align-items:center}
+.palette .sep,.palette .trash{grid-column:1/-1}
+.swatch{width:clamp(50px,8.4vmin,72px);height:clamp(50px,8.4vmin,72px);border-radius:50%;border:var(--bw) solid var(--ink);background:var(--c);box-shadow:0 5px 0 var(--ink);padding:0;transition:transform .12s}
+.swatch.rainbow{background:conic-gradient(#FF4D4F,#FFC81A,#1FB25A,#14C3C3,#2F7BFF,#8E5CF7,#FF4D4F)}
+.swatch.on{transform:scale(1.18);box-shadow:0 0 0 5px #fff,0 0 0 9px var(--ink)}
+.tool{width:clamp(58px,9.6vmin,84px);height:clamp(58px,9.6vmin,84px);border-radius:22px;border:var(--bw) solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;font-size:clamp(32px,5.6vmin,46px);padding:0;transition:transform .08s,box-shadow .08s}
+.tool:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.tool.trash{background:#FFB3B3}
+.tool.check{background:var(--green)}
+.tool.check svg{width:62%;height:62%}
+.tool.hint{background:#FFF0A6}
+.sep{width:80%;height:4px;border-radius:4px;background:rgba(27,31,59,.15)}
+
+/* ---------- overlays & effects ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.bubble{position:fixed;z-index:40;pointer-events:none;background:#fff;border:var(--bw) solid var(--ink);border-radius:26px;padding:8px 20px;font-weight:700;font-size:clamp(22px,4.4vmin,40px);box-shadow:0 6px 0 var(--ink);transform:translate(-50%,-100%);white-space:nowrap;animation:bubbleIn .35s cubic-bezier(.3,1.6,.5,1)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-17px;width:22px;height:22px;background:#fff;border-right:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.bubble.out{animation:bubbleOut .3s forwards}
+.bubble.below{transform:translate(-50%,0);animation-name:bubbleInBelow}
+.bubble.below::after{bottom:auto;top:-17px;transform:translateX(-50%) rotate(225deg)}
+.bubble.below.out{animation:fadeOut .3s forwards}
+@keyframes bubbleInBelow{from{opacity:0;transform:translate(-50%,-20%) scale(.6)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes fadeOut{to{opacity:0}}
+.splash{position:fixed;z-index:30;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:splash .9s ease-out forwards}
+.flystar{position:fixed;z-index:60;font-size:64px;pointer-events:none;transition:transform .9s cubic-bezier(.5,-.3,.6,1),opacity .9s;font-family:var(--emoji-font)}
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(27,31,59,.45);display:grid;place-items:center;animation:fadeIn .3s}
+.overlay[hidden]{display:none}
+.trophy{background:#fff;border:var(--bw) solid var(--ink);border-radius:40px;box-shadow:0 12px 0 var(--ink);padding:clamp(20px,5vmin,50px);text-align:center;animation:winner .9s cubic-bezier(.3,1.6,.5,1)}
+.trophy .emoji{font-size:clamp(110px,30vmin,260px);display:block;animation:hop 1.2s ease-in-out infinite}
+.trophy .row10{font-size:clamp(22px,4.5vmin,40px);margin-top:10px}
+
+/* ---------- admin & login ---------- */
+.modal-card{background:#fff;border:var(--bw) solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink);padding:24px 28px;width:min(92vw,440px);display:flex;flex-direction:column;gap:14px;font-size:18px}
+.modal-card h2{margin:0 0 4px;font-size:26px}
+.modal-card.shake{animation:nope .45s}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600}
+input,select,textarea{font:inherit;font-size:17px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;min-width:0}
+textarea{resize:vertical;min-height:58px;font-size:15px}
+input[type=range]{padding:0;border:0;accent-color:var(--blue)}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--blue);flex:0 0 auto}
+.btn{font-weight:700;font-size:17px;padding:10px 18px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--green);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.danger{background:#FFB3B3}
+.btn:disabled{opacity:.5;pointer-events:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.err{color:#C62828;font-weight:700;min-height:1.2em}
+#scr-admin{padding:0}
+#scr-admin .scroll{flex:1;padding:clamp(10px,2.5vw,28px)}
+.admin{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:18px;-webkit-user-select:text;user-select:text;padding-bottom:40px}
+.admin h1{margin:0;font-size:clamp(26px,4vw,36px)}
+.admin fieldset{border:4px solid var(--ink);border-radius:24px;background:rgba(255,255,255,.92);padding:16px 20px 20px;margin:0;display:flex;flex-direction:column;gap:12px;font-size:17px}
+.admin legend{font-weight:700;font-size:21px;padding:0 8px;background:#fff;border-radius:10px}
+.admin label.opt{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.admin .hint{margin:0;font-size:15px;opacity:.8;line-height:1.4}
+.admin .langrow{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center}
+.admin .langrow .fl{width:42px;height:42px;border-radius:50%;overflow:hidden;border:3px solid var(--ink)}
+.admin .langrow .fl svg{width:100%;height:100%;display:block}
+.admin .langcard{border:3px dashed rgba(27,31,59,.3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.admin .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.admin .grid2{grid-template-columns:1fr}}
+.admin .status{font-size:15px;padding:8px 12px;border-radius:12px;background:#F1F4FF;line-height:1.4;word-break:break-word}
+.admin .status.bad{background:#FFE3E3}
+.admin .status.good{background:#DDF8E7}
+.admin progress{width:100%;height:18px}
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg label{padding:8px 14px;font-weight:700;cursor:pointer;border-right:3px solid var(--ink);display:flex;gap:6px;align-items:center}
+.seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--yellow)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:600;z-index:80;max-width:90vw;animation:bubbleIn .3s}
+
+/* ---------- responsive ---------- */
+@media (orientation:portrait){
+  .draw-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  .palette{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .sep{width:4px;height:44px}
+  .tiles.three{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .choices{gap:10px}
+  #topbar{gap:6px;padding-left:8px;padding-right:8px}
+  .round,.flag{width:46px;height:46px;font-size:24px;--bw:4px}
+  #flags{gap:6px}
+  #btnAdmin{width:34px;height:34px;font-size:16px}
+  #stars{padding:2px 10px 2px 6px;font-size:20px;--bw:4px}
+  .target .ptext{display:none}
+}
+@media (max-height:520px){
+  .tile .lbl{display:none}
+  #topbar{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:4px}
+  .round,.flag{width:46px;height:46px;font-size:24px}
+  #btnAdmin{width:34px;height:34px;font-size:16px}
+  #stars{font-size:20px}
+  .progress-stars{display:none}
+  .prompt{padding:4px 18px 4px 6px}.prompt .speak{width:52px;height:52px}
+  .target{padding:3px 14px 3px 4px}.target .speak{width:46px;height:46px}.target .tv{font-size:34px}
+  .palette{grid-template-columns:repeat(3,auto);gap:8px}
+  .palette .trash{grid-column:auto}
+  .swatch{width:44px;height:44px}.tool{width:50px;height:50px;font-size:26px;border-radius:16px}
+}
+
+/* ---------- animations ---------- */
+@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22%)}60%{transform:translateY(0)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.14,.9)}55%{transform:scale(.94,1.1)}80%{transform:scale(1.04,.98)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes winner{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-4deg)}65%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
+@keyframes nope{0%,100%{transform:translateX(0)}20%{transform:translateX(-14px) translateY(-6px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px) translateY(-3px)}80%{transform:translateX(5px)}}
+@keyframes boardWin{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes bubbleIn{from{opacity:0;transform:translate(-50%,-70%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+@keyframes bubbleOut{to{opacity:0;transform:translate(-50%,-130%) scale(.8)}}
+@keyframes splash{0%{transform:translate(-50%,-50%) scale(0);opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+body.calm *{animation-duration:.01s!important;animation-iteration-count:1!important}
+@media (prefers-reduced-motion:reduce){.parade span,#btnStart{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button class="round" id="btnHome" aria-label="Home" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2" fill="none" stroke="#1B1F3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h13V10" fill="#FF8A1F" stroke="#1B1F3B" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" fill="#fff" stroke="#1B1F3B" stroke-width="2.2"/></svg>
+    </button>
+    <button class="round" id="btnBack" aria-label="Back" hidden>
+      <svg viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8" fill="none" stroke="#1B1F3B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="stars" aria-label="Stars"><span class="emoji">⭐</span><span id="starCount">0</span></div>
+    <div class="spacer"></div>
+    <div id="flags" role="group" aria-label="Language">
+      <button class="flag" data-lang="en" aria-label="British English">
+        <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="ukS"><path d="M0,0v30h60v-30z"/></clipPath><clipPath id="ukT"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+      </button>
+      <button class="flag" data-lang="es" aria-label="Español (España)">
+        <svg viewBox="0 0 60 60" preserveAspectRatio="none"><rect width="60" height="60" fill="#C60B1E"/><rect y="15" width="60" height="30" fill="#FFC400"/></svg>
+      </button>
+      <button class="flag" data-lang="de" aria-label="Deutsch">
+        <svg viewBox="0 0 60 60" preserveAspectRatio="none"><rect width="60" height="20" fill="#000"/><rect y="20" width="60" height="20" fill="#DD0000"/><rect y="40" width="60" height="20" fill="#FFCE00"/></svg>
+      </button>
+    </div>
+    <button id="btnAdmin" aria-label="Grown-ups: press and hold for 2 seconds" title="Grown-ups: press and hold for 2 seconds">⚙️</button>
+  </header>
+
+  <main>
+    <!-- Splash: one tap unlocks audio on every browser -->
+    <section class="screen active" id="scr-splash">
+      <div class="logo" aria-label="Tiny Talk"><span>T</span><span>i</span><span>n</span><span>y</span> Talk</div>
+      <div class="parade emoji" aria-hidden="true"><span>🐶</span><span>🦆</span><span>🦁</span><span>🐮</span><span>🐸</span></div>
+      <button id="btnStart" aria-label="Play">
+        <svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z" fill="#fff" stroke="#1B1F3B" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <!-- Home: the four learning modes -->
+    <section class="screen" id="scr-home">
+      <div class="tiles" id="modeTiles"></div>
+    </section>
+
+    <!-- Category picker -->
+    <section class="screen" id="scr-cats">
+      <div class="mode-badge" id="catBadge"></div>
+      <div class="tiles" id="catTiles"></div>
+    </section>
+
+    <!-- 1. Listen & Explore -->
+    <section class="screen" id="scr-explore">
+      <div class="scroll" style="flex:1"><div class="grid" id="exploreGrid"></div></div>
+    </section>
+
+    <!-- 2. Listen & Select (quiz) -->
+    <section class="screen" id="scr-quiz">
+      <button class="prompt chunky" id="quizPrompt" aria-label="Say it again">
+        <span class="speak"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff" stroke="#1B1F3B" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1B1F3B" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="ptext" id="quizText"></span>
+      </button>
+      <div class="choices" id="quizChoices"></div>
+      <div class="progress-stars emoji" id="quizStars" aria-hidden="true"></div>
+    </section>
+
+    <!-- 3. Guided tracing  &  4. Writing & recognition (same board, different rules) -->
+    <section class="screen" id="scr-draw">
+      <div class="draw-wrap">
+        <div class="draw-head">
+          <button class="round nav-btn prev" id="drawPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="target chunky" id="drawTarget" aria-label="Say it again">
+            <span class="speak"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff" stroke="#1B1F3B" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1B1F3B" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <span class="tv" id="drawTv"></span>
+            <span class="ptext" id="drawText"></span>
+          </button>
+          <button class="round nav-btn next" id="drawNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="board" id="board">
+          <canvas class="guide"></canvas>
+          <canvas class="ink"></canvas>
+          <canvas class="top"></canvas>
+          <div class="meter" id="meter"><i></i></div>
+        </div>
+        <div class="palette" id="palette"></div>
+      </div>
+    </section>
+
+    <!-- Grown-ups' configuration (locked) -->
+    <section class="screen" id="scr-admin">
+      <div class="scroll">
+        <div class="admin">
+          <div class="row" style="justify-content:space-between">
+            <h1>🔧 Grown-ups' settings</h1>
+            <button class="btn primary" id="adminLock">🔒 Lock &amp; play</button>
+          </div>
+
+          <fieldset>
+            <legend>🔊 Voice engine</legend>
+            <label class="opt"><input type="radio" name="engine" value="device"><span><b>Built-in device voices</b> – works offline using the voices already in macOS, Windows, iPadOS / iOS, Android or ChromeOS (Web Speech API). Nothing to install.</span></label>
+            <label class="opt"><input type="radio" name="engine" value="openrouter"><span><b>OpenRouter AI voices</b> – natural voices from OpenRouter speech models (free models available, API key needed, online). Clips are saved on this device so each phrase is only downloaded once. If a request fails or is slow the app quietly uses the device voice instead.</span></label>
+          </fieldset>
+
+          <fieldset id="fsDevice">
+            <legend>💻 Device voices (offline)</legend>
+            <p class="hint">Pick a voice for each language. Voices marked “offline” are installed on this computer or tablet. Microsoft Edge also offers high quality “Online (Natural)” voices with no setup. If a language has no voice, use OpenRouter or Edge.</p>
+            <label class="opt"><input type="checkbox" id="dvOffline"><span>Only list offline voices</span></label>
+            <div id="dvRows" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="grid2">
+              <label class="field">Speaking speed <span><input type="range" id="dvRate" min="0.5" max="1.3" step="0.05"> <b id="dvRateV"></b></span></label>
+              <label class="field">Voice pitch <span><input type="range" id="dvPitch" min="0.6" max="1.8" step="0.05"> <b id="dvPitchV"></b></span></label>
+            </div>
+            <div class="status" id="dvStatus"></div>
+          </fieldset>
+
+          <fieldset id="fsOR">
+            <legend>🤖 OpenRouter AI voices (online)</legend>
+            <p class="hint">1) Create a key at openrouter.ai → Keys. 2) Paste it here. 3) Press “Find free voice models”. Free models have daily and per-minute limits (roughly 20 requests a minute; the daily allowance depends on your account), which is why every clip is saved after its first use. The key is stored only in this browser.</p>
+            <label class="field">API key
+              <span class="row"><input type="password" id="orKey" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…" style="flex:1"><button class="btn" id="orKeyShow" type="button">👁 Show</button></span>
+            </label>
+            <div class="row">
+              <button class="btn blue" id="orLoad" type="button">🔎 Find free voice models</button>
+              <label class="opt" style="align-items:center"><input type="checkbox" id="orPaid"><span>also list paid models</span></label>
+            </div>
+            <div class="grid2">
+              <label class="field">Voice model <select id="orModel"></select></label>
+              <label class="field">…or type a model id <input id="orModelCustom" spellcheck="false" placeholder="e.g. fish-audio/s3-pro:free"></label>
+            </div>
+            <div class="status" id="orModelInfo">No model chosen yet.</div>
+            <div id="orLangs" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="grid2">
+              <label class="field">Speaking speed <span><input type="range" id="orSpeed" min="0.5" max="1.5" step="0.05"> <b id="orSpeedV"></b></span></label>
+              <label class="field">Wait for AI voice before using device voice (seconds) <input type="number" id="orTimeout" min="2" max="30" step="1"></label>
+              <label class="field">Raw PCM sample rate (Hz, only for PCM-only models) <input type="number" id="orPcmRate" min="8000" max="48000" step="1000"></label>
+            </div>
+            <div class="row"><span>Saved voice clips on this device: <b id="orCount">0</b></span><button class="btn danger" id="orClear" type="button">🗑 Delete saved clips</button></div>
+            <div class="langcard">
+              <b>Download clips ahead of time (optional)</b>
+              <div class="row">
+                <select id="orPreScope">
+                  <option value="core">Current language – letters, numbers, colours &amp; praise</option>
+                  <option value="all">Current language – everything (incl. 100+ animals)</option>
+                </select>
+                <button class="btn blue" id="orPre" type="button">⬇ Start</button>
+                <button class="btn" id="orPreStop" type="button" disabled>⏹ Stop</button>
+              </div>
+              <progress id="orPreProg" value="0" max="1"></progress>
+              <span class="hint" id="orPreMsg">Downloads one clip every few seconds to respect free-model limits.</span>
+            </div>
+            <div class="status" id="orStatus">No requests yet.</div>
+          </fieldset>
+
+          <fieldset>
+            <legend>🧸 Learning &amp; play</legend>
+            <div class="grid2">
+              <div class="field">Tracing – how much must be covered
+                <div class="seg" id="segTrace"><label><input type="radio" name="trace" value="easy">Easy</label><label><input type="radio" name="trace" value="normal">Normal</label><label><input type="radio" name="trace" value="tricky">Tricky</label></div>
+              </div>
+              <div class="field">Writing – how strict the shape check is
+                <div class="seg" id="segWrite"><label><input type="radio" name="write" value="easy">Easy</label><label><input type="radio" name="write" value="normal">Normal</label><label><input type="radio" name="write" value="tricky">Tricky</label></div>
+              </div>
+              <div class="field">Quiz – number of pictures
+                <div class="seg" id="segChoices"><label><input type="radio" name="choices" value="2">2</label><label><input type="radio" name="choices" value="3">3</label><label><input type="radio" name="choices" value="4">4</label></div>
+              </div>
+              <div class="field">Quiz – animals used
+                <div class="seg" id="segAnimals"><label><input type="radio" name="animals" value="popular">50 favourites</label><label><input type="radio" name="animals" value="all">All</label></div>
+              </div>
+              <label class="field">Sound effects volume <input type="range" id="sfxVol" min="0" max="1" step="0.05"></label>
+            </div>
+            <label class="opt"><input type="checkbox" id="optLabels"><span>Show small word labels (for grown-ups reading along)</span></label>
+            <label class="opt"><input type="checkbox" id="optCalm"><span>Calm mode (less motion and fewer confetti)</span></label>
+            <div class="row"><button class="btn danger" id="resetStars" type="button">⭐ Reset stars</button></div>
+          </fieldset>
+          <p class="hint">Tiny Talk runs entirely in this browser. Settings and voice clips are kept in this browser's storage.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<canvas id="fx"></canvas>
+
+<div class="overlay" id="loginOverlay" hidden>
+  <form class="modal-card" id="loginForm" autocomplete="off">
+    <h2>🔒 Grown-ups only</h2>
+    <label class="field">Username <input id="loginUser" autocapitalize="off" spellcheck="false"></label>
+    <label class="field">Password <input id="loginPass" type="password"></label>
+    <div class="err" id="loginErr"></div>
+    <div class="row end"><button class="btn" type="button" id="loginCancel">Cancel</button><button class="btn primary" type="submit">Unlock</button></div>
+  </form>
+</div>
+
+<div class="overlay" id="trophyOverlay" hidden>
+  <div class="trophy"><span class="emoji">🏆</span><div class="row10 emoji">⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐</div></div>
+</div>
+<script>
+'use strict';
+/* =====================================================================
+   Tiny Talk – a toddler app for letters, numbers, colours and animals
+   in British English (en-GB), Spanish (es-ES) and German (de-DE).
+   Everything runs in the browser: no build step, no server, no install.
+   ===================================================================== */
+
+/* ---------------------------- LANGUAGES ---------------------------- */
+const LANGS = {
+  en: {
+    code: 'en-GB', name: 'English',
+    hello: "Hello! Let's play!",
+    modes: { explore: 'Listen and explore', quiz: 'Listen and pick', trace: 'Tracing', write: 'Drawing and writing' },
+    cats: { letters: 'Letters', numbers: 'Numbers', colours: 'Colours', animals: 'Animals' },
+    praise: ['Well done!', 'Brilliant!', 'Super!', 'Hooray!', 'Fantastic!', 'Clever you!', 'Lovely!'],
+    again: ['Oops! Try again!', 'Almost! Have another go!', 'Try again!'],
+    trace: 'Trace the dots with your finger!',
+    write: 'Can you draw this?',
+    trophy: 'Amazing! Ten stars!',
+    quiz: {
+      letters: it => `Where is the letter ${it.say}?`,
+      numbers: it => `Where is number ${it.say}?`,
+      colours: it => `Which one is ${it.say}?`,
+      animals: it => `Where is the ${it.full}?`,
+    },
+  },
+  es: {
+    code: 'es-ES', name: 'Español',
+    hello: '¡Hola! ¡Vamos a jugar!',
+    modes: { explore: 'Escucha y explora', quiz: 'Escucha y elige', trace: 'Repasa', write: 'Dibuja y escribe' },
+    cats: { letters: 'Letras', numbers: 'Números', colours: 'Colores', animals: 'Animales' },
+    praise: ['¡Muy bien!', '¡Genial!', '¡Bravo!', '¡Fantástico!', '¡Estupendo!', '¡Así se hace!', '¡Qué bien!'],
+    again: ['¡Uy! Inténtalo otra vez.', '¡Casi! Prueba otra vez.', '¡Otra vez!'],
+    trace: '¡Sigue los puntos con el dedo!',
+    write: '¿Puedes dibujar esto?',
+    trophy: '¡Increíble! ¡Diez estrellas!',
+    quiz: {
+      letters: it => `¿Dónde está la letra ${it.say}?`,
+      numbers: it => `¿Dónde está el número ${it.say}?`,
+      colours: it => `¿Dónde está el color ${it.say}?`,
+      animals: it => `¿Dónde está ${it.full}?`,
+    },
+  },
+  de: {
+    code: 'de-DE', name: 'Deutsch',
+    hello: 'Hallo! Lass uns spielen!',
+    modes: { explore: 'Hören und entdecken', quiz: 'Hören und wählen', trace: 'Nachspuren', write: 'Malen und schreiben' },
+    cats: { letters: 'Buchstaben', numbers: 'Zahlen', colours: 'Farben', animals: 'Tiere' },
+    praise: ['Super gemacht!', 'Toll!', 'Prima!', 'Klasse!', 'Wunderbar!', 'Juhu!', 'Spitze!'],
+    again: ['Hoppla! Versuch es nochmal!', 'Fast! Nochmal!', 'Probier es nochmal!'],
+    trace: 'Fahr die Punkte mit dem Finger nach!',
+    write: 'Kannst du das malen?',
+    trophy: 'Wahnsinn! Zehn Sterne!',
+    quiz: {
+      letters: it => `Wo ist der Buchstabe ${it.say}?`,
+      numbers: it => `Wo ist die Zahl ${it.say}?`,
+      colours: it => `Wo ist die Farbe ${it.say}?`,
+      animals: it => `Wo ist ${it.full}?`,
+    },
+  },
+};
+const LANG_KEYS = ['en', 'es', 'de'];
+
+/* ----------------------------- LETTERS -----------------------------
+   [letter, how the letter's name is spoken, picture, example word]   */
+const LETTERS = {
+  en: [
+    ['A','A','🍎','Apple'],['B','Bee','🚌','Bus'],['C','See','🐱','Cat'],['D','Dee','🐶','Dog'],
+    ['E','Ee','🥚','Egg'],['F','Eff','🐟','Fish'],['G','Gee','🍇','Grapes'],['H','Aitch','🏠','House'],
+    ['I','Eye','🍦','Ice cream'],['J','Jay','🧃','Juice'],['K','Kay','🪁','Kite'],['L','El','🦁','Lion'],
+    ['M','Em','🌙','Moon'],['N','En','👃','Nose'],['O','Oh','🍊','Orange'],['P','Pee','🐧','Penguin'],
+    ['Q','Queue','👸','Queen'],['R','Ar','🌈','Rainbow'],['S','Ess','☀️','Sun'],['T','Tee','🌳','Tree'],
+    ['U','You','☂️','Umbrella'],['V','Vee','🚐','Van'],['W','Double-you','🐳','Whale'],['X','Ex','🎶','Xylophone'],
+    ['Y','Why','🪀','Yo-yo'],['Z','Zed','🦓','Zebra'],
+  ],
+  es: [
+    ['A','a','✈️','Avión'],['B','be','⛵','Barco'],['C','ce','🏠','Casa'],['D','de','🦕','Dinosaurio'],
+    ['E','e','🐘','Elefante'],['F','efe','🍓','Fresa'],['G','ge','🐱','Gato'],['H','hache','🍦','Helado'],
+    ['I','i','🏝️','Isla'],['J','jota','🦒','Jirafa'],['K','ka','🐨','Koala'],['L','ele','🦁','León'],
+    ['M','eme','🍎','Manzana'],['N','ene','☁️','Nube'],['Ñ','eñe','🐃','Ñu'],['O','o','🐻','Oso'],
+    ['P','pe','🦆','Pato'],['Q','cu','🧀','Queso'],['R','erre','🐭','Ratón'],['S','ese','☀️','Sol'],
+    ['T','te','🐢','Tortuga'],['U','u','🍇','Uvas'],['V','uve','🐮','Vaca'],['W','uve doble','🥝','Kiwi'],
+    ['X','equis','🎶','Xilófono'],['Y','i griega','🪀','Yoyó'],['Z','zeta','👟','Zapato'],
+  ],
+  de: [
+    ['A','A','🍎','Apfel'],['Ä','Ä','🐒','Äffchen'],['B','Beh','⚽','Ball'],['C','Zeh','🤡','Clown'],
+    ['D','Deh','🦕','Dino'],['E','Eh','🐘','Elefant'],['F','Eff','🐟','Fisch'],['G','Geh','🦒','Giraffe'],
+    ['H','Hah','🐶','Hund'],['I','Ih','🦔','Igel'],['J','Jott','🧥','Jacke'],['K','Kah','🐱','Katze'],
+    ['L','Ell','🦁','Löwe'],['M','Emm','🐭','Maus'],['N','Enn','👃','Nase'],['O','Oh','👂','Ohr'],
+    ['Ö','Ö','🛢️','Öl'],['P','Peh','🐧','Pinguin'],['Q','Kuh','🪼','Qualle'],['R','Err','🚀','Rakete'],
+    ['S','Ess','☀️','Sonne'],['T','Teh','🐯','Tiger'],['U','Uh','⏰','Uhr'],['Ü','Ü','🎁','Überraschung'],
+    ['V','Fau','🐦','Vogel'],['W','Weh','🐳','Wal'],['X','Ix','🎶','Xylofon'],['Y','Üpsilon','⛵','Yacht'],
+    ['Z','Zett','🦓','Zebra'],
+  ],
+};
+
+/* ----------------------------- NUMBERS ----------------------------- */
+const NUMBERS = {
+  en: ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],
+  es: ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'],
+  de: ['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn','zwanzig'],
+};
+
+/* ----------------------------- COLOURS ----------------------------- */
+const COLOURS = [
+  { id:'red',       hex:'#E8262B', e:'🍓', en:'red',       es:'rojo',     de:'Rot' },
+  { id:'blue',      hex:'#1E63E9', e:'🐳', en:'blue',      es:'azul',     de:'Blau' },
+  { id:'yellow',    hex:'#FFD600', e:'🍌', en:'yellow',    es:'amarillo', de:'Gelb' },
+  { id:'green',     hex:'#1FA845', e:'🐸', en:'green',     es:'verde',    de:'Grün' },
+  { id:'orange',    hex:'#FF8A00', e:'🍊', en:'orange',    es:'naranja',  de:'Orange' },
+  { id:'purple',    hex:'#8A3FD1', e:'🍇', en:'purple',    es:'morado',   de:'Lila' },
+  { id:'pink',      hex:'#FF6FB5', e:'🐷', en:'pink',      es:'rosa',     de:'Rosa' },
+  { id:'brown',     hex:'#8B5A2B', e:'🐻', en:'brown',     es:'marrón',   de:'Braun' },
+  { id:'black',     hex:'#151515', e:'🎩', en:'black',     es:'negro',    de:'Schwarz' },
+  { id:'white',     hex:'#FFFFFF', e:'☁️', en:'white',     es:'blanco',   de:'Weiß' },
+  { id:'grey',      hex:'#8E8E93', e:'🐘', en:'grey',      es:'gris',     de:'Grau' },
+  { id:'turquoise', hex:'#14C3C3', e:'🐬', en:'turquoise', es:'turquesa', de:'Türkis' },
+  { id:'gold',      hex:'#D4A017', e:'👑', en:'gold',      es:'dorado',   de:'Gold', cls:'gold' },
+  { id:'silver',    hex:'#C0C4CC', e:'🥄', en:'silver',    es:'plateado', de:'Silber', cls:'silver' },
+];
+const COLOUR_LOOKALIKES = [['yellow','gold'],['grey','silver'],['white','silver'],['orange','gold']];
+
+/* ----------------------------- ANIMALS -----------------------------
+   emoji | English | sound | Spanish (with article) | sound | German (with article) | sound
+   The first 50 are the toddler favourites used by the quiz by default.          */
+const ANIMAL_TABLE = `
+🐶|dog|Woof woof!|el perro|¡Guau guau!|der Hund|Wuff wuff!
+🐱|cat|Meow!|el gato|¡Miau!|die Katze|Miau!
+🐮|cow|Moo!|la vaca|¡Muuu!|die Kuh|Muuuh!
+🦁|lion|Roar!|el león|¡Grrrr!|der Löwe|Roaaar!
+🦆|duck|Quack quack!|el pato|¡Cuac cuac!|die Ente|Quak quak!
+🐑|sheep|Baa baa!|la oveja|¡Beee beee!|das Schaf|Mäh mäh!
+🐷|pig|Oink oink!|el cerdo|¡Oinc oinc!|das Schwein|Grunz grunz!
+🐴|horse|Neigh!|el caballo|¡Hiiiii!|das Pferd|Wieher!
+🐔|hen|Cluck cluck!|la gallina|¡Coc co co!|das Huhn|Gack gack!
+🐓|cockerel|Cock-a-doodle-doo!|el gallo|¡Quiquiriquí!|der Hahn|Kikeriki!
+🐤|chick|Cheep cheep!|el pollito|¡Pío pío!|das Küken|Piep piep!
+🐐|goat|Maa maa!|la cabra|¡Meee!|die Ziege|Meck meck!
+🐭|mouse|Squeak squeak!|el ratón|¡Iiii iiii!|die Maus|Piep piep!
+🐰|rabbit|Sniff sniff!|el conejo|¡Ñam ñam!|das Kaninchen|Mümmel mümmel!
+🐸|frog|Ribbit ribbit!|la rana|¡Croac croac!|der Frosch|Quak quak!
+🐻|bear|Grrr!|el oso|¡Grrr!|der Bär|Brumm brumm!
+🐯|tiger|Grrr!|el tigre|¡Grrrr!|der Tiger|Fauch!
+🐵|monkey|Ooh ooh aah aah!|el mono|¡Uh uh ah ah!|der Affe|Uh uh ah ah!
+🐘|elephant|Toot toot!|el elefante|¡Tuuuu!|der Elefant|Törööö!
+🦒|giraffe|Munch munch!|la jirafa|¡Ñam ñam!|die Giraffe|Mampf mampf!
+🦓|zebra|Neigh!|la cebra|¡Hiiii!|das Zebra|Wieher!
+🐼|panda|Nom nom nom!|el panda|¡Ñam ñam ñam!|der Panda|Mjam mjam!
+🐧|penguin|Waddle waddle!|el pingüino|¡Pasito, pasito!|der Pinguin|Watschel watschel!
+🦉|owl|Twit-twoo!|el búho|¡Uh uh!|die Eule|Schuhu!
+🐦|bird|Tweet tweet!|el pájaro|¡Pío pío!|der Vogel|Tschilp tschilp!
+🐝|bee|Buzz buzz!|la abeja|¡Bzzz!|die Biene|Summ summ!
+🦋|butterfly|Flutter flutter!|la mariposa|¡Aletea, aletea!|der Schmetterling|Flatter flatter!
+🐞|ladybird|Buzz!|la mariquita|¡Bzz bzz!|der Marienkäfer|Summ!
+🐍|snake|Hisss!|la serpiente|¡Sssss!|die Schlange|Zisch!
+🐢|turtle|Slow and steady!|la tortuga|¡Poquito a poco!|die Schildkröte|Immer langsam!
+🐟|fish|Blub blub!|el pez|¡Glu glu!|der Fisch|Blubb blubb!
+🐳|whale|Whoosh!|la ballena|¡Fuuush!|der Wal|Pffffft!
+🐬|dolphin|Click click!|el delfín|¡Clic clic!|der Delfin|Klick klick!
+🦈|shark|Chomp chomp!|el tiburón|¡Ñac ñac!|der Hai|Happs happs!
+🐙|octopus|Squish squish!|el pulpo|¡Blup blup!|der Krake|Glibber glibber!
+🦀|crab|Snip snap!|el cangrejo|¡Clic clac!|die Krabbe|Schnipp schnapp!
+🐺|wolf|Awooo!|el lobo|¡Auuuu!|der Wolf|Auuuuh!
+🦊|fox|Yip yip!|el zorro|¡Yip yip!|der Fuchs|Kläff kläff!
+🐹|hamster|Nibble nibble!|el hámster|¡Ñam ñam!|der Hamster|Knabber knabber!
+🦃|turkey|Gobble gobble!|el pavo|¡Glu glu glu!|der Truthahn|Koller koller!
+🐨|koala|Snore snore!|el koala|¡Ronc ronc!|der Koala|Schnarch schnarch!
+🦘|kangaroo|Boing boing!|el canguro|¡Boing boing!|das Känguru|Hüpf hüpf!
+🦔|hedgehog|Sniff sniff!|el erizo|¡Snif snif!|der Igel|Schnüffel schnüffel!
+🐊|crocodile|Snap snap!|el cocodrilo|¡Ñac ñac!|das Krokodil|Schnapp schnapp!
+🦛|hippo|Splash!|el hipopótamo|¡Chof!|das Nilpferd|Platsch!
+🦏|rhino|Snort!|el rinoceronte|¡Bufff!|das Nashorn|Schnauf!
+🫏|donkey|Hee-haw!|el burro|¡I-aah!|der Esel|I-aah!
+🦄|unicorn|Neigh!|el unicornio|¡Hiiii!|das Einhorn|Wieher!
+🦖|T-Rex|Roar!|el tiranosaurio|¡Groaaar!|der T-Rex|Rooaaar!
+🦕|dinosaur|Stomp stomp!|el dinosaurio|¡Pum pum!|der Dinosaurier|Stampf stampf!
+🐂|bull|Snort snort!|el toro|¡Bufff!|der Stier|Schnaub!
+🐏|ram|Baa!|el carnero|¡Beee!|der Widder|Mäh!
+🐩|poodle|Yap yap!|el caniche|¡Guau!|der Pudel|Wau wau!
+🐇|hare|Hop hop!|la liebre|¡Salta, salta!|der Hase|Hoppel hoppel!
+🐀|rat|Squeak!|la rata|¡Iiii!|die Ratte|Fiep fiep!
+🦍|gorilla|Thump thump!|el gorila|¡Pum pum!|der Gorilla|Bumm bumm!
+🦧|orangutan|Ooh ooh!|el orangután|¡Uh uh!|der Orang-Utan|Uh uh!
+🐪|camel|Hrumph!|el camello|¡Uf uf!|das Kamel|Schnauf!
+🦙|llama|Hmmm!|la llama|¡Mmmm!|das Lama|Mmmm!
+🦥|sloth|Yawn!|el perezoso|¡Aaaah!|das Faultier|Gähn!
+🦦|otter|Splish splash!|la nutria|¡Plis plas!|der Otter|Plitsch platsch!
+🦨|skunk|Pee-yew!|la mofeta|¡Puaj!|das Stinktier|Pfui!
+🦡|badger|Dig dig!|el tejón|¡Cava, cava!|der Dachs|Buddel buddel!
+🦇|bat|Squeak squeak!|el murciélago|¡Iii iii!|die Fledermaus|Fiep fiep!
+🦝|raccoon|Scrub scrub!|el mapache|¡Frota, frota!|der Waschbär|Rubbel rubbel!
+🐿️|squirrel|Crunch crunch!|la ardilla|¡Crac crac!|das Eichhörnchen|Knack knack!
+🦫|beaver|Chomp chomp!|el castor|¡Ñam ñam!|der Biber|Knabber knabber!
+🦌|deer|Sniff sniff!|el ciervo|¡Snif snif!|der Hirsch|Röhr!
+🐗|wild boar|Oink oink!|el jabalí|¡Oinc oinc!|das Wildschwein|Grunz grunz!
+🐃|buffalo|Moo!|el búfalo|¡Muuu!|der Büffel|Muuuh!
+🦬|bison|Snort!|el bisonte|¡Bufff!|der Bison|Schnauf!
+🐆|leopard|Grrr!|el leopardo|¡Grrr!|der Leopard|Fauch!
+🦣|mammoth|Toot toot!|el mamut|¡Tuuuu!|das Mammut|Törööö!
+🐻‍❄️|polar bear|Grrr!|el oso polar|¡Grrr!|der Eisbär|Brumm!
+🫎|moose|Grunt grunt!|el alce|¡Gruñ gruñ!|der Elch|Röhr!
+🦚|peacock|Ee-ow!|el pavo real|¡Eeeooo!|der Pfau|Iiiooo!
+🦜|parrot|Hello! Hello!|el loro|¡Hola! ¡Hola!|der Papagei|Hallo! Hallo!
+🦢|swan|Honk!|el cisne|¡Cua!|der Schwan|Kwak!
+🦩|flamingo|Squawk!|el flamenco|¡Cuac cuac!|der Flamingo|Kräh kräh!
+🕊️|dove|Coo coo!|la paloma|¡Cu cu!|die Taube|Gurr gurr!
+🦅|eagle|Screech!|el águila|¡Criii!|der Adler|Kriiiäh!
+🦤|dodo|Doo doo!|el dodo|¡Du du!|der Dodo|Du du!
+🪿|goose|Honk honk!|el ganso|¡Cua cua!|die Gans|Schnatter schnatter!
+🐦‍⬛|blackbird|Tweet tweet!|el mirlo|¡Pío pío!|die Amsel|Tirili!
+🦎|lizard|Flick flick!|la lagartija|¡Zas zas!|die Eidechse|Zack zack!
+🦭|seal|Arf arf!|la foca|¡Arf arf!|die Robbe|Arf arf!
+🐠|tropical fish|Bloop!|el pez tropical|¡Glup!|der Tropenfisch|Blubb!
+🐡|pufferfish|Puff!|el pez globo|¡Puf!|der Kugelfisch|Puff!
+🦑|squid|Squirt!|el calamar|¡Chis!|der Tintenfisch|Spritz!
+🦞|lobster|Click clack!|la langosta|¡Clic clac!|der Hummer|Klick klack!
+🦐|prawn|Swish!|la gamba|¡Zas!|die Garnele|Wusch!
+🪼|jellyfish|Wobble wobble!|la medusa|¡Blup blup!|die Qualle|Wabbel wabbel!
+🐌|snail|Slurp slurp!|el caracol|¡Chup chup!|die Schnecke|Schlürf schlürf!
+🐛|caterpillar|Munch munch!|la oruga|¡Ñam ñam!|die Raupe|Mampf mampf!
+🐜|ant|March march!|la hormiga|¡Un, dos, un, dos!|die Ameise|Krabbel krabbel!
+🪲|beetle|Click click!|el escarabajo|¡Cric cric!|der Käfer|Krabbel krabbel!
+🦗|cricket|Chirp chirp!|el grillo|¡Cri cri!|die Grille|Zirp zirp!
+🕷️|spider|Incy wincy!|la araña|¡Teje, teje!|die Spinne|Krabbel krabbel!
+🦂|scorpion|Snip snap!|el escorpión|¡Clic clac!|der Skorpion|Schnipp schnapp!
+🦟|mosquito|Bzzzz!|el mosquito|¡Zzzzz!|die Mücke|Ssssss!
+🪰|fly|Buzz buzz!|la mosca|¡Bzzz!|die Fliege|Summ summ!
+🪱|worm|Wiggle wiggle!|el gusano|¡Mueve, mueve!|der Wurm|Schlängel schlängel!
+🐉|dragon|Roar!|el dragón|¡Groaar!|der Drache|Fauch!
+🐋|blue whale|Ooooooh!|la ballena azul|¡Uuuuuh!|der Blauwal|Huuuuuh!
+🐈‍⬛|black cat|Purr purr!|el gato negro|¡Rrrrr!|die schwarze Katze|Schnurr schnurr!
+`;
+const ANIMALS = ANIMAL_TABLE.trim().split('\n').map((line, i) => {
+  const [e, en, enS, es, esS, de, deS] = line.split('|').map(s => s.trim());
+  return { e, en, enS, es, esS, de, deS, popular: i < 50 };
+});
+
+/* ------------------------------ UTILS ------------------------------ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PALETTE = ['#FF4D4F', '#2F7BFF', '#FFC81A', '#1FB25A', '#8E5CF7', '#FF8A1F', '#FF6FB5', '#14C3C3'];
+const ARTICLES = /^(el|la|los|las|der|die|das)\s+/i;
+function toast(msg, ms = 2600) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+
+/* ----------------------------- SETTINGS ---------------------------- */
+const STORE_KEY = 'tinytalk.settings.v1';
+const DEFAULTS = {
+  lang: 'en',
+  engine: 'device',
+  stars: 0,
+  device: { voices: { en: '', es: '', de: '' }, offlineOnly: false, rate: 0.85, pitch: 1.1 },
+  or: {
+    key: '', model: '', meta: null, voices: { en: '', es: '', de: '' }, speed: 0.9, timeout: 7, pcmRate: 24000, includePaid: false,
+    instructions: {
+      en: 'Speak slowly and warmly with a cheerful British English accent, like a friendly nursery teacher talking to a three-year-old.',
+      es: 'Habla despacio, con voz cálida y alegre y acento de España (castellano), como una maestra cariñosa hablando a un niño de tres años.',
+      de: 'Sprich langsam, warm und fröhlich in klarem Hochdeutsch, wie eine liebe Erzieherin, die mit einem dreijährigen Kind spricht.',
+    },
+  },
+  learn: { trace: 'easy', write: 'easy', choices: 3, animals: 'popular', sfx: 0.7, labels: true, calm: false },
+};
+function deepMerge(base, over) {
+  if (!over || typeof over !== 'object' || Array.isArray(over)) return over === undefined ? base : over;
+  const out = Array.isArray(base) ? base.slice() : { ...base };
+  for (const k of Object.keys(over)) out[k] = (base && typeof base[k] === 'object' && base[k] && !Array.isArray(base[k])) ? deepMerge(base[k], over[k]) : over[k];
+  return out;
+}
+let cfg;
+try { cfg = deepMerge(DEFAULTS, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch { cfg = deepMerge(DEFAULTS, {}); }
+if (!LANGS[cfg.lang]) cfg.lang = 'en';
+function saveCfg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch {} }
+const L = () => LANGS[cfg.lang];
+
+/* --------------------------- CONTENT MODEL -------------------------
+   Every learnable thing is an "item". Speech is a list of segments;
+   each segment is cached separately when AI voices are used.        */
+function getItems(cat, lang = cfg.lang) {
+  switch (cat) {
+    case 'letters': return LETTERS[lang].map(([ch, say, emoji, word]) => ({ cat, id: 'L' + ch, glyph: ch, say, emoji, word, color: PALETTE[(ch.normalize('NFD').charCodeAt(0) - 65) % PALETTE.length] }));
+    case 'numbers': return NUMBERS[lang].map((w, n) => ({ cat, id: 'N' + n, glyph: String(n), n, say: cap(w), low: w, color: PALETTE[n % PALETTE.length] }));
+    case 'colours': return COLOURS.map(c => ({ cat, id: 'C' + c.id, key: c.id, hex: c.hex, cls: c.cls || '', emoji: c.e, say: cap(c[lang]) , low: c[lang] }));
+    case 'animals': return ANIMALS.map((a, i) => ({ cat, id: 'A' + i, emoji: a.e, full: a[lang], say: cap(a[lang].replace(ARTICLES, '')), sound: a[lang + 'S'], popular: a.popular }));
+  }
+  return [];
+}
+const nameSeg = it => it.say;
+function exploreSegs(it) {
+  if (it.cat === 'letters') return [it.say, it.word + '!'];
+  if (it.cat === 'animals') return [it.say, { t: it.sound, fx: 'sound' }];
+  return [it.say];
+}
+function quizSeg(it) {
+  const lang = L();
+  // number words (and English/Spanish colour names) are lowercase inside a sentence
+  const it2 = (it.cat === 'numbers' || (it.cat === 'colours' && cfg.lang !== 'de')) ? { ...it, say: it.low } : it;
+  return lang.quiz[it.cat](it2);
+}
+const praiseSegs = it => [rand(L().praise), ...exploreSegs(it)];
+const segText = s => typeof s === 'string' ? s : s.t;
+function itemVisual(it, where = 'card') {
+  const label = `<span class="label">${esc(it.cat === 'letters' ? it.word : it.cat === 'numbers' ? it.say : it.say)}</span>`;
+  switch (it.cat) {
+    case 'letters':
+      return `<span class="gl"><span class="glyph" style="color:${it.color}">${it.glyph}</span>${where === 'card' ? `<span class="lower glyph" style="color:${it.color}">${it.glyph.toLowerCase()}</span>` : ''}</span>` +
+        (where === 'card' ? `<span class="mini emoji">${it.emoji}</span>` + label : '');
+    case 'numbers': {
+      let dots = '';
+      for (let i = 0; i < it.n; i++) dots += `<i class="${i >= 10 ? 'ten' : ''}" style="--c:${i >= 10 ? '#2F7BFF' : '#FF4D4F'}"></i>`;
+      return `<span class="glyph" style="color:${it.color}">${it.n}</span><span class="dots ${it.n > 10 ? 'many' : ''}">${dots}</span>` + (where === 'card' ? label : '');
+    }
+    case 'colours':
+      return `<span class="blob ${it.cls}" style="--c:${it.hex}"></span>` + (where === 'card' ? `<span class="mini emoji">${it.emoji}</span>` : '') + label;
+    case 'animals':
+      return `<span class="big-emoji emoji">${it.emoji}</span>` + label;
+  }
+  return '';
+}
+
+/* --------------------------- SOUND EFFECTS -------------------------- */
+const SFX = {
+  ctx: null, master: null, speech: null,
+  ensure() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination);
+      this.speech = this.ctx.createGain(); this.speech.connect(this.ctx.destination);
+      this.setVolume(cfg.learn.sfx);
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  },
+  unlock() {
+    // iOS: let Web Audio play even when the ringer switch is on silent
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    const c = this.ensure(); if (!c) return;
+    const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0);
+  },
+  setVolume(v) { if (this.master) this.master.gain.value = v * 0.9; },
+  tone({ f = 440, f2 = 0, t = 0, d = 0.2, type = 'sine', v = 0.25 }) {
+    const c = this.ensure(); if (!c || cfg.learn.sfx <= 0) return;
+    const now = c.currentTime + t, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, now);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + d);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+    o.connect(g); g.connect(this.master); o.start(now); o.stop(now + d + 0.05);
+  },
+  tap() { this.tone({ f: 660, f2: 990, d: 0.09, type: 'triangle', v: 0.18 }); },
+  pop(p = 0) { this.tone({ f: 520 + p * 900, f2: 700 + p * 1100, d: 0.07, type: 'sine', v: 0.16 }); },
+  success() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone({ f, t: i * 0.11, d: 0.28, type: 'triangle', v: 0.26 }));
+    [1568, 2093, 2637].forEach((f, i) => this.tone({ f, t: 0.46 + i * 0.07, d: 0.22, type: 'sine', v: 0.09 }));
+  },
+  wrong() { // gentle, friendly "boing" – never harsh
+    this.tone({ f: 340, f2: 200, d: 0.22, type: 'sine', v: 0.22 });
+    this.tone({ f: 260, f2: 170, t: 0.18, d: 0.25, type: 'sine', v: 0.16 });
+  },
+  star() { [1318.5, 1760, 2349].forEach((f, i) => this.tone({ f, t: i * 0.06, d: 0.18, type: 'sine', v: 0.12 })); },
+  fanfare() {
+    const n = [[523, 0], [523, .14], [523, .28], [659, .42], [784, .7], [659, .9], [784, 1.04], [1047, 1.3]];
+    n.forEach(([f, t]) => { this.tone({ f, t, d: .3, type: 'triangle', v: .25 }); this.tone({ f: f * 2, t, d: .2, type: 'sine', v: .06 }); });
+  },
+};
+
+/* ------------------------- AUDIO CLIP STORAGE ----------------------- */
+const IDB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      if (!window.indexedDB) return rej(new Error('no indexedDB'));
+      const r = indexedDB.open('tinytalk', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('clips');
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const t = db.transaction('clips', mode), st = t.objectStore('clips'), out = fn(st);
+      t.oncomplete = () => res(out && 'result' in out ? out.result : undefined);
+      t.onerror = () => rej(t.error);
+    });
+  },
+  get(k) { return this.tx('readonly', s => s.get(k)).catch(() => undefined); },
+  put(k, v) { return this.tx('readwrite', s => s.put(v, k)).catch(() => {}); },
+  count() { return this.tx('readonly', s => s.count()).catch(() => 0); },
+  clear() { return this.tx('readwrite', s => s.clear()).catch(() => {}); },
+};
+
+/* ------------------------- OPENROUTER VOICES ------------------------ */
+const OR_BASE = 'https://openrouter.ai/api/v1';
+const OpenRouter = {
+  models: [],        // fetched list (memory only)
+  mem: new Map(),    // decoded AudioBuffers
+  pending: new Map(),
+  cooldownUntil: 0,
+  status(msg, kind = '') { const el = $('#orStatus'); if (el) { el.textContent = `${new Date().toLocaleTimeString()} – ${msg}`; el.className = 'status ' + kind; } },
+  ready() { return cfg.engine === 'openrouter' && cfg.or.key && cfg.or.model; },
+  params() { return (cfg.or.meta && cfg.or.meta.id === cfg.or.model && cfg.or.meta.params) || null; },
+  voiceFor(lang) {
+    const p = this.params(), v = cfg.or.voices[lang];
+    if (v) return v;
+    if (p && p.voice && p.voice.type === 'enum' && p.voice.values && p.voice.values.length) {
+      const vs = p.voice.values, suffix = vs.filter(x => x.toLowerCase().endsWith('-' + lang));
+      return (suffix[0] || vs[0]);
+    }
+    return '';
+  },
+  body(text, lang) {
+    const p = this.params(), b = { model: cfg.or.model, input: text };
+    const voice = this.voiceFor(lang); if (voice) b.voice = voice;
+    const fmts = (p && p.response_format && p.response_format.values) || ['mp3'];
+    b.response_format = fmts.includes('mp3') ? 'mp3' : fmts.includes('wav') ? 'wav' : fmts[0];
+    if (p && p.speed && Math.abs(cfg.or.speed - 1) > 0.01) b.speed = clamp(cfg.or.speed, p.speed.min ?? 0.5, p.speed.max ?? 2);
+    if (p && p.instructions && cfg.or.instructions[lang]) b.instructions = cfg.or.instructions[lang];
+    return b;
+  },
+  key(text, lang) { const b = this.body(text, lang); return JSON.stringify([b.model, b.voice || '', b.response_format, b.speed || 1, b.instructions || '', LANGS[lang].code, text]); },
+  async fetchClip(text, lang) {
+    const body = this.body(text, lang);
+    const r = await fetch(`${OR_BASE}/audio/speech`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${cfg.or.key}`, 'Content-Type': 'application/json', 'X-Title': 'Tiny Talk' },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) {
+      let msg = '';
+      try { const j = await r.json(); msg = (j.error && (j.error.message || j.error.code)) || JSON.stringify(j).slice(0, 200); } catch { msg = r.statusText; }
+      const e = new Error(`HTTP ${r.status}: ${msg}`); e.status = r.status; throw e;
+    }
+    const type = r.headers.get('X-Audio-Media-Type') || r.headers.get('Content-Type') || '';
+    const buf = await r.arrayBuffer();
+    if (buf.byteLength < 64) throw new Error('Empty audio response');
+    if (/json/i.test(type)) { // some providers answer with a download URL
+      const j = JSON.parse(new TextDecoder().decode(buf));
+      if (j.url) { const a = await fetch(j.url); return { buf: await a.arrayBuffer(), type: j.media_type || a.headers.get('Content-Type') || '', fmt: body.response_format }; }
+      throw new Error('Unexpected JSON response');
+    }
+    return { buf, type, fmt: body.response_format };
+  },
+  async decode(rec) {
+    const c = SFX.ensure(); if (!c) throw new Error('No Web Audio');
+    const u8 = new Uint8Array(rec.buf, 0, 4), head = String.fromCharCode(...u8);
+    const t = (rec.type || '').toLowerCase();
+    const isPcm = !(head === 'RIFF' || head.startsWith('ID3') || head === 'OggS' || head === 'fLaC' || (u8[0] === 0xFF && (u8[1] & 0xE0) === 0xE0)) &&
+      (rec.fmt === 'pcm' || /pcm|l16|raw/.test(t));
+    if (isPcm) {
+      const rate = +((t.match(/rate=(\d+)/) || [])[1]) || +cfg.or.pcmRate || 24000;
+      const ch = +((t.match(/channels=(\d+)/) || [])[1]) || 1;
+      const n = Math.floor(rec.buf.byteLength / 2 / ch), dv = new DataView(rec.buf), ab = c.createBuffer(ch, n, rate);
+      for (let k = 0; k < ch; k++) { const d = ab.getChannelData(k); for (let i = 0; i < n; i++) d[i] = dv.getInt16((i * ch + k) * 2, true) / 32768; }
+      return ab;
+    }
+    return new Promise((res, rej) => c.decodeAudioData(rec.buf.slice(0), res, rej));
+  },
+  getClip(text, lang) {
+    const k = this.key(text, lang);
+    if (this.mem.has(k)) return Promise.resolve(this.mem.get(k));
+    if (this.pending.has(k)) return this.pending.get(k);
+    const p = (async () => {
+      let rec = await IDB.get(k);
+      if (!rec) {
+        rec = await this.fetchClip(text, lang);
+        await IDB.put(k, rec);
+        this.status(`OK: “${text}” (${LANGS[lang].code})`, 'good');
+        Admin.refreshCount();
+      }
+      const ab = await this.decode(rec);
+      this.mem.set(k, ab);
+      return ab;
+    })();
+    this.pending.set(k, p);
+    p.catch(e => {
+      this.status(`Failed: “${text}” – ${e.message}. Using the device voice instead.`, 'bad');
+      if (e.status === 429) this.cooldownUntil = Date.now() + 60000;          // rate limited: rest a minute
+      else if ([401, 402, 403].includes(e.status)) this.cooldownUntil = Date.now() + 10 * 60000;
+      else this.cooldownUntil = Date.now() + 8000;
+    }).finally(() => this.pending.delete(k));
+    return p;
+  },
+  async has(text, lang) { const k = this.key(text, lang); return this.mem.has(k) || !!(await IDB.get(k)); },
+};
+
+/* ------------------------------ SPEECH ------------------------------
+   speak(segments) cancels whatever is playing (toddlers tap a lot!).  */
+const Speech = {
+  token: 0, src: null, keep: [], voices: [],
+  loadVoices() { if ('speechSynthesis' in window) this.voices = speechSynthesis.getVoices() || []; return this.voices; },
+  langVoices(lang) {
+    const code = LANGS[lang].code.toLowerCase(), pre = code.slice(0, 2);
+    const norm = v => (v.lang || '').replace('_', '-').toLowerCase();
+    let exact = this.voices.filter(v => norm(v) === code), loose = this.voices.filter(v => norm(v).startsWith(pre) && norm(v) !== code);
+    let all = exact.concat(loose);
+    if (cfg.device.offlineOnly) { const off = all.filter(v => v.localService); if (off.length) all = off; }
+    return all;
+  },
+  pickVoice(lang) {
+    const want = cfg.device.voices[lang], list = this.langVoices(lang);
+    if (want) { const v = list.find(v => v.voiceURI === want) || this.voices.find(v => v.voiceURI === want); if (v) return v; }
+    const code = LANGS[lang].code.toLowerCase();
+    const good = { en: /sonia|libby|ryan|maisie|daniel|serena|kate|stephanie|hazel|george|susan|uk english/i, es: /elvira|alvaro|álvaro|monica|mónica|helena|laura|pablo|lucia|español/i, de: /katja|conrad|amala|anna|hedda|stefan|petra|markus|helena|deutsch/i }[lang];
+    const score = v => ((v.lang || '').replace('_', '-').toLowerCase() === code ? 100 : 0) + (good.test(v.name) ? 20 : 0) +
+      (/natural|neural|premium|enhanced|wavenet/i.test(v.name) ? 15 : 0) + (v.localService ? 3 : 0) - (/compact|eloquence|novelty|whisper|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|zarvox|superstar/i.test(v.name) ? 60 : 0);
+    return list.slice().sort((a, b) => score(b) - score(a))[0] || null;
+  },
+  stop() {
+    this.token++;
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+    if (this.src) { try { this.src.stop(); } catch {} this.src = null; }
+    document.body.classList.remove('talking');
+  },
+  speak(segs, lang = cfg.lang) {
+    if (!Array.isArray(segs)) segs = [segs];
+    segs = segs.filter(s => segText(s));
+    this.stop();
+    const tok = this.token;
+    const done = OpenRouter.ready() && Date.now() > OpenRouter.cooldownUntil ? this.speakAI(segs, lang, tok) : this.speakDevice(segs, lang, tok);
+    return done.catch(() => {});
+  },
+  async speakAI(segs, lang, tok) {
+    const all = Promise.all(segs.map(s => OpenRouter.getClip(segText(s), lang)));
+    all.catch(() => {});
+    let bufs;
+    try {
+      bufs = await Promise.race([all, sleep(cfg.or.timeout * 1000).then(() => { throw new Error('timeout'); })]);
+    } catch (e) {
+      if (tok !== this.token) return;
+      return this.speakDevice(segs, lang, tok);   // fall back; the AI clip keeps downloading for next time
+    }
+    for (const b of bufs) {
+      if (tok !== this.token) return;
+      await this.playBuffer(b, tok);
+      await sleep(90);
+    }
+  },
+  playBuffer(buf, tok) {
+    return new Promise(res => {
+      const c = SFX.ensure(); if (!c || tok !== this.token) return res();
+      const s = c.createBufferSource(); s.buffer = buf; s.connect(SFX.speech);
+      s.onended = () => { if (this.src === s) this.src = null; res(); };
+      this.src = s; s.start();
+      setTimeout(res, buf.duration * 1000 + 800);
+    });
+  },
+  async speakDevice(segs, lang, tok) {
+    if (!('speechSynthesis' in window)) return;
+    for (let i = 0; i < segs.length; i++) {
+      if (tok !== this.token) return;
+      await this.utter(segs[i], lang, tok, i === 0);
+      if (i < segs.length - 1) await sleep(140);
+    }
+  },
+  utter(seg, lang, tok, first) {
+    return new Promise(res => {
+      const text = segText(seg), u = new SpeechSynthesisUtterance(text);
+      const v = this.pickVoice(lang);
+      u.lang = LANGS[lang].code; if (v) u.voice = v;
+      const sound = typeof seg === 'object' && seg.fx === 'sound';
+      u.rate = clamp(cfg.device.rate * (sound ? 1.05 : 1), 0.1, 2);
+      u.pitch = clamp(cfg.device.pitch * (sound ? 1.25 : 1), 0, 2);
+      let finished = false;
+      const fin = () => { if (finished) return; finished = true; this.keep = this.keep.filter(x => x !== u); res(); };
+      u.onend = fin; u.onerror = fin;
+      this.keep.push(u); // Chrome garbage-collects utterances and drops onend otherwise
+      setTimeout(fin, 1500 + text.length * 140 / u.rate);
+      const go = () => { if (tok !== this.token) return fin(); try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch { fin(); } };
+      // Speaking synchronously keeps iOS happy (needs a user gesture); a short gap avoids a Chrome cancel() race.
+      if (first && (speechSynthesis.speaking || speechSynthesis.pending)) setTimeout(go, 60); else go();
+    });
+  },
+};
+if ('speechSynthesis' in window) {
+  Speech.loadVoices();
+  speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', () => { Speech.loadVoices(); Admin.renderDeviceRows(); }) : (speechSynthesis.onvoiceschanged = () => Speech.loadVoices());
+}
+const speak = (segs, lang) => Speech.speak(segs, lang);
+
+/* ========================= SHAPE ANALYSIS ==========================
+   Pure client-side image processing used by tracing and recognition:
+   glyph/emoji rasterising, thinning (Zhang–Suen) to get a centre line,
+   distance transforms, outline extraction and chamfer matching.     */
+const GLYPH_FONT = '"Andika","Fredoka","Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif';
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif';
+const Shape = {
+  srcCache: new Map(),
+  fontsReady: null,
+  ensureFonts() {
+    if (!this.fontsReady) {
+      const f = document.fonts;
+      this.fontsReady = !f ? Promise.resolve() : Promise.race([
+        Promise.all([f.load('700 100px Andika', 'ABCÄÑ0123'), f.load('600 40px Fredoka', 'Aa')]).catch(() => {}),
+        sleep(2500),
+      ]).then(() => { this.srcCache.clear(); });
+    }
+    return this.fontsReady;
+  },
+  canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; },
+  /* Draw a glyph or emoji big, and find its tight bounding box. */
+  source(text, isEmoji) {
+    const k = (isEmoji ? 'E:' : 'G:') + text;
+    if (this.srcCache.has(k)) return this.srcCache.get(k);
+    const S = 300, font = isEmoji ? `${S}px ${EMOJI_FONT}` : `700 ${S}px ${GLYPH_FONT}`;
+    let c = this.canvas(10, 10), ctx = c.getContext('2d');
+    ctx.font = font;
+    const w = Math.ceil(ctx.measureText(text).width) + S;
+    c = this.canvas(w, S * 1.9); ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000';
+    ctx.fillText(text, c.width / 2, c.height / 2);
+    const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) { x0 = 0; y0 = 0; x1 = c.width - 1; y1 = c.height - 1; }
+    const out = { canvas: c, bbox: { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }, isEmoji };
+    this.srcCache.set(k, out);
+    return out;
+  },
+  tinted(src, fill) { // a recoloured copy of a glyph source (fill = colour or gradient factory)
+    const c = this.canvas(src.canvas.width, src.canvas.height), x = c.getContext('2d');
+    x.drawImage(src.canvas, 0, 0); x.globalCompositeOperation = 'source-in';
+    x.fillStyle = typeof fill === 'function' ? fill(x, src.bbox) : fill; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  },
+  fit(bbox, W, H, frac, pad = 0) {
+    const s = Math.min((W - pad * 2) * frac / bbox.w, (H - pad * 2) * frac / bbox.h), w = bbox.w * s, h = bbox.h * s;
+    return { s, x: (W - w) / 2, y: (H - h) / 2, w, h };
+  },
+  mask(src, aw, ah, r, thr = 110) {
+    const c = this.canvas(aw, ah), x = c.getContext('2d', { willReadFrequently: true }), b = src.bbox;
+    x.drawImage(src.canvas, b.x, b.y, b.w, b.h, r.x, r.y, r.w, r.h);
+    const d = x.getImageData(0, 0, aw, ah).data, m = new Uint8Array(aw * ah);
+    for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > thr ? 1 : 0;
+    return m;
+  },
+  /* Chamfer distance transform: distance (in cells) to the nearest set cell. */
+  dist(m, w, h) {
+    const INF = 1e9, d = new Float32Array(w * h), D = 1.4142;
+    for (let i = 0; i < d.length; i++) d[i] = m[i] ? 0 : INF;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x; let v = d[i]; if (!v) continue;
+      if (x > 0) v = Math.min(v, d[i - 1] + 1);
+      if (y > 0) { v = Math.min(v, d[i - w] + 1); if (x > 0) v = Math.min(v, d[i - w - 1] + D); if (x < w - 1) v = Math.min(v, d[i - w + 1] + D); }
+      d[i] = v;
+    }
+    for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+      const i = y * w + x; let v = d[i]; if (!v) continue;
+      if (x < w - 1) v = Math.min(v, d[i + 1] + 1);
+      if (y < h - 1) { v = Math.min(v, d[i + w] + 1); if (x < w - 1) v = Math.min(v, d[i + w + 1] + D); if (x > 0) v = Math.min(v, d[i + w - 1] + D); }
+      d[i] = v;
+    }
+    return d;
+  },
+  /* Zhang–Suen thinning → one-pixel centre line of each stroke. */
+  thin(src, w, h) {
+    const m = src.slice(); let changed = true; const del = [];
+    for (let y = 0; y < h; y++) { m[y * w] = 0; m[y * w + w - 1] = 0; }
+    for (let x = 0; x < w; x++) { m[x] = 0; m[(h - 1) * w + x] = 0; }
+    while (changed) {
+      changed = false;
+      for (let pass = 0; pass < 2; pass++) {
+        del.length = 0;
+        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x; if (!m[i]) continue;
+          const p2 = m[i - w], p3 = m[i - w + 1], p4 = m[i + 1], p5 = m[i + w + 1], p6 = m[i + w], p7 = m[i + w - 1], p8 = m[i - 1], p9 = m[i - w - 1];
+          const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9; if (B < 2 || B > 6) continue;
+          const A = (!p2 && p3 ? 1 : 0) + (!p3 && p4 ? 1 : 0) + (!p4 && p5 ? 1 : 0) + (!p5 && p6 ? 1 : 0) + (!p6 && p7 ? 1 : 0) + (!p7 && p8 ? 1 : 0) + (!p8 && p9 ? 1 : 0) + (!p9 && p2 ? 1 : 0);
+          if (A !== 1) continue;
+          if (pass === 0 ? (p2 && p4 && p6) || (p4 && p6 && p8) : (p2 && p4 && p8) || (p2 && p6 && p8)) continue;
+          del.push(i);
+        }
+        if (del.length) { changed = true; for (const i of del) m[i] = 0; }
+      }
+    }
+    return m;
+  },
+  nbrs(m, w, h, i) {
+    const x = i % w, y = (i / w) | 0, out = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue; const xx = x + dx, yy = y + dy;
+      if (xx >= 0 && yy >= 0 && xx < w && yy < h && m[yy * w + xx]) out.push(yy * w + xx);
+    }
+    return out;
+  },
+  /* Remove short whiskers that thinning leaves at sharp corners. */
+  prune(m, w, h, len) {
+    for (let round = 0; round < 2; round++) {
+      const ends = [];
+      for (let i = 0; i < m.length; i++) if (m[i] && this.nbrs(m, w, h, i).length === 1) ends.push(i);
+      for (const e of ends) {
+        const path = [e]; let cur = e, prev = -1, junction = false;
+        while (path.length <= len) {
+          const n = this.nbrs(m, w, h, cur).filter(j => j !== prev && !path.includes(j));
+          if (n.length !== 1) { junction = n.length > 1; break; }
+          prev = cur; cur = n[0];
+          if (this.nbrs(m, w, h, cur).length > 2) { junction = true; break; }
+          path.push(cur);
+        }
+        if (junction && path.length < len) for (const p of path) m[p] = 0;
+      }
+    }
+    return m;
+  },
+  boundary(m, w, h) {
+    const b = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x; if (!m[i]) continue;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1 || !m[i - 1] || !m[i + 1] || !m[i - w] || !m[i + w]) b[i] = 1;
+    }
+    return b;
+  },
+  close(m, w, h, r) { // dilate then erode: smooths an emoji silhouette
+    const d1 = this.dist(m, w, h), dil = new Uint8Array(w * h);
+    for (let i = 0; i < dil.length; i++) dil[i] = d1[i] <= r ? 1 : 0;
+    const inv = new Uint8Array(w * h); for (let i = 0; i < inv.length; i++) inv[i] = dil[i] ? 0 : 1;
+    const d2 = this.dist(inv, w, h), out = new Uint8Array(w * h);
+    for (let i = 0; i < out.length; i++) out[i] = d2[i] > r ? 1 : 0;
+    return out;
+  },
+  /* Walk along a 1-px line set and drop evenly spaced dots. */
+  sample(m, w, h, spacing) {
+    const seen = new Uint8Array(w * h), dots = [], minD = spacing * 0.72;
+    const far = (x, y, d) => dots.every(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 >= d * d);
+    const starts = [];
+    for (let i = 0; i < m.length; i++) if (m[i] && this.nbrs(m, w, h, i).length === 1) starts.push(i);
+    for (let i = 0; i < m.length; i++) if (m[i]) starts.push(i);
+    for (const s of starts) {
+      if (seen[s]) continue;
+      const stack = [[s, null]];
+      while (stack.length) {
+        const [i, last] = stack.pop();
+        if (seen[i]) continue; seen[i] = 1;
+        const x = i % w, y = (i / w) | 0; let L = last;
+        if ((!L || (L[0] - x) ** 2 + (L[1] - y) ** 2 >= spacing * spacing) && far(x, y, minD)) { L = [x, y]; dots.push(L); }
+        else if (!L) L = [x, y];
+        for (const n of this.nbrs(m, w, h, i)) if (!seen[n]) stack.push([n, L]);
+      }
+    }
+    // make sure stroke ends get a dot too
+    for (let i = 0; i < m.length; i++) if (m[i] && this.nbrs(m, w, h, i).length === 1) { const x = i % w, y = (i / w) | 0; if (far(x, y, minD * 0.8)) dots.push([x, y]); }
+    return dots;
+  },
+  /* ------------- recognition (writing mode) ------------- */
+  N: 64, MARGIN: 6,
+  recCache: new Map(),
+  model(text) {
+    if (this.recCache.has(text)) return this.recCache.get(text);
+    const N = this.N, src = this.source(text, false), b = src.bbox;
+    const s = (N - 2 * this.MARGIN) / Math.max(b.w, b.h), r = { w: b.w * s, h: b.h * s }; r.x = (N - r.w) / 2; r.y = (N - r.h) / 2;
+    const m = this.mask(src, N, N, r, 100);
+    const sk = this.prune(this.thin(m, N, N), N, N, 3);
+    const pts = []; for (let i = 0; i < sk.length; i++) if (sk[i]) pts.push(i);
+    const out = { pts, dt: this.dist(sk, N, N) };
+    this.recCache.set(text, out);
+    return out;
+  },
+  userModel(strokes) {
+    const N = this.N, all = strokes.flat();
+    if (!all.length) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of all) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+    const bw = Math.max(x1 - x0, 1), bh = Math.max(y1 - y0, 1), s = (N - 2 * this.MARGIN) / Math.max(bw, bh);
+    const ox = (N - bw * s) / 2 - x0 * s, oy = (N - bh * s) / 2 - y0 * s, m = new Uint8Array(N * N);
+    const set = (x, y) => { const xi = Math.round(x * s + ox), yi = Math.round(y * s + oy); if (xi >= 0 && yi >= 0 && xi < N && yi < N) m[yi * N + xi] = 1; };
+    for (const st of strokes) {
+      if (st.length === 1) set(st[0].x, st[0].y);
+      for (let i = 1; i < st.length; i++) {
+        const a = st[i - 1], b = st[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * s * 2));
+        for (let k = 0; k <= n; k++) set(a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n);
+      }
+    }
+    const pts = []; for (let i = 0; i < m.length; i++) if (m[i]) pts.push(i);
+    return { pts, dt: this.dist(m, N, N), size: Math.max(bw, bh) };
+  },
+  score(u, t, tol) {
+    let p = 0, r = 0;
+    for (const i of u.pts) if (t.dt[i] <= tol) p++;
+    for (const i of t.pts) if (u.dt[i] <= tol) r++;
+    const P = p / Math.max(1, u.pts.length), R = r / Math.max(1, t.pts.length);
+    return { P, R, F: P + R ? 2 * P * R / (P + R) : 0 };
+  },
+  LEVELS: { easy: { tol: 0.09, F: 0.72, rank: 99 }, normal: { tol: 0.08, F: 0.72, rank: 5 }, tricky: { tol: 0.07, F: 0.76, rank: 2 } }, // tuned on synthetic wobbly / sloppy / scribbled drawings
+  recognise(strokes, target, candidates, level = 'easy') {
+    const u = this.userModel(strokes); if (!u) return { ok: false, F: 0 };
+    const L = this.LEVELS[level] || this.LEVELS.easy, tol = L.tol * this.N;
+    const mine = this.score(u, this.model(target), tol);
+    let rank = 1;
+    if (L.rank < 99) for (const c of candidates) if (c !== target && this.score(u, this.model(c), tol).F > mine.F) rank++;
+    return { ok: mine.F >= L.F && rank <= L.rank, rank, ...mine };
+  },
+};
+
+/* ============================ EFFECTS ============================== */
+const FX = {
+  cv: $('#fx'), ctx: null, parts: [], running: false, dpr: 1,
+  resize() { this.dpr = Math.min(2, window.devicePixelRatio || 1); this.cv.width = innerWidth * this.dpr; this.cv.height = innerHeight * this.dpr; this.ctx = this.cv.getContext('2d'); },
+  colors: ['#FF4D4F', '#FFC81A', '#1FB25A', '#2F7BFF', '#8E5CF7', '#FF8A1F', '#FF6FB5', '#14C3C3'],
+  burst(x, y, n = 130, power = 1) {
+    if (cfg.learn.calm) n = Math.round(n * 0.25);
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5, sp = (6 + Math.random() * 11) * power;
+      this.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.4, s: 7 + Math.random() * 9, c: rand(this.colors), k: rand(['rect', 'rect', 'circle', 'star']), t: 0, life: 90 + Math.random() * 60, g: 0.32 });
+    }
+    this.run();
+  },
+  rain(n = 160) {
+    if (cfg.learn.calm) n = Math.round(n * 0.25);
+    for (let i = 0; i < n; i++) this.parts.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.6, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, s: 8 + Math.random() * 10, c: rand(this.colors), k: rand(['rect', 'circle', 'star']), t: 0, life: 260, g: 0.05 });
+    this.run();
+  },
+  sparkle(x, y, color) {
+    const n = cfg.learn.calm ? 3 : 8;
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 3.5; this.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 0, vr: 0.2, s: 6 + Math.random() * 5, c: color || rand(this.colors), k: 'star', t: 0, life: 26 + Math.random() * 14, g: 0.05 }); }
+    this.run();
+  },
+  star(c, x, y, s) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? s * 0.45 : s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); },
+  run() { if (this.running) return; this.running = true; requestAnimationFrame(() => this.tick()); },
+  tick() {
+    const c = this.ctx; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight);
+    this.parts = this.parts.filter(p => p.t < p.life && p.y < innerHeight + 40);
+    for (const p of this.parts) {
+      p.t++; p.vy += p.g; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      c.globalAlpha = Math.min(1, (p.life - p.t) / 25); c.fillStyle = p.c;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.r);
+      if (p.k === 'rect') c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      else if (p.k === 'circle') { c.beginPath(); c.arc(0, 0, p.s / 2.4, 0, 7); c.fill(); }
+      else this.star(c, 0, 0, p.s / 1.6);
+      c.restore();
+    }
+    c.globalAlpha = 1;
+    if (this.parts.length) requestAnimationFrame(() => this.tick()); else { this.running = false; c.clearRect(0, 0, innerWidth, innerHeight); }
+  },
+  center(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r }; },
+  bubble(el, text) {
+    $$('.bubble').forEach(b => b.remove());
+    const { x, r } = this.center(el), b = document.createElement('div');
+    const below = r.top < 190;
+    b.className = 'bubble' + (below ? ' below' : ''); b.innerHTML = text;
+    b.style.left = clamp(x, 120, innerWidth - 120) + 'px'; b.style.top = (below ? r.bottom + 18 : r.top - 4) + 'px';
+    document.body.appendChild(b);
+    setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 320); }, 1700);
+  },
+  splash(el, color) {
+    const { x, y } = this.center(el), d = Math.hypot(innerWidth, innerHeight) * 2, s = document.createElement('div');
+    s.className = 'splash'; Object.assign(s.style, { left: x + 'px', top: y + 'px', width: d + 'px', height: d + 'px', background: color });
+    document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+  },
+  bounce(el, cls = 'boing') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener('animationend', () => el.classList.remove(cls), { once: true }); },
+};
+addEventListener('resize', () => { FX.resize(); if (typeof Quiz !== 'undefined' && App.screen === 'quiz') Quiz.layout(); }); FX.resize();
+
+/* ------------------------------- STARS ------------------------------ */
+function addStar(fromEl) {
+  cfg.stars++; saveCfg();
+  const target = $('#stars'), a = fromEl ? FX.center(fromEl) : { x: innerWidth / 2, y: innerHeight / 2 }, b = FX.center(target);
+  const s = document.createElement('div'); s.className = 'flystar'; s.textContent = '⭐';
+  Object.assign(s.style, { left: (a.x - 32) + 'px', top: (a.y - 32) + 'px' });
+  document.body.appendChild(s);
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${b.x - a.x}px,${b.y - a.y}px) scale(.45)`; s.style.opacity = '.4'; }));
+  setTimeout(() => { s.remove(); $('#starCount').textContent = cfg.stars; FX.bounce(target, 'bump'); SFX.star(); }, 900);
+}
+function celebrate(el, power = 1) { const { x, y } = FX.center(el); FX.burst(x, y, 140, power); SFX.success(); }
+
+/* =========================== NAVIGATION ============================ */
+const MODES = [
+  { id: 'explore', icon: '👂', cls: 'c-red', cats: ['letters', 'numbers', 'colours', 'animals'] },
+  { id: 'quiz', icon: '🎯', cls: 'c-green', cats: ['letters', 'numbers', 'colours', 'animals'] },
+  { id: 'trace', icon: '✏️', cls: 'c-blue', cats: ['letters', 'numbers', 'animals'] },
+  { id: 'write', icon: '🖍️', cls: 'c-yellow', cats: ['letters', 'numbers'] },
+];
+const CAT_LOOK = {
+  letters: { cls: 'c-purple', html: '<span class="abc"><b>A</b><b>B</b><b>C</b></span>' },
+  numbers: { cls: 'c-orange', html: '<span class="abc"><b>1</b><b>2</b><b>3</b></span>' },
+  colours: { cls: 'c-rainbow', html: '<span class="big emoji">🎨</span>' },
+  animals: { cls: 'c-green', html: '<span class="big emoji">🦁</span>' },
+};
+const App = {
+  screen: 'splash', mode: null, cat: null,
+  show(id) {
+    if (this.screen === 'draw' && id !== 'draw') Draw.leave();
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + id));
+    this.screen = id;
+    $('#btnHome').hidden = ['splash', 'home'].includes(id);
+    $('#btnBack').hidden = ['splash', 'home'].includes(id);
+    $$('.bubble').forEach(b => b.remove());
+  },
+  home() { Speech.stop(); if (this.screen === 'admin') Admin.lock(); this.renderHome(); this.show('home'); },
+  back() {
+    Speech.stop();
+    if (this.screen === 'admin') return this.home();
+    if (['explore', 'quiz', 'draw'].includes(this.screen)) return this.openMode(this.mode, true);
+    this.home();
+  },
+  renderHome() {
+    const l = L();
+    $('#modeTiles').innerHTML = MODES.map(m => `<button class="tile chunky ${m.cls}" data-mode="${m.id}" aria-label="${esc(l.modes[m.id])}"><span class="big emoji">${m.icon}</span><span class="lbl">${esc(l.modes[m.id])}</span></button>`).join('');
+  },
+  openMode(mode, quiet) {
+    this.mode = mode;
+    const m = MODES.find(x => x.id === mode), l = L();
+    if (!quiet) speak(l.modes[mode]);
+    $('#catBadge').innerHTML = `<span class="emoji">${m.icon}</span><span>${esc(l.modes[mode])}</span>`;
+    const t = $('#catTiles'); t.classList.toggle('three', m.cats.length === 3);
+    t.innerHTML = m.cats.map(c => `<button class="tile chunky ${CAT_LOOK[c].cls}" data-cat="${c}" aria-label="${esc(l.cats[c])}">${CAT_LOOK[c].html}<span class="lbl">${esc(l.cats[c])}</span></button>`).join('');
+    this.show('cats');
+  },
+  openCat(cat) {
+    this.cat = cat;
+    speak(L().cats[cat]);
+    if (this.mode === 'explore') { Explore.render(); this.show('explore'); }
+    else if (this.mode === 'quiz') { this.show('quiz'); Quiz.start(cat); }
+    else { this.show('draw'); Draw.start(this.mode, cat); }
+  },
+  setLang(lang) {
+    if (!LANGS[lang]) return;
+    cfg.lang = lang; saveCfg();
+    document.documentElement.lang = LANGS[lang].code;
+    $$('.flag').forEach(f => f.classList.toggle('on', f.dataset.lang === lang));
+  },
+  refresh() { // re-render the current screen in the new language
+    if (this.screen === 'home') this.renderHome();
+    else if (this.screen === 'cats') this.openMode(this.mode, true);
+    else if (this.screen === 'explore') Explore.render();
+    else if (this.screen === 'quiz') Quiz.relang();
+    else if (this.screen === 'draw') Draw.relang();
+  },
+};
+
+/* ======================== 1. LISTEN & EXPLORE ======================= */
+const Explore = {
+  items: [],
+  render() {
+    this.items = getItems(App.cat);
+    $('#exploreGrid').innerHTML = this.items.map((it, i) => `<button class="card chunky" data-i="${i}" aria-label="${esc(it.cat === 'letters' ? it.glyph : it.say)}">${itemVisual(it, 'card')}</button>`).join('');
+    $('#exploreGrid').parentElement.scrollTop = 0;
+  },
+  tap(card) {
+    const it = this.items[+card.dataset.i]; if (!it) return;
+    SFX.tap();
+    FX.bounce(card); if (it.cat === 'animals') FX.bounce(card, 'wiggle');
+    if (it.cat === 'animals') FX.bubble(card, `<span class="emoji">${it.emoji}</span> ${esc(it.sound)}`);
+    else if (it.cat === 'letters') FX.bubble(card, `<span class="emoji">${it.emoji}</span> ${esc(it.word)}`);
+    else if (it.cat === 'colours') FX.splash(card, it.hex);
+    else FX.bubble(card, `${it.n} <span class="emoji">${'⭐'.repeat(Math.min(it.n, 5))}${it.n > 5 ? '…' : ''}</span>`);
+    const { x, y } = FX.center(card); FX.sparkle(x, y);
+    speak(exploreSegs(it));
+  },
+};
+
+/* ===================== 2. LISTEN & SELECT (QUIZ) ==================== */
+const Quiz = {
+  cat: null, deck: [], target: null, choices: [], locked: false, round: 0, got: 0, lastId: null,
+  start(cat) { this.cat = cat; this.deck = []; this.got = 0; this.renderStars(); this.next(); },
+  pool() { let p = getItems(this.cat); if (this.cat === 'animals' && cfg.learn.animals !== 'all') p = p.filter(x => x.popular); return p; },
+  next() {
+    const pool = this.pool();
+    if (!this.deck.length) this.deck = shuffle(pool.map(x => x.id));
+    let id = this.deck.pop(); if (id === this.lastId && this.deck.length) { this.deck.unshift(id); id = this.deck.pop(); }
+    this.lastId = id;
+    this.target = pool.find(x => x.id === id);
+    const n = clamp(+cfg.learn.choices || 3, 2, 4);
+    const bad = new Set([this.target.id]);
+    if (this.cat === 'colours') COLOUR_LOOKALIKES.forEach(([a, b]) => { if (this.target.key === a) bad.add('C' + b); if (this.target.key === b) bad.add('C' + a); });
+    const others = shuffle(pool.filter(x => !bad.has(x.id))).slice(0, n - 1);
+    this.choices = shuffle([this.target, ...others]);
+    this.locked = false; this.round++;
+    this.render();
+    const r = this.round; setTimeout(() => { if (r === this.round && App.screen === 'quiz') this.ask(); }, 450);
+  },
+  render() {
+    const box = $('#quizChoices'); this.layout();
+    box.innerHTML = this.choices.map((it, i) => `<button class="choice chunky" data-i="${i}" aria-label="${esc(it.cat === 'letters' ? it.glyph : it.say)}">${itemVisual(it, 'choice')}</button>`).join('');
+    $('#quizText').textContent = quizSeg(this.target);
+  },
+  layout() { // tall phone screens: stack the pictures so each one is bigger
+    const box = $('#quizChoices'), n = this.choices.length || 3, tall = box.clientHeight > box.clientWidth * 1.15;
+    const cols = tall ? (n === 4 ? 2 : 1) : n;
+    box.style.setProperty('--cols', cols); box.style.setProperty('--rows', Math.ceil(n / cols));
+  },
+  relang() { // same pictures, new language
+    const pool = getItems(this.cat), map = new Map(pool.map(x => [x.id, x]));
+    this.target = map.get(this.target.id) || pool[0]; this.choices = this.choices.map(c => map.get(c.id) || c);
+    const wrong = $$('#quizChoices .choice.wrong').map(b => +b.dataset.i);
+    this.render(); wrong.forEach(i => $(`#quizChoices .choice[data-i="${i}"]`)?.classList.add('wrong'));
+    this.ask();
+  },
+  async ask() {
+    const p = $('#quizPrompt'); p.classList.add('talking');
+    await speak(quizSeg(this.target));
+    p.classList.remove('talking');
+  },
+  renderStars() { $('#quizStars').innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="${i < this.got ? 'on' : ''}">⭐</span>`).join(''); },
+  async pick(btn) {
+    if (this.locked) return;
+    const it = this.choices[+btn.dataset.i], r = this.round;
+    if (it.id === this.target.id) {
+      this.locked = true;
+      btn.classList.add('correct'); celebrate(btn);
+      this.got++; this.renderStars(); addStar(btn);
+      await sleep(350);
+      const said = speak(praiseSegs(it));
+      await Promise.all([said, sleep(1700)]);
+      if (r !== this.round || App.screen !== 'quiz') return;
+      if (this.got >= 10) { await Trophy.show(); if (App.screen !== 'quiz') return; this.got = 0; this.renderStars(); }
+      this.next();
+    } else {
+      btn.classList.add('wrong'); SFX.wrong();
+      speak([rand(L().again), quizSeg(this.target)]);
+    }
+  },
+};
+const Trophy = {
+  show() {
+    return new Promise(res => {
+      const o = $('#trophyOverlay'); o.hidden = false;
+      SFX.fanfare(); FX.rain(220); setTimeout(() => FX.burst(innerWidth / 2, innerHeight * 0.7, 160, 1.2), 500);
+      speak(L().trophy);
+      const close = () => { o.hidden = true; o.removeEventListener('click', close); res(); };
+      setTimeout(() => o.addEventListener('click', close), 900);
+      setTimeout(() => { if (!o.hidden) close(); }, 7000);
+    });
+  },
+};
+
+/* ================ 3 & 4. DRAWING BOARD (trace / write) ============== */
+const BRUSHES = ['#FF3B30', '#1E63E9', '#FFC400', '#1FB25A', '#8E44D6', 'rainbow'];
+class Board {
+  constructor(el, hooks) {
+    this.el = el; this.hooks = hooks;
+    [this.guide, this.ink, this.top] = ['.guide', '.ink', '.top'].map(s => el.querySelector(s));
+    this.g = this.guide.getContext('2d'); this.i = this.ink.getContext('2d'); this.t = this.top.getContext('2d');
+    this.color = BRUSHES[0]; this.hue = 0;
+    this.ptrs = new Map(); this.strokes = []; this.samples = []; this.dots = [];
+    this.item = null; this.mode = 'trace'; this.done = false; this.W = 0; this.H = 0;
+    const tp = this.top;
+    tp.addEventListener('pointerdown', e => this.down(e));
+    tp.addEventListener('pointermove', e => this.move(e));
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => tp.addEventListener(ev, e => this.up(e)));
+    tp.addEventListener('contextmenu', e => e.preventDefault());
+    new ResizeObserver(() => this.resize()).observe(el);
+  }
+  resize(force) {
+    const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return;
+    if (!force && Math.abs(w - this.W) < 24 && Math.abs(h - this.H) < 24) return;
+    // small changes (mobile toolbars) while drawing: keep the ink, the bitmap just stretches a little
+    if (!force && this.strokes.length && Math.abs(w / this.W - 1) < 0.15 && Math.abs(h / this.H - 1) < 0.15) return;
+    this.W = w; this.H = h; this.dpr = Math.min(2, devicePixelRatio || 1);
+    for (const c of [this.guide, this.ink, this.top]) { c.width = Math.round(this.W * this.dpr); c.height = Math.round(this.H * this.dpr); c.getContext('2d').setTransform(this.dpr, 0, 0, this.dpr, 0, 0); }
+    this.brush = clamp(Math.min(this.W, this.H) * 0.06, 16, 46);
+    if (this.item) this.build();
+  }
+  async load(item, mode) {
+    this.item = item; this.mode = mode;
+    await Shape.ensureFonts();
+    if (this.item !== item) return;
+    this.resize(true);
+  }
+  /* Build the template: shape, analysis grid, dotted guide. */
+  build() {
+    const it = this.item, W = this.W, H = this.H, isEmoji = it.cat === 'animals';
+    this.clearInk(); this.done = false; this.el.classList.remove('faded');
+    const src = Shape.source(isEmoji ? it.emoji : it.glyph, isEmoji);
+    this.src = src;
+    const fit = Shape.fit(src.bbox, W, H - 26, isEmoji ? 0.74 : 0.78); this.fit = fit;
+    const k = Math.max(fit.w, fit.h) / (isEmoji ? 170 : 150), aw = Math.ceil(W / k), ah = Math.ceil(H / k);
+    const rr = { x: fit.x / k, y: fit.y / k, w: fit.w / k, h: fit.h / k };
+    let m = Shape.mask(src, aw, ah, rr, isEmoji ? 60 : 110), line;
+    if (isEmoji) { m = Shape.close(m, aw, ah, 2.5); line = Shape.boundary(m, aw, ah); }
+    else {
+      const inv = m.map(v => v ? 0 : 1), half = Shape.dist(inv, aw, ah);
+      let mx = 0; for (let j = 0; j < half.length; j++) if (m[j] && half[j] > mx) mx = half[j];
+      line = Shape.prune(Shape.thin(m, aw, ah), aw, ah, Math.max(3, Math.round(mx * 1.3)));
+    }
+    this.k = k; this.aw = aw; this.ah = ah; this.dt = Shape.dist(m, aw, ah);
+    const spacing = clamp(Math.min(W, H) * 0.05, 20, 44);
+    this.dotR = clamp(this.brush * 0.28, 6, 12);
+    this.dots = Shape.sample(line, aw, ah, spacing / k).map(([x, y]) => ({ x: (x + 0.5) * k, y: (y + 0.5) * k, hit: false }));
+    this.drawGuide(); this.drawDots(); this.meter(0);
+  }
+  drawPaper() { // handwriting lines for writing mode
+    const g = this.g, f = this.fit; g.clearRect(0, 0, this.W, this.H);
+    g.save(); g.lineWidth = 3; g.strokeStyle = 'rgba(47,123,255,.28)';
+    const lines = [f.y, f.y + f.h / 2, f.y + f.h];
+    lines.forEach((y, n) => { g.setLineDash(n === 1 ? [14, 12] : []); g.beginPath(); g.moveTo(18, y); g.lineTo(this.W - 18, y); g.stroke(); });
+    g.restore();
+  }
+  drawShape(alpha = 1, fill = '#E4E9FF') {
+    const g = this.g, f = this.fit, b = this.src.bbox;
+    g.save(); g.globalAlpha = alpha;
+    if (this.src.isEmoji) g.drawImage(this.src.canvas, b.x, b.y, b.w, b.h, f.x, f.y, f.w, f.h);
+    else g.drawImage(Shape.tinted(this.src, fill), b.x, b.y, b.w, b.h, f.x, f.y, f.w, f.h);
+    g.restore();
+  }
+  drawGuide() {
+    this.g.clearRect(0, 0, this.W, this.H);
+    if (this.mode === 'write') { this.drawPaper(); return; }
+    this.drawShape(this.src.isEmoji ? 0.2 : 1);
+  }
+  drawDots(onGuide) {
+    const c = onGuide ? this.g : this.t; if (!onGuide) c.clearRect(0, 0, this.W, this.H);
+    if (this.mode === 'write' && !onGuide) return;
+    for (const d of this.dots) {
+      if (d.hit) continue;
+      c.beginPath(); c.arc(d.x, d.y, this.dotR + 3, 0, 7); c.fillStyle = '#fff'; c.fill();
+      c.beginPath(); c.arc(d.x, d.y, this.dotR, 0, 7); c.fillStyle = '#1B1F3B'; c.fill();
+    }
+  }
+  meter(p) { const m = this.el.querySelector('.meter'); m.style.display = this.mode === 'trace' ? '' : 'none'; m.firstElementChild.style.width = Math.round(p * 100) + '%'; }
+  clearInk() {
+    this.i.clearRect(0, 0, this.W, this.H); this.strokes = []; this.samples = []; this.ptrs.clear();
+    for (const d of this.dots) d.hit = false;
+    this.el.classList.remove('faded'); this.done = false;
+    if (this.item && this.fit) { this.drawGuide(); this.drawDots(); this.meter(0); }
+  }
+  pos(e) { const r = this.rect || this.top.getBoundingClientRect(); return { x: (e.clientX - r.left) * this.W / r.width, y: (e.clientY - r.top) * this.H / r.height }; }
+  stroke(a, b, ctrl) {
+    const c = this.i; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = this.brush;
+    if (this.color === 'rainbow') { this.hue = (this.hue + 4) % 360; c.strokeStyle = `hsl(${this.hue},95%,52%)`; } else c.strokeStyle = this.color;
+    c.beginPath(); c.moveTo(a.x, a.y);
+    if (ctrl) c.quadraticCurveTo(ctrl.x, ctrl.y, b.x, b.y); else c.lineTo(b.x + 0.01, b.y);
+    c.stroke();
+  }
+  down(e) {
+    e.preventDefault();
+    if (this.ptrs.size >= 2) return; // ignore extra palms/fingers
+    try { this.top.setPointerCapture(e.pointerId); } catch {}
+    this.rect = this.top.getBoundingClientRect();
+    const p = this.pos(e), st = [p];
+    this.ptrs.set(e.pointerId, { last: p, mid: p, st });
+    this.strokes.push(st);
+    this.stroke(p, p); this.hits(p, p);
+    this.hooks.onStart && this.hooks.onStart();
+  }
+  move(e) {
+    const s = this.ptrs.get(e.pointerId); if (!s) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) {
+      const p = this.pos(ev); if (Math.hypot(p.x - s.last.x, p.y - s.last.y) < 1.5) continue;
+      const mid = { x: (s.last.x + p.x) / 2, y: (s.last.y + p.y) / 2 };
+      this.stroke(s.mid, mid, s.last); this.hits(s.last, p);
+      s.st.push(p); s.mid = mid; s.last = p;
+    }
+  }
+  up(e) {
+    const s = this.ptrs.get(e.pointerId); if (!s) return;
+    this.stroke(s.mid, s.last); this.ptrs.delete(e.pointerId);
+    this.hooks.onEnd && this.hooks.onEnd();
+  }
+  hits(a, b) {
+    // remember ink samples (used to check the child stayed near the shape)
+    const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 6));
+    for (let k = 1; k <= n; k++) this.samples.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n });
+    if (this.mode !== 'trace' || this.done) return;
+    const R = this.brush / 2 + this.dotR * 0.9; let any = false;
+    const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy;
+    for (const d of this.dots) {
+      if (d.hit) continue;
+      const t = L2 ? clamp(((d.x - a.x) * dx + (d.y - a.y) * dy) / L2, 0, 1) : 0;
+      if (Math.hypot(a.x + dx * t - d.x, a.y + dy * t - d.y) <= R) { d.hit = true; any = true; const r = this.rect || this.top.getBoundingClientRect(); FX.sparkle(r.left + d.x * r.width / this.W, r.top + d.y * r.height / this.H, this.color === 'rainbow' ? null : this.color); }
+    }
+    if (any) {
+      const p = this.progress(); this.drawDots(); this.meter(p);
+      const now = performance.now(); if (!this.lastPop || now - this.lastPop > 55) { SFX.pop(p); this.lastPop = now; }
+      this.hooks.onProgress && this.hooks.onProgress(p);
+    }
+  }
+  progress() { return this.dots.length ? this.dots.filter(d => d.hit).length / this.dots.length : 0; }
+  precision(tolPx) { // share of ink that landed on or near the shape
+    if (!this.samples.length) return 0;
+    let ok = 0; const tol = tolPx / this.k;
+    for (const s of this.samples) { const x = Math.floor(s.x / this.k), y = Math.floor(s.y / this.k); if (x >= 0 && y >= 0 && x < this.aw && y < this.ah && this.dt[y * this.aw + x] <= tol) ok++; }
+    return ok / this.samples.length;
+  }
+  inkLength() { let L = 0; for (const s of this.strokes) for (let i = 1; i < s.length; i++) L += Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y); return L; }
+  win() {
+    this.done = true;
+    const it = this.item;
+    this.t.clearRect(0, 0, this.W, this.H);
+    this.g.clearRect(0, 0, this.W, this.H);
+    if (this.src.isEmoji) this.drawShape(1);
+    else this.drawShape(1, (x, b) => { const gr = x.createLinearGradient(b.x, 0, b.x + b.w, 0); ['#FF4D4F', '#FFC81A', '#1FB25A', '#2F7BFF', '#8E5CF7'].forEach((c, i) => gr.addColorStop(i / 4, c)); return gr; });
+    this.el.classList.add('faded'); FX.bounce(this.el, 'win'); this.meter(1);
+    return it;
+  }
+  hint() { // writing mode: flash the dotted template for a moment
+    if (!this.fit) return;
+    this.drawPaper(); this.drawShape(0.9); this.drawDots(true);
+    clearTimeout(this.hintT); this.hintT = setTimeout(() => { if (!this.done) this.drawGuide(); }, 2600);
+  }
+}
+
+const TRACE_LEVELS = { easy: { cover: 0.75, prec: 0 }, normal: { cover: 0.85, prec: 0.35 }, tricky: { cover: 0.93, prec: 0.55 } };
+const Draw = {
+  board: null, mode: 'trace', cat: null, items: [], idx: 0, idleT: null,
+  init() {
+    this.board = new Board($('#board'), {
+      onStart: () => { clearTimeout(this.idleT); },
+      onEnd: () => { if (this.mode === 'write') { clearTimeout(this.idleT); this.idleT = setTimeout(() => this.check(true), 1700); } },
+      onProgress: p => this.traceProgress(p),
+    });
+    const pal = $('#palette');
+    pal.innerHTML = BRUSHES.map((c, i) => `<button class="swatch ${c === 'rainbow' ? 'rainbow' : ''} ${i === 0 ? 'on' : ''}" data-c="${c}" style="--c:${c}" aria-label="Brush colour"></button>`).join('') +
+      `<span class="sep"></span><button class="tool hint" id="toolHint" aria-label="Show me"><span class="emoji">💡</span></button>` +
+      `<button class="tool check" id="toolCheck" aria-label="Check"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
+      `<button class="tool trash" id="toolTrash" aria-label="Clear"><span class="emoji">🗑️</span></button>`;
+    pal.addEventListener('click', e => {
+      const sw = e.target.closest('.swatch');
+      if (sw) { $$('.swatch', pal).forEach(s => s.classList.toggle('on', s === sw)); this.board.color = sw.dataset.c; SFX.tap(); return; }
+      if (e.target.closest('#toolTrash')) { SFX.tone({ f: 500, f2: 180, d: 0.25, type: 'triangle', v: 0.18 }); this.board.clearInk(); $('#drawNext').classList.remove('ready'); }
+      if (e.target.closest('#toolCheck')) this.check(false);
+      if (e.target.closest('#toolHint')) { SFX.tap(); this.board.hint(); speak(nameSeg(this.item())); }
+    });
+    $('#drawPrev').addEventListener('click', () => this.go(-1));
+    $('#drawNext').addEventListener('click', () => this.go(1));
+    $('#drawTarget').addEventListener('click', () => this.prompt());
+  },
+  item() { return this.items[this.idx]; },
+  start(mode, cat) {
+    this.mode = mode; this.cat = cat; this.items = getItems(cat); this.idx = 0;
+    $('#toolCheck').style.display = mode === 'write' ? '' : 'none';
+    $('#toolHint').style.display = mode === 'write' ? '' : 'none';
+    this.load(true);
+  },
+  leave() { clearTimeout(this.idleT); },
+  relang() { const id = this.item() && this.item().id; this.items = getItems(this.cat); const j = this.items.findIndex(x => x.id === id); this.idx = j >= 0 ? j : Math.min(this.idx, this.items.length - 1); this.load(false); },
+  go(d) { SFX.tap(); this.idx = (this.idx + d + this.items.length) % this.items.length; this.load(false); },
+  async load(first) {
+    const it = this.item();
+    $('#drawNext').classList.remove('ready');
+    $('#drawTv').innerHTML = it.cat === 'animals' ? `<span class="emoji">${it.emoji}</span>` : `<span class="glyph" style="color:${it.color}">${it.glyph}</span>`;
+    $('#drawText').textContent = it.cat === 'letters' ? `${it.glyph} – ${it.word}` : it.say;
+    await this.board.load(it, this.mode);
+    if (!first) this.prompt(); else setTimeout(() => this.prompt(), 900);
+  },
+  async prompt() {
+    const it = this.item(), t = $('#drawTarget'); t.classList.add('talking');
+    await speak(this.mode === 'trace' ? [nameSeg(it), L().trace] : [L().write, nameSeg(it)]);
+    t.classList.remove('talking');
+  },
+  traceProgress(p) {
+    const lv = TRACE_LEVELS[cfg.learn.trace] || TRACE_LEVELS.easy, b = this.board;
+    const need = lv.cover * (this.item().cat === 'animals' ? 0.92 : 1);
+    if (p >= need && !b.done) {
+      if (lv.prec && b.precision(b.brush * 1.1) < lv.prec) return;
+      this.success();
+    }
+  },
+  check(auto) {
+    clearTimeout(this.idleT);
+    const b = this.board; if (b.done || this.mode !== 'write') return;
+    if (b.inkLength() < Math.min(b.W, b.H) * 0.25) { if (!auto) { SFX.wrong(); b.hint(); speak([L().write, nameSeg(this.item())]); } return; }
+    const glyphs = this.items.map(x => x.glyph);
+    const res = Shape.recognise(b.strokes, this.item().glyph, glyphs, cfg.learn.write);
+    this.lastScore = res;
+    if (res.ok) this.success();
+    else if (!auto) { SFX.wrong(); FX.bounce(b.el, 'boing'); b.hint(); speak([rand(L().again)]); }
+  },
+  async success() {
+    const it = this.board.win();
+    celebrate(this.board.el, 1.1); addStar(this.board.el);
+    $('#drawNext').classList.add('ready');
+    await sleep(380);
+    speak(praiseSegs(it));
+  },
+};
+
+/* ============================ ADMIN AREA ============================ */
+const ADMIN_USER = 'admin', ADMIN_PASS = 'happy';
+const FLAG_SVG = lang => $(`.flag[data-lang="${lang}"] svg`).outerHTML;
+const Admin = {
+  unlocked: false, holdT: null, holdStart: 0, raf: 0, preAbort: false,
+  initGate() {
+    const b = $('#btnAdmin');
+    const stop = () => { clearTimeout(this.holdT); cancelAnimationFrame(this.raf); b.style.setProperty('--p', 0); };
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault(); this.holdStart = performance.now();
+      const anim = () => { b.style.setProperty('--p', Math.min(1, (performance.now() - this.holdStart) / 2000)); this.raf = requestAnimationFrame(anim); }; anim();
+      this.holdT = setTimeout(() => { stop(); this.askLogin(); }, 2000);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener('click', e => { if (e.detail === 0) this.askLogin(); }); // keyboard users
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    $('#loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if ($('#loginUser').value.trim().toLowerCase() === ADMIN_USER && $('#loginPass').value === ADMIN_PASS) {
+        $('#loginOverlay').hidden = true; this.unlocked = true; Speech.stop(); this.open();
+      } else { $('#loginErr').textContent = 'Wrong username or password.'; FX.bounce($('#loginForm'), 'shake'); $('#loginPass').value = ''; }
+    });
+    $('#loginCancel').addEventListener('click', () => { $('#loginOverlay').hidden = true; });
+  },
+  askLogin() {
+    if (this.unlocked) return this.open();
+    $('#loginErr').textContent = ''; $('#loginUser').value = ''; $('#loginPass').value = '';
+    $('#loginOverlay').hidden = false; setTimeout(() => $('#loginUser').focus(), 50);
+  },
+  lock() { this.unlocked = false; this.preAbort = true; },
+  open() { this.fill(); App.show('admin'); this.refreshCount(); },
+  fill() {
+    $$('input[name=engine]').forEach(r => r.checked = r.value === cfg.engine);
+    $('#dvOffline').checked = cfg.device.offlineOnly;
+    $('#dvRate').value = cfg.device.rate; $('#dvPitch').value = cfg.device.pitch;
+    $('#orKey').value = cfg.or.key; $('#orPaid').checked = cfg.or.includePaid;
+    $('#orSpeed').value = cfg.or.speed; $('#orTimeout').value = cfg.or.timeout; $('#orPcmRate').value = cfg.or.pcmRate;
+    $('#orModelCustom').value = cfg.or.model;
+    const setSeg = (name, v) => $$(`input[name=${name}]`).forEach(r => r.checked = r.value === String(v));
+    setSeg('trace', cfg.learn.trace); setSeg('write', cfg.learn.write); setSeg('choices', cfg.learn.choices); setSeg('animals', cfg.learn.animals);
+    $('#sfxVol').value = cfg.learn.sfx; $('#optLabels').checked = cfg.learn.labels; $('#optCalm').checked = cfg.learn.calm;
+    this.showVals(); this.renderDeviceRows(); this.renderModelSelect(); this.renderORLangs();
+  },
+  showVals() { $('#dvRateV').textContent = (+cfg.device.rate).toFixed(2) + '×'; $('#dvPitchV').textContent = (+cfg.device.pitch).toFixed(2); $('#orSpeedV').textContent = (+cfg.or.speed).toFixed(2) + '×'; },
+  renderDeviceRows() {
+    const box = $('#dvRows'); if (!box) return;
+    if (!('speechSynthesis' in window)) { box.innerHTML = '<div class="status bad">This browser has no speech synthesis. Use OpenRouter voices or another browser.</div>'; return; }
+    Speech.loadVoices();
+    const warn = [];
+    box.innerHTML = LANG_KEYS.map(lang => {
+      const list = Speech.langVoices(lang), chosen = Speech.pickVoice(lang);
+      const exact = list.filter(v => v.lang.replace('_', '-').toLowerCase() === LANGS[lang].code.toLowerCase());
+      if (!list.length) warn.push(`No ${LANGS[lang].name} voice found on this device.`);
+      else if (!exact.length) warn.push(`No ${LANGS[lang].code} voice – using ${list[0].lang} instead.`);
+      const opts = [`<option value="">Automatic (best ${LANGS[lang].code} voice)</option>`].concat(list.map(v => `<option value="${esc(v.voiceURI)}" ${cfg.device.voices[lang] === v.voiceURI ? 'selected' : ''}>${esc(v.name)} – ${esc(v.lang)} ${v.localService ? '(offline)' : '(online)'}</option>`));
+      return `<div class="langrow"><span class="fl">${FLAG_SVG(lang)}</span><select data-dv="${lang}" aria-label="${LANGS[lang].name} voice">${opts.join('')}</select><button class="btn" type="button" data-dvtest="${lang}">▶ Test</button></div>` +
+        `<div class="hint" style="margin:-4px 0 4px 56px">Now using: <b>${chosen ? esc(chosen.name) + ' (' + esc(chosen.lang) + ')' : 'browser default'}</b></div>`;
+    }).join('');
+    const st = $('#dvStatus');
+    st.className = 'status ' + (warn.length ? 'bad' : 'good');
+    st.innerHTML = warn.length ? warn.map(esc).join('<br>') + '<br>Tip: Microsoft Edge has free online natural voices for all three languages, or switch to OpenRouter voices.' : `${Speech.voices.length} voices available on this device.`;
+  },
+  renderModelSelect() {
+    const sel = $('#orModel'), list = OpenRouter.models.filter(m => m.free || cfg.or.includePaid);
+    const cur = cfg.or.model;
+    let html = '<option value="">– choose a model –</option>' + list.map(m => `<option value="${esc(m.id)}" ${m.id === cur ? 'selected' : ''}>${m.free ? '🆓 ' : '💲 '}${esc(m.name || m.id)}</option>`).join('');
+    if (cur && !list.some(m => m.id === cur)) html += `<option value="${esc(cur)}" selected>${esc(cur)}</option>`;
+    sel.innerHTML = html;
+    const p = OpenRouter.params(), info = $('#orModelInfo');
+    if (!cur) { info.textContent = 'No model chosen yet.'; info.className = 'status'; return; }
+    if (!p) { info.textContent = `Model “${cur}”: details unknown (press “Find free voice models” to load them). Requests will send only text, voice and mp3 format.`; info.className = 'status'; return; }
+    const bits = [];
+    bits.push(`Voices: ${p.voice && p.voice.type === 'enum' ? p.voice.values.length + ' to choose from' : 'free text / optional'}`);
+    bits.push(`Formats: ${(p.response_format && p.response_format.values || ['mp3']).join(', ')}`);
+    if (p.speed) bits.push(`Speed ${p.speed.min}–${p.speed.max}`);
+    if (p.instructions) bits.push('Accepts style instructions');
+    if (cfg.or.meta.languages) bits.push('Languages: ' + cfg.or.meta.languages.slice(0, 12).join(', '));
+    info.innerHTML = `<b>${esc(cfg.or.meta.name || cur)}</b>${cfg.or.meta.free ? ' – free' : ' – <b>paid</b>'}<br>${esc(bits.join(' · '))}`;
+    info.className = 'status ' + (cfg.or.meta.free ? 'good' : '');
+  },
+  renderORLangs() {
+    const p = OpenRouter.params();
+    $('#orLangs').innerHTML = LANG_KEYS.map(lang => {
+      let voiceCtl;
+      if (p && p.voice && p.voice.type === 'enum') {
+        const vs = p.voice.values, mine = vs.filter(v => v.toLowerCase().endsWith('-' + lang)), list = mine.length ? mine : vs;
+        voiceCtl = `<select data-orv="${lang}">` + list.map(v => `<option ${OpenRouter.voiceFor(lang) === v ? 'selected' : ''}>${esc(v)}</option>`).join('') + '</select>';
+      } else voiceCtl = `<input data-orv="${lang}" value="${esc(cfg.or.voices[lang])}" placeholder="voice id (optional)" spellcheck="false">`;
+      const instr = (!p || p.instructions) ? `<label class="field" style="font-weight:500">Style instructions ${p ? '' : '(only sent if the model supports them)'}<textarea data-ori="${lang}">${esc(cfg.or.instructions[lang])}</textarea></label>` : '';
+      return `<div class="langcard"><div class="langrow"><span class="fl">${FLAG_SVG(lang)}</span><label class="field" style="font-weight:600">${LANGS[lang].name} voice ${voiceCtl}</label><button class="btn" type="button" data-ortest="${lang}">▶ Test</button></div>${instr}</div>`;
+    }).join('');
+  },
+  async loadModels() {
+    const btn = $('#orLoad'); btn.disabled = true; btn.textContent = '⏳ Loading…';
+    try {
+      const [sm, pm] = await Promise.allSettled([
+        fetch(`${OR_BASE}/audio/speech/models`).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))),
+        fetch(`${OR_BASE}/models?output_modalities=speech`).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))),
+      ]);
+      const price = new Map();
+      if (pm.status === 'fulfilled') for (const m of (pm.value.data || [])) price.set(m.id, m);
+      const free = id => { const m = price.get(id), p = m && m.pricing; return /:free$/.test(id) || (!!p && +p.prompt === 0 && +p.completion === 0 && !+(p.request || 0)); };
+      let list = [];
+      if (sm.status === 'fulfilled') {
+        list = (sm.value.data || []).map(m => {
+          const out = (m.output_modalities || []).find(o => o.type === 'speech') || ((m.endpoints || [])[0] && (m.endpoints[0].output_modalities || []).find(o => o.type === 'speech')) || {};
+          return { id: m.id, name: m.name || m.id, free: free(m.id), params: out.supported_parameters || {}, languages: out.languages || null };
+        });
+      } else if (pm.status === 'fulfilled') list = [...price.values()].map(m => ({ id: m.id, name: m.name, free: free(m.id), params: null }));
+      else throw sm.reason || new Error('Could not reach openrouter.ai');
+      list.sort((a, b) => (b.free - a.free) || a.name.localeCompare(b.name));
+      OpenRouter.models = list;
+      const cur = list.find(m => m.id === cfg.or.model);
+      if (cur) cfg.or.meta = cur;
+      else if (!cfg.or.model) { const first = list.find(m => m.free); if (first) { cfg.or.model = first.id; cfg.or.meta = first; } }
+      saveCfg();
+      toast(`${list.filter(m => m.free).length} free voice models found (${list.length} in total).`);
+    } catch (e) { toast('Could not load models: ' + e.message); OpenRouter.status('Loading models failed: ' + e.message, 'bad'); }
+    btn.disabled = false; btn.textContent = '🔎 Find free voice models';
+    this.fill();
+  },
+  chooseModel(id) {
+    cfg.or.model = id.trim();
+    cfg.or.meta = OpenRouter.models.find(m => m.id === cfg.or.model) || (cfg.or.meta && cfg.or.meta.id === cfg.or.model ? cfg.or.meta : null);
+    cfg.or.voices = { en: '', es: '', de: '' };
+    OpenRouter.mem.clear(); saveCfg(); this.fill();
+  },
+  async testOR(lang) {
+    if (!cfg.or.key) return toast('Paste your OpenRouter API key first.');
+    if (!cfg.or.model) return toast('Choose a voice model first.');
+    const sample = { en: 'Hello! Dog. Woof woof!', es: '¡Hola! Perro. ¡Guau guau!', de: 'Hallo! Hund. Wuff wuff!' }[lang];
+    OpenRouter.status(`Testing ${LANGS[lang].name}…`);
+    try {
+      const t0 = performance.now(), buf = await OpenRouter.getClip(sample, lang);
+      OpenRouter.status(`✅ ${LANGS[lang].name} works (${Math.round(performance.now() - t0)} ms, ${buf.duration.toFixed(1)} s of audio).`, 'good');
+      Speech.stop(); Speech.playBuffer(buf, Speech.token);
+    } catch (e) { OpenRouter.cooldownUntil = 0; OpenRouter.status(`❌ ${LANGS[lang].name}: ${e.message}`, 'bad'); }
+  },
+  async refreshCount() { const c = $('#orCount'); if (c) c.textContent = await IDB.count(); },
+  allSegments(lang, scope) {
+    const l = LANGS[lang], set = new Set();
+    const add = segs => (Array.isArray(segs) ? segs : [segs]).forEach(s => set.add(segText(s)));
+    const prev = cfg.lang; cfg.lang = lang;
+    try {
+      add([l.hello, l.trace, l.write, l.trophy, l.name, ...l.praise, ...l.again, ...Object.values(l.modes), ...Object.values(l.cats)]);
+      const cats = scope === 'all' ? ['letters', 'numbers', 'colours', 'animals'] : ['letters', 'numbers', 'colours'];
+      for (const c of cats) for (const it of getItems(c, lang)) { add(exploreSegs(it)); add(quizSeg(it)); }
+    } finally { cfg.lang = prev; }
+    return [...set];
+  },
+  async precache() {
+    if (!cfg.or.key || !cfg.or.model) return toast('Set an API key and a model first.');
+    const lang = cfg.lang, segs = this.allSegments(lang, $('#orPreScope').value);
+    const prog = $('#orPreProg'), msg = $('#orPreMsg'), go = $('#orPre'), stop = $('#orPreStop');
+    this.preAbort = false; go.disabled = true; stop.disabled = false; prog.max = segs.length; prog.value = 0;
+    let got = 0, skipped = 0, failed = 0;
+    for (let i = 0; i < segs.length && !this.preAbort; i++) {
+      prog.value = i; msg.textContent = `${LANGS[lang].name}: ${i}/${segs.length} – “${segs[i]}”`;
+      if (await OpenRouter.has(segs[i], lang)) { skipped++; continue; }
+      try { await OpenRouter.getClip(segs[i], lang); got++; await sleep(3200); }
+      catch (e) {
+        failed++;
+        if (e.status === 429) { msg.textContent = 'Rate limit reached – waiting 60 s…'; await sleep(60000); i--; if (failed > 4) break; continue; }
+        if ([401, 402, 403].includes(e.status)) { msg.textContent = 'Stopped: ' + e.message; break; }
+        await sleep(3000);
+      }
+    }
+    OpenRouter.cooldownUntil = 0;
+    prog.value = prog.max; go.disabled = false; stop.disabled = true;
+    msg.textContent = `${this.preAbort ? 'Stopped' : 'Done'}: ${got} downloaded, ${skipped} already saved, ${failed} failed.`;
+    this.refreshCount();
+  },
+  bind() {
+    const S = () => { saveCfg(); this.showVals(); };
+    $('#adminLock').addEventListener('click', () => App.home());
+    $$('input[name=engine]').forEach(r => r.addEventListener('change', () => { cfg.engine = r.value; OpenRouter.cooldownUntil = 0; S(); }));
+    $('#dvOffline').addEventListener('change', e => { cfg.device.offlineOnly = e.target.checked; S(); this.renderDeviceRows(); });
+    $('#dvRate').addEventListener('input', e => { cfg.device.rate = +e.target.value; S(); });
+    $('#dvPitch').addEventListener('input', e => { cfg.device.pitch = +e.target.value; S(); });
+    $('#dvRows').addEventListener('change', e => { const s = e.target.closest('[data-dv]'); if (s) { cfg.device.voices[s.dataset.dv] = s.value; S(); this.renderDeviceRows(); } });
+    $('#dvRows').addEventListener('click', e => {
+      const b = e.target.closest('[data-dvtest]'); if (!b) return; const lang = b.dataset.dvtest;
+      Speech.stop(); Speech.speakDevice([LANGS[lang].hello, getItems('animals', lang)[0].say, { t: getItems('animals', lang)[0].sound, fx: 'sound' }], lang, Speech.token);
+    });
+    $('#orKey').addEventListener('change', e => { cfg.or.key = e.target.value.trim(); OpenRouter.cooldownUntil = 0; S(); });
+    $('#orKeyShow').addEventListener('click', () => { const k = $('#orKey'); k.type = k.type === 'password' ? 'text' : 'password'; });
+    $('#orLoad').addEventListener('click', () => this.loadModels());
+    $('#orPaid').addEventListener('change', e => { cfg.or.includePaid = e.target.checked; S(); this.renderModelSelect(); });
+    $('#orModel').addEventListener('change', e => { if (e.target.value) { $('#orModelCustom').value = e.target.value; this.chooseModel(e.target.value); } });
+    $('#orModelCustom').addEventListener('change', e => this.chooseModel(e.target.value));
+    $('#orLangs').addEventListener('change', e => {
+      const v = e.target.closest('[data-orv]'), ins = e.target.closest('[data-ori]');
+      if (v) { cfg.or.voices[v.dataset.orv] = v.value.trim(); S(); }
+      if (ins) { cfg.or.instructions[ins.dataset.ori] = ins.value.trim(); S(); }
+    });
+    $('#orLangs').addEventListener('click', e => { const b = e.target.closest('[data-ortest]'); if (b) this.testOR(b.dataset.ortest); });
+    $('#orSpeed').addEventListener('input', e => { cfg.or.speed = +e.target.value; S(); });
+    $('#orTimeout').addEventListener('change', e => { cfg.or.timeout = clamp(+e.target.value || 7, 2, 30); S(); });
+    $('#orPcmRate').addEventListener('change', e => { cfg.or.pcmRate = clamp(+e.target.value || 24000, 8000, 48000); OpenRouter.mem.clear(); S(); });
+    $('#orClear').addEventListener('click', async () => { if (!confirm('Delete all saved voice clips on this device?')) return; await IDB.clear(); OpenRouter.mem.clear(); this.refreshCount(); toast('Saved clips deleted.'); });
+    $('#orPre').addEventListener('click', () => this.precache());
+    $('#orPreStop').addEventListener('click', () => { this.preAbort = true; });
+    const seg = (name, fn) => $$(`input[name=${name}]`).forEach(r => r.addEventListener('change', () => { fn(r.value); S(); }));
+    seg('trace', v => cfg.learn.trace = v); seg('write', v => cfg.learn.write = v); seg('choices', v => cfg.learn.choices = +v); seg('animals', v => cfg.learn.animals = v);
+    $('#sfxVol').addEventListener('input', e => { cfg.learn.sfx = +e.target.value; SFX.setVolume(cfg.learn.sfx); S(); });
+    $('#sfxVol').addEventListener('change', () => SFX.success());
+    $('#optLabels').addEventListener('change', e => { cfg.learn.labels = e.target.checked; applyLook(); S(); });
+    $('#optCalm').addEventListener('change', e => { cfg.learn.calm = e.target.checked; applyLook(); S(); });
+    $('#resetStars').addEventListener('click', () => { if (confirm('Reset the star counter to 0?')) { cfg.stars = 0; S(); $('#starCount').textContent = 0; } });
+  },
+};
+function applyLook() { document.body.classList.toggle('nolabels', !cfg.learn.labels); document.body.classList.toggle('calm', !!cfg.learn.calm); }
+
+/* =============================== START ============================== */
+function init() {
+  applyLook(); App.setLang(cfg.lang); $('#starCount').textContent = cfg.stars;
+  Draw.init(); Admin.initGate(); Admin.bind();
+  Shape.ensureFonts();
+  $('#btnStart').addEventListener('click', () => {
+    SFX.unlock(); SFX.success();
+    speak(L().hello);
+    FX.burst(innerWidth / 2, innerHeight * 0.65, 120);
+    App.renderHome(); App.show('home');
+  });
+  $('#btnHome').addEventListener('click', () => { SFX.tap(); App.home(); });
+  $('#btnBack').addEventListener('click', () => { SFX.tap(); App.back(); });
+  $('#flags').addEventListener('click', e => {
+    const f = e.target.closest('.flag'); if (!f) return;
+    SFX.unlock(); SFX.tap(); FX.bounce(f, 'boing');
+    App.setLang(f.dataset.lang);
+    const { x, y } = FX.center(f); FX.sparkle(x, y);
+    if (App.screen === 'quiz' || App.screen === 'draw') App.refresh();
+    else { speak(L().name); App.refresh(); }
+    if (App.screen === 'admin') Admin.fill();
+  });
+  $('#modeTiles').addEventListener('click', e => { const t = e.target.closest('[data-mode]'); if (t) { SFX.tap(); FX.bounce(t); setTimeout(() => App.openMode(t.dataset.mode), 120); } });
+  $('#catTiles').addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) { SFX.tap(); FX.bounce(t); setTimeout(() => App.openCat(t.dataset.cat), 120); } });
+  $('#exploreGrid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) Explore.tap(c); });
+  $('#quizChoices').addEventListener('click', e => { const c = e.target.closest('.choice'); if (c) Quiz.pick(c); });
+  $('#quizPrompt').addEventListener('click', () => Quiz.ask());
+  // no pinch-zoom / double-tap zoom surprises for little fingers
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('dblclick', e => { if (!e.target.closest('input,textarea,select')) e.preventDefault(); }, { passive: false });
+  // a long-press "copy/save image" menu would interrupt play
+  document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea,select,.admin')) e.preventDefault(); });
+  window.TinyTalk = { cfg, Shape, Speech, OpenRouter, Draw, Quiz, App, getItems }; // handy for grown-ups debugging
+}
+init();
+</script>
+</body>
+</html>
