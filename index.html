@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#8FD8FF">
 <title>Tiny Talk – letters, numbers, colours &amp; animals</title>
+<meta name="claude:search" content="A bright, big-button learning app for toddlers: letters, numbers, colours and over 100 animals with their sounds, spoken in British English, Spanish or German. Children tap cards to hear words, answer spoken picture quizzes, trace dotted letters and animal outlines, and draw letters that the app recognises, with confetti and stars as rewards. Grown-ups configure voices in a locked settings page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%A5%3C/text%3E%3C/svg%3E">
 <!-- One-time online dependencies (cached by the browser; the app still works offline with system fonts) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1937,7 +1938,7 @@ const Admin = {
     $('#orSpeed').addEventListener('input', e => { cfg.or.speed = +e.target.value; S(); });
     $('#orTimeout').addEventListener('change', e => { cfg.or.timeout = clamp(+e.target.value || 7, 2, 30); S(); });
     $('#orPcmRate').addEventListener('change', e => { cfg.or.pcmRate = clamp(+e.target.value || 24000, 8000, 48000); OpenRouter.mem.clear(); S(); });
-    $('#orClear').addEventListener('click', async () => { if (!confirm('Delete all saved voice clips on this device?')) return; await IDB.clear(); OpenRouter.mem.clear(); this.refreshCount(); toast('Saved clips deleted.'); });
+    $('#orClear').addEventListener('click', e => confirmTap(e.currentTarget, async () => { await IDB.clear(); OpenRouter.mem.clear(); this.refreshCount(); toast('Saved clips deleted.'); }));
     $('#orPre').addEventListener('click', () => this.precache());
     $('#orPreStop').addEventListener('click', () => { this.preAbort = true; });
     const seg = (name, fn) => $$(`input[name=${name}]`).forEach(r => r.addEventListener('change', () => { fn(r.value); S(); }));
@@ -1946,9 +1947,14 @@ const Admin = {
     $('#sfxVol').addEventListener('change', () => SFX.success());
     $('#optLabels').addEventListener('change', e => { cfg.learn.labels = e.target.checked; applyLook(); S(); });
     $('#optCalm').addEventListener('change', e => { cfg.learn.calm = e.target.checked; applyLook(); S(); });
-    $('#resetStars').addEventListener('click', () => { if (confirm('Reset the star counter to 0?')) { cfg.stars = 0; S(); $('#starCount').textContent = 0; } });
+    $('#resetStars').addEventListener('click', e => confirmTap(e.currentTarget, () => { cfg.stars = 0; S(); $('#starCount').textContent = 0; toast('Stars reset.'); }));
   },
 };
+function confirmTap(btn, action) { // first tap arms the button, second tap within 3 s runs it
+  if (btn.dataset.armed) { clearTimeout(btn._t); btn.textContent = btn.dataset.label; delete btn.dataset.armed; return action(); }
+  btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = '⚠️ Tap again to confirm';
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; delete btn.dataset.armed; }, 3000);
+}
 function applyLook() { document.body.classList.toggle('nolabels', !cfg.learn.labels); document.body.classList.toggle('calm', !!cfg.learn.calm); }
 
 /* =============================== START ============================== */
