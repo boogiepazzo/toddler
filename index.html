@@ -5,281 +5,246 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#8FD8FF">
+<meta name="apple-mobile-web-app-title" content="Tiny Talk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F4F1EC">
 <title>Tiny Talk – letters, numbers, colours &amp; animals</title>
-<meta name="claude:search" content="A bright, big-button learning app for toddlers: letters, numbers, colours and over 100 animals with their sounds, spoken in British English, Spanish or German. Children tap cards to hear words, answer spoken picture quizzes, trace dotted letters and animal outlines, and draw letters that the app recognises, with confetti and stars as rewards. Grown-ups configure voices in a locked settings page.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%A5%3C/text%3E%3C/svg%3E">
-<!-- One-time online dependencies (cached by the browser; the app still works offline with system fonts) -->
+<meta name="claude:search" content="A calm, distraction-free learning app for toddlers: capital and small letters, numbers, colours and over 100 animals with their sounds, spoken in British English, Spanish or German. Children listen and explore, find the spoken item among pictures, trace school-print letters along numbered strokes, write letters that the app checks stroke by stroke, and take a write-it-five-times challenge. Soft neutral colours, no animations or rewards. Grown-ups configure voices and difficulty in a locked settings page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23E9E4DC'/%3E%3Cpath d='M30 78 50 22 70 78M38 58h24' fill='none' stroke='%234A4F57' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<!-- One-time online dependency: the Nunito font (the app falls back to system fonts offline) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Color+Emoji&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&family=Noto+Color+Emoji&display=swap">
 <style>
 :root{
-  --ink:#1B1F3B; --paper:#FFFFFF; --cream:#FFF9E8;
-  --red:#FF4D4F; --blue:#2F7BFF; --green:#1FB25A; --yellow:#FFC81A; --purple:#8E5CF7; --orange:#FF8A1F; --pink:#FF6FB5; --teal:#14C3C3;
-  --r:28px; --bw:5px; --lift:8px;
-  --ui-font:"Fredoka","Nunito","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
-  --glyph-font:"Andika","Fredoka","Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;
+  --bg:#F4F1EC; --paper:#FFFFFF; --ink:#40454C; --soft:#7D838A; --line:#DDD7CE; --line2:#C9C2B7; --press:#ECE7DF;
+  --sage:#DCE7D8; --sage-d:#6E8F6A; --sky:#DCE5EF; --sky-d:#5D7DA3; --sand:#EFE5D3; --blush:#F1E1DC; --lilac:#E6E1EF; --bad:#B4645A;
+  --r:22px;
+  --ui-font:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --emoji-font:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
-  font-family:var(--ui-font); color:var(--ink); overflow:hidden;
-  background:linear-gradient(180deg,#8FD8FF 0%,#C4EEFF 45%,#FFF2B3 100%);
+  font-family:var(--ui-font); color:var(--ink); background:var(--bg); overflow:hidden;
   -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
   touch-action:manipulation; -webkit-tap-highlight-color:transparent;
 }
 button{font-family:inherit;color:inherit;cursor:pointer}
-.emoji{font-family:var(--emoji-font);line-height:1}
+.emoji{font-family:var(--emoji-font);line-height:1;filter:saturate(.75)}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+html:not(.js) #app{display:none}
+#nojs{max-width:640px;margin:8vh auto;padding:28px 30px;background:#fff;border:2px solid var(--line);border-radius:24px;font-size:18px;line-height:1.5}
+#nojs h1{margin:0 0 10px;font-size:26px}
+.js #nojs{display:none}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- glyphs (school-print strokes, drawn as SVG) ---------- */
+.gsvg{display:block;overflow:visible}
+.gsvg path{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- top bar ---------- */
 #topbar{display:flex;align-items:center;gap:clamp(6px,1.4vw,14px);padding:10px clamp(8px,2vw,18px);padding-top:max(10px,env(safe-area-inset-top));flex:0 0 auto}
-.round{width:clamp(56px,9vmin,72px);height:clamp(56px,9vmin,72px);border-radius:50%;border:var(--bw) solid var(--ink);background:#fff;box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;padding:0;font-size:clamp(26px,4.6vmin,36px);transition:transform .08s,box-shadow .08s;flex:0 0 auto}
-.round:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.round svg{width:58%;height:58%}
+.round{width:clamp(52px,8.5vmin,66px);height:clamp(52px,8.5vmin,66px);border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:0;flex:0 0 auto;color:var(--ink)}
+.round:active{background:var(--press)}
+.round .ico{width:48%;height:48%}
 .round[hidden]{display:none}
-#stars{display:flex;align-items:center;gap:6px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;padding:4px 16px 4px 10px;font-weight:700;font-size:clamp(22px,4vmin,32px);box-shadow:0 6px 0 var(--ink)}
-#stars .emoji{font-size:1.15em}
-#stars.bump{animation:bump .5s}
 .spacer{flex:1}
 #flags{display:flex;gap:clamp(6px,1.4vw,14px)}
-.flag{width:clamp(56px,9vmin,72px);height:clamp(56px,9vmin,72px);border-radius:50%;border:var(--bw) solid var(--ink);padding:0;overflow:hidden;background:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .08s;position:relative}
-.flag svg{width:100%;height:100%;display:block}
-.flag.on{transform:scale(1.14);box-shadow:0 0 0 5px var(--yellow),0 6px 0 5px var(--ink)}
-.flag:active{transform:translateY(4px) scale(1.05)}
-#btnAdmin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(27,31,59,.35);background:rgba(255,255,255,.55);display:grid;place-items:center;font-size:20px;padding:0;position:relative;opacity:.75}
-#btnAdmin::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p,0)*1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.flag{width:clamp(52px,8.5vmin,66px);height:clamp(52px,8.5vmin,66px);border-radius:50%;border:2px solid var(--line);padding:3px;overflow:hidden;background:var(--paper)}
+.flag svg{width:100%;height:100%;display:block;border-radius:50%;opacity:.55;filter:saturate(.6)}
+.flag.on{border:3px solid var(--ink)}
+.flag.on svg{opacity:1;filter:saturate(.85)}
+#btnAdmin{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;padding:0;position:relative;color:var(--soft)}
+#btnAdmin .ico{width:56%;height:56%}
+#btnAdmin::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--sage-d) calc(var(--p,0)*1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
 
 main{flex:1;position:relative;min-height:0}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:clamp(8px,2vw,22px);padding-bottom:max(clamp(8px,2vw,22px),env(safe-area-inset-bottom));overflow:hidden;overflow:clip}
-.screen.active{display:flex;animation:screenIn .35s ease-out}
+.screen.active{display:flex}
 .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-
-/* chunky toy buttons */
-.chunky{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:0 var(--lift) 0 var(--ink);transition:transform .08s,box-shadow .08s;position:relative}
-.chunky:active,.chunky.pressed{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);position:relative}
+button.panel:active{background:var(--press)}
 
 /* ---------- splash ---------- */
-#scr-splash{align-items:center;justify-content:center;gap:clamp(16px,4vmin,40px);text-align:center}
-.logo{font-size:clamp(48px,12vmin,120px);font-weight:700;letter-spacing:1px;line-height:1;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink)}
-.logo span:nth-child(1){color:var(--red)}.logo span:nth-child(2){color:var(--yellow)}.logo span:nth-child(3){color:var(--green)}.logo span:nth-child(4){color:var(--blue)}
-.parade{font-size:clamp(40px,10vmin,96px);display:flex;gap:clamp(6px,2vmin,20px)}
-.parade span{display:inline-block;animation:hop 1.4s ease-in-out infinite}
-.parade span:nth-child(2){animation-delay:.15s}.parade span:nth-child(3){animation-delay:.3s}.parade span:nth-child(4){animation-delay:.45s}.parade span:nth-child(5){animation-delay:.6s}
-#btnStart{width:clamp(140px,30vmin,240px);height:clamp(140px,30vmin,240px);border-radius:50%;background:var(--green);border:var(--bw) solid var(--ink);box-shadow:0 10px 0 var(--ink);display:grid;place-items:center;animation:pulse 1.6s ease-in-out infinite}
-#btnStart svg{width:50%;height:50%;margin-left:8%}
-#btnStart:active{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+#scr-splash{align-items:center;justify-content:center;gap:clamp(18px,4vmin,40px);text-align:center}
+.logo{font-size:clamp(44px,10vmin,96px);font-weight:700;letter-spacing:.5px;line-height:1}
+.sub{font-size:clamp(17px,3vmin,24px);color:var(--soft);font-weight:600}
+#btnStart{width:clamp(120px,24vmin,190px);height:clamp(120px,24vmin,190px);border-radius:50%;background:var(--sage);border:2px solid var(--line2);display:grid;place-items:center;color:var(--ink)}
+#btnStart:active{background:#CCDCC7}
+#btnStart .ico{width:40%;height:40%;margin-left:6%;fill:var(--ink);stroke:none}
 
 /* ---------- tiles (home + categories) ---------- */
-.tiles{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:clamp(12px,3vmin,30px);min-height:0}
-.tiles.three{grid-template-columns:repeat(3,1fr)}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;min-height:0;overflow:hidden}
-.tile .big{font-size:clamp(54px,15vmin,150px);line-height:1}
-.tile .lbl{font-size:clamp(18px,3.4vmin,32px);font-weight:700;text-align:center}
-.tile.c-red{background:#FF7A7C}.tile.c-green{background:#53D18A}.tile.c-blue{background:#6EA6FF}.tile.c-yellow{background:#FFD95A}.tile.c-purple{background:#B595FF}.tile.c-orange{background:#FFAE5E}
-.tile.c-rainbow{background:linear-gradient(135deg,#FF7A7C,#FFD95A,#53D18A,#6EA6FF,#B595FF)}
-.abc{font-family:var(--glyph-font);font-weight:700;font-size:clamp(54px,14vmin,140px);line-height:1;letter-spacing:-2px}
-.abc b:nth-child(1){color:var(--red)}.abc b:nth-child(2){color:var(--yellow)}.abc b:nth-child(3){color:var(--blue)}
-.abc b{-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
-.mode-badge{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:clamp(8px,2vmin,18px);font-weight:700;font-size:clamp(20px,3.6vmin,32px)}
-.mode-badge .emoji{font-size:1.6em}
-body.nolabels .lbl,body.nolabels .label,body.nolabels .mode-badge span:last-child,body.nolabels .ptext{display:none}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(var(--cols,2),1fr);grid-auto-rows:1fr;gap:clamp(10px,2.4vmin,24px);min-height:0}
+.tiles.five{--cols:6!important}
+.tiles.five .tile{grid-column:span 2}
+.tiles.five .tile:nth-child(4){grid-column:2/span 2}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.4vmin,12px);padding:8px;min-height:0;overflow:hidden;container-type:size}
+.tile .pic{height:46%;max-width:92%;display:flex;align-items:center;justify-content:center;gap:4%}
+.tile .pic .ico{width:auto;height:100%;stroke-width:1.5}
+.tile .pic .gsvg{height:100%;width:auto;max-width:100%}
+.tile .pic .emoji{font-size:min(38cqh,40cqw)}
+.tile .pic .sw{height:44%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(0,0,0,.08)}
+.tile .lbl{font-size:clamp(17px,3vmin,28px);font-weight:700;text-align:center;line-height:1.15}
+.t-sky{background:var(--sky)}.t-sage{background:var(--sage)}.t-sand{background:var(--sand)}.t-blush{background:var(--blush)}.t-lilac{background:var(--lilac)}
+.mode-badge{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:clamp(8px,2vmin,18px);font-weight:700;font-size:clamp(19px,3.2vmin,28px);color:var(--soft)}
+.mode-badge .ico{width:1.4em;height:1.4em}
+body.nolabels .lbl,body.nolabels .label,body.nolabels .mode-badge span,body.nolabels .ptext{display:none}
 
 /* ---------- explore grid & item visuals ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(112px,19vmin,180px),1fr));gap:clamp(10px,2.2vmin,22px);padding:4px 4px 30px}
-.card{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;overflow:hidden;--lift:7px;container-type:inline-size}
-.card .glyph{font-size:46cqw!important}.card .lower{font-size:21cqw!important}.card .big-emoji{font-size:52cqw!important}.card .mini{font-size:20cqw!important}
-.glyph{font-family:var(--glyph-font);font-weight:700;line-height:1;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
-.card .glyph{font-size:clamp(54px,11vmin,104px)}
-.card .lower{font-family:var(--glyph-font);font-weight:700;font-size:.42em;opacity:.85;margin-left:4px}
-.card .gl{display:flex;align-items:baseline}
-.card .mini{position:absolute;right:8px;top:6px;font-size:clamp(22px,4vmin,36px)}
-.card .big-emoji{font-size:clamp(56px,11.5vmin,110px)}
-.card .label,.choice .label{font-size:clamp(14px,2.4vmin,22px);font-weight:600;margin-top:4px;text-align:center;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:6px;width:68%}
-.dots i{display:block;width:calc(20% - 3px);aspect-ratio:1;border-radius:50%;background:var(--c,#FF4D4F);border:2px solid var(--ink)}
-.dots i.ten{background:#2F7BFF}
-.dots.many{width:86%;gap:2px}
-.dots.many i{width:calc(10% - 2px);border-width:1px}
-.blob{width:72%;aspect-ratio:1;border:var(--bw) solid var(--ink);background:var(--c);border-radius:46% 54% 52% 48%/55% 45% 55% 45%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),inset 10px 10px 0 rgba(255,255,255,.35)}
-.blob.gold{background:linear-gradient(135deg,#FFF1A6 0%,#E5B522 40%,#B8860B 70%,#FFE27A 100%)}
-.blob.silver{background:linear-gradient(135deg,#FFFFFF 0%,#C9CDD6 40%,#8F96A3 70%,#EEF0F4 100%)}
-.card.boing,.choice.boing{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
-.card.wiggle .big-emoji{animation:wiggle .7s ease-in-out}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(110px,18vmin,172px),1fr));gap:clamp(10px,2vmin,20px);padding:4px 4px 30px}
+.card{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;overflow:hidden;container-type:inline-size}
+.card .gsvg{height:50cqw;max-width:86cqw}
+.card.pairs .gsvg,.card.lower .gsvg{height:56cqw}
+.card .mini{position:absolute;right:7%;top:6%;font-size:17cqw}
+.card .big-emoji{font-size:50cqw}
+.card .label,.choice .label{font-size:clamp(13px,2.2vmin,20px);font-weight:600;margin-top:4px;text-align:center;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.card .label{font-size:max(12px,11cqw)}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:6px;width:62%}
+.dots i{display:block;width:calc(20% - 3px);aspect-ratio:1;border-radius:50%;background:#B7C4D3}
+.dots i.ten{background:#D9C4A2}
+.dots.many{width:82%;gap:2px}
+.dots.many i{width:calc(10% - 2px)}
+.blob{width:66%;aspect-ratio:1;border-radius:50%;background:var(--c);border:1.5px solid rgba(0,0,0,.08)}
+.blob.gold{background:linear-gradient(135deg,#EADBA6 0%,#C9A951 55%,#E3CF8B 100%)}
+.blob.silver{background:linear-gradient(135deg,#F2F3F5 0%,#BFC4CB 55%,#E3E6EA 100%)}
 
 /* ---------- quiz ---------- */
 #scr-quiz{align-items:center;gap:clamp(10px,2.5vmin,26px)}
-.prompt{display:flex;align-items:center;gap:16px;padding:10px 26px 10px 12px;border-radius:999px;max-width:100%}
-.prompt .speak{width:clamp(70px,12vmin,104px);height:clamp(70px,12vmin,104px);border-radius:50%;background:var(--yellow);border:var(--bw) solid var(--ink);display:grid;place-items:center;flex:0 0 auto}
-.prompt .speak svg{width:60%;height:60%}
-.prompt .ptext{font-size:clamp(18px,3.4vmin,30px);font-weight:700}
-.prompt.talking .speak{animation:pulse .9s ease-in-out infinite}
+.prompt{display:flex;align-items:center;gap:14px;padding:8px 24px 8px 10px;border-radius:999px;max-width:100%}
+.speak{width:clamp(62px,10vmin,88px);height:clamp(62px,10vmin,88px);border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:0 0 auto;color:var(--ink)}
+.speak .ico{width:52%;height:52%}
+.prompt .ptext{font-size:clamp(17px,3vmin,26px);font-weight:700}
+.prompt .show{height:clamp(56px,10vmin,90px);display:flex;align-items:center}
+.prompt .show .gsvg{height:100%;width:auto}
+.prompt .show:empty{display:none}
 .choices{flex:1;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);grid-template-rows:repeat(var(--rows,1),minmax(0,1fr));gap:clamp(12px,3vmin,34px);align-items:center;justify-items:center;min-height:0;container-type:size}
-.choice{aspect-ratio:1/1;width:100%;width:min(100%,calc(100cqh / var(--rows,1) - 18px));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;--lift:10px;container-type:inline-size;padding:4px}
-.choice .glyph{font-size:clamp(70px,18vmin,190px);font-size:52cqw}
-.choice .big-emoji{font-size:clamp(70px,18vmin,180px);font-size:60cqw}
-.choice .dots{width:62%}.choice .dots.many{width:86%}
-.choice .blob{width:70%}
-.choice.correct{background:#C9F7D9;animation:winner .8s cubic-bezier(.3,1.6,.5,1)}
-.choice.wrong{opacity:.4;animation:nope .5s ease-in-out;pointer-events:none}
-.progress-stars{display:flex;gap:clamp(4px,1vmin,10px);font-size:clamp(24px,5vmin,44px)}
-.progress-stars span{filter:grayscale(1) opacity(.35);transition:filter .3s,transform .3s}
-.progress-stars span.on{filter:none;transform:scale(1.15)}
+.choice{aspect-ratio:1/1;width:100%;width:min(100%,calc(100cqh / var(--rows,1) - 18px));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;container-type:inline-size;padding:4px}
+.choice .gsvg{height:56cqw;max-width:86cqw}
+.choice .big-emoji{font-size:58cqw}
+.choice .dots{width:58%}.choice .dots.many{width:82%}
+.choice .blob{width:66%}
+.choice.correct{border:3px solid var(--sage-d);background:#F1F6EF}
+.choice.wrong{opacity:.3;pointer-events:none}
 
 /* ---------- drawing screens ---------- */
 .draw-wrap{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:clamp(8px,1.8vmin,16px);min-height:0}
-.draw-head{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vmin,18px)}
-.target{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 8px;border-radius:999px;min-width:0}
-.target .speak{width:clamp(58px,9vmin,80px);height:clamp(58px,9vmin,80px);border-radius:50%;background:var(--yellow);border:4px solid var(--ink);display:grid;place-items:center;flex:0 0 auto}
-.target .speak svg{width:60%;height:60%}
-.target .tv{font-size:clamp(40px,8vmin,72px);line-height:1;display:flex;align-items:center;gap:8px}
-.target .tv .glyph{-webkit-text-stroke:2px var(--ink)}
-.target .ptext{font-size:clamp(16px,2.8vmin,24px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.target.talking .speak{animation:pulse .9s ease-in-out infinite}
-.nav-btn{background:var(--blue);color:#fff}
-.nav-btn.next.ready{animation:pulse 1s ease-in-out infinite;background:var(--green)}
-.board{position:relative;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);overflow:hidden;min-height:0;touch-action:none;box-shadow:0 8px 0 var(--ink)}
+.draw-head{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vmin,18px);min-width:0}
+.target{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 8px;border-radius:999px;min-width:0}
+.target .speak{width:clamp(54px,8.5vmin,74px);height:clamp(54px,8.5vmin,74px)}
+.target .tv{height:clamp(44px,8vmin,70px);display:flex;align-items:center}
+.target .tv .gsvg{height:100%;width:auto}
+.target .tv .emoji{font-size:clamp(40px,7.4vmin,64px)}
+.target .ptext{font-size:clamp(15px,2.6vmin,22px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft)}
+.reps{display:flex;gap:clamp(5px,1vmin,9px);align-items:center}
+.reps[hidden]{display:none}
+.reps i{width:clamp(18px,3vmin,26px);height:clamp(18px,3vmin,26px);border-radius:50%;border:2px solid var(--line2);background:var(--paper)}
+.reps i.on{background:var(--sage-d);border-color:var(--sage-d)}
+.board{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:0;touch-action:none}
 .board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.board .ink{transition:opacity .6s}
 .board.faded .ink{opacity:.3}
-.board.win{animation:boardWin .7s cubic-bezier(.3,1.6,.5,1)}
-.board .meter{position:absolute;left:14px;right:14px;bottom:12px;height:14px;border-radius:99px;background:rgba(27,31,59,.1);overflow:hidden;pointer-events:none}
-.board .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF4D4F,#FFC81A,#1FB25A,#2F7BFF,#8E5CF7);border-radius:99px;transition:width .2s}
+.board .meter{position:absolute;left:16px;right:16px;bottom:12px;height:8px;border-radius:99px;background:#EFEBE5;overflow:hidden;pointer-events:none}
+.board .meter i{display:block;height:100%;width:0;background:#B9C7B6;border-radius:99px}
 .palette{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(8px,1.6vmin,14px);align-content:center;justify-items:center;align-items:center}
 .palette .sep,.palette .trash{grid-column:1/-1}
-.swatch{width:clamp(50px,8.4vmin,72px);height:clamp(50px,8.4vmin,72px);border-radius:50%;border:var(--bw) solid var(--ink);background:var(--c);box-shadow:0 5px 0 var(--ink);padding:0;transition:transform .12s}
-.swatch.rainbow{background:conic-gradient(#FF4D4F,#FFC81A,#1FB25A,#14C3C3,#2F7BFF,#8E5CF7,#FF4D4F)}
-.swatch.on{transform:scale(1.18);box-shadow:0 0 0 5px #fff,0 0 0 9px var(--ink)}
-.tool{width:clamp(58px,9.6vmin,84px);height:clamp(58px,9.6vmin,84px);border-radius:22px;border:var(--bw) solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;font-size:clamp(32px,5.6vmin,46px);padding:0;transition:transform .08s,box-shadow .08s}
-.tool:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.tool.trash{background:#FFB3B3}
-.tool.check{background:var(--green)}
-.tool.check svg{width:62%;height:62%}
-.tool.hint{background:#FFF0A6}
-.sep{width:80%;height:4px;border-radius:4px;background:rgba(27,31,59,.15)}
-
-/* ---------- overlays & effects ---------- */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.bubble{position:fixed;z-index:40;pointer-events:none;background:#fff;border:var(--bw) solid var(--ink);border-radius:26px;padding:8px 20px;font-weight:700;font-size:clamp(22px,4.4vmin,40px);box-shadow:0 6px 0 var(--ink);transform:translate(-50%,-100%);white-space:nowrap;animation:bubbleIn .35s cubic-bezier(.3,1.6,.5,1)}
-.bubble::after{content:"";position:absolute;left:50%;bottom:-17px;width:22px;height:22px;background:#fff;border-right:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);transform:translateX(-50%) rotate(45deg)}
-.bubble.out{animation:bubbleOut .3s forwards}
-.bubble.below{transform:translate(-50%,0);animation-name:bubbleInBelow}
-.bubble.below::after{bottom:auto;top:-17px;transform:translateX(-50%) rotate(225deg)}
-.bubble.below.out{animation:fadeOut .3s forwards}
-@keyframes bubbleInBelow{from{opacity:0;transform:translate(-50%,-20%) scale(.6)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@keyframes fadeOut{to{opacity:0}}
-.splash{position:fixed;z-index:30;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:splash .9s ease-out forwards}
-.flystar{position:fixed;z-index:60;font-size:64px;pointer-events:none;transition:transform .9s cubic-bezier(.5,-.3,.6,1),opacity .9s;font-family:var(--emoji-font)}
-.overlay{position:fixed;inset:0;z-index:70;background:rgba(27,31,59,.45);display:grid;place-items:center;animation:fadeIn .3s}
-.overlay[hidden]{display:none}
-.trophy{background:#fff;border:var(--bw) solid var(--ink);border-radius:40px;box-shadow:0 12px 0 var(--ink);padding:clamp(20px,5vmin,50px);text-align:center;animation:winner .9s cubic-bezier(.3,1.6,.5,1)}
-.trophy .emoji{font-size:clamp(110px,30vmin,260px);display:block;animation:hop 1.2s ease-in-out infinite}
-.trophy .row10{font-size:clamp(22px,4.5vmin,40px);margin-top:10px}
+.swatch{width:clamp(46px,7.6vmin,64px);height:clamp(46px,7.6vmin,64px);border-radius:50%;border:3px solid var(--paper);outline:2px solid var(--line);background:var(--c);padding:0}
+.swatch.on{outline:3px solid var(--ink)}
+.tool{width:clamp(54px,8.8vmin,76px);height:clamp(54px,8.8vmin,76px);border-radius:18px;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:0;color:var(--ink)}
+.tool:active{background:var(--press)}
+.tool .ico{width:52%;height:52%}
+.tool.check{background:var(--sage)}
+.sep{width:80%;height:2px;border-radius:2px;background:var(--line)}
 
 /* ---------- admin & login ---------- */
-.modal-card{background:#fff;border:var(--bw) solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink);padding:24px 28px;width:min(92vw,440px);display:flex;flex-direction:column;gap:14px;font-size:18px}
-.modal-card h2{margin:0 0 4px;font-size:26px}
-.modal-card.shake{animation:nope .45s}
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(64,69,76,.35);display:grid;place-items:center}
+.overlay[hidden]{display:none}
+.modal-card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px 28px;width:min(92vw,440px);display:flex;flex-direction:column;gap:14px;font-size:18px}
+.modal-card h2{margin:0 0 4px;font-size:24px}
 .field{display:flex;flex-direction:column;gap:6px;font-weight:600}
-input,select,textarea{font:inherit;font-size:17px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;min-width:0}
+input,select,textarea{font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;min-width:0}
 textarea{resize:vertical;min-height:58px;font-size:15px}
-input[type=range]{padding:0;border:0;accent-color:var(--blue)}
-input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--blue);flex:0 0 auto}
-.btn{font-weight:700;font-size:17px;padding:10px 18px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.btn.primary{background:var(--green);color:#fff}
-.btn.blue{background:var(--blue);color:#fff}
-.btn.danger{background:#FFB3B3}
+input[type=range]{padding:0;border:0;accent-color:var(--sky-d)}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--sky-d);flex:0 0 auto}
+.btn{font-weight:700;font-size:16px;padding:10px 18px;border:2px solid var(--line2);border-radius:12px;background:#fff;white-space:nowrap}
+.btn:active{background:var(--press)}
+.btn.primary{background:var(--sage)}
+.btn.blue{background:var(--sky)}
+.btn.danger{background:var(--blush)}
 .btn:disabled{opacity:.5;pointer-events:none}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row.end{justify-content:flex-end}
-.err{color:#C62828;font-weight:700;min-height:1.2em}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
 #scr-admin{padding:0}
 #scr-admin .scroll{flex:1;padding:clamp(10px,2.5vw,28px)}
 .admin{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:18px;-webkit-user-select:text;user-select:text;padding-bottom:40px}
-.admin h1{margin:0;font-size:clamp(26px,4vw,36px)}
-.admin fieldset{border:4px solid var(--ink);border-radius:24px;background:rgba(255,255,255,.92);padding:16px 20px 20px;margin:0;display:flex;flex-direction:column;gap:12px;font-size:17px}
-.admin legend{font-weight:700;font-size:21px;padding:0 8px;background:#fff;border-radius:10px}
+.admin h1{margin:0;font-size:clamp(24px,3.6vw,32px)}
+.admin fieldset{border:2px solid var(--line);border-radius:20px;background:#fff;padding:16px 20px 20px;margin:0;display:flex;flex-direction:column;gap:12px;font-size:17px}
+.admin legend{font-weight:700;font-size:19px;padding:0 8px}
 .admin label.opt{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.admin .hint{margin:0;font-size:15px;opacity:.8;line-height:1.4}
+.admin .hint{margin:0;font-size:15px;color:var(--soft);line-height:1.45}
 .admin .langrow{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center}
-.admin .langrow .fl{width:42px;height:42px;border-radius:50%;overflow:hidden;border:3px solid var(--ink)}
+.admin .langrow .fl{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--line)}
 .admin .langrow .fl svg{width:100%;height:100%;display:block}
-.admin .langcard{border:3px dashed rgba(27,31,59,.3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.admin .langcard{border:2px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .admin .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:640px){.admin .grid2{grid-template-columns:1fr}}
-.admin .status{font-size:15px;padding:8px 12px;border-radius:12px;background:#F1F4FF;line-height:1.4;word-break:break-word}
-.admin .status.bad{background:#FFE3E3}
-.admin .status.good{background:#DDF8E7}
-.admin progress{width:100%;height:18px}
-.seg{display:inline-flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
-.seg label{padding:8px 14px;font-weight:700;cursor:pointer;border-right:3px solid var(--ink);display:flex;gap:6px;align-items:center}
+.admin .status{font-size:15px;padding:8px 12px;border-radius:10px;background:#F1F3F6;line-height:1.4;word-break:break-word}
+.admin .status.bad{background:#F6E6E3}
+.admin .status.good{background:#E8F0E6}
+.admin progress{width:100%;height:16px}
+.seg{display:inline-flex;border:2px solid var(--line2);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg label{padding:8px 14px;font-weight:700;cursor:pointer;border-right:2px solid var(--line2);display:flex;gap:6px;align-items:center}
 .seg label:last-child{border-right:0}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:var(--yellow)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:600;z-index:80;max-width:90vw;animation:bubbleIn .3s}
+.seg label:has(input:checked){background:var(--sky)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;z-index:80;max-width:90vw}
 
 /* ---------- responsive ---------- */
 @media (orientation:portrait){
   .draw-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
   .palette{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .sep{width:4px;height:44px}
-  .tiles.three{grid-template-columns:repeat(2,1fr)}
+  .sep{width:2px;height:40px}
+  .tiles,.tiles.five{--cols:2!important}
+  .tiles.five .tile,.tiles.five .tile:nth-child(4){grid-column:auto}
+  .tiles.five .tile:nth-child(5){grid-column:1/-1}
 }
 @media (max-width:560px){
   .choices{gap:10px}
   #topbar{gap:6px;padding-left:8px;padding-right:8px}
-  .round,.flag{width:46px;height:46px;font-size:24px;--bw:4px}
+  .round,.flag{width:44px;height:44px}
   #flags{gap:6px}
-  #btnAdmin{width:34px;height:34px;font-size:16px}
-  #stars{padding:2px 10px 2px 6px;font-size:20px;--bw:4px}
+  #btnAdmin{width:34px;height:34px}
+  .target{padding:4px 12px 4px 4px;gap:8px}
   .target .ptext{display:none}
+  .draw-head{gap:6px}
+  .reps i{width:16px;height:16px}
 }
 @media (max-height:520px){
   .tile .lbl{display:none}
   #topbar{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:4px}
-  .round,.flag{width:46px;height:46px;font-size:24px}
-  #btnAdmin{width:34px;height:34px;font-size:16px}
-  #stars{font-size:20px}
-  .progress-stars{display:none}
-  .prompt{padding:4px 18px 4px 6px}.prompt .speak{width:52px;height:52px}
-  .target{padding:3px 14px 3px 4px}.target .speak{width:46px;height:46px}.target .tv{font-size:34px}
+  .round,.flag{width:44px;height:44px}
+  #btnAdmin{width:34px;height:34px}
+  .prompt{padding:4px 16px 4px 6px}.prompt .speak{width:50px;height:50px}.prompt .show{height:50px}
+  .target{padding:3px 12px 3px 4px}.target .speak{width:44px;height:44px}.target .tv{height:38px}
   .palette{grid-template-columns:repeat(3,auto);gap:8px}
   .palette .trash{grid-column:auto}
-  .swatch{width:44px;height:44px}.tool{width:50px;height:50px;font-size:26px;border-radius:16px}
+  .swatch{width:40px;height:40px}.tool{width:46px;height:46px;border-radius:14px}
 }
-
-/* ---------- animations ---------- */
-@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22%)}60%{transform:translateY(0)}}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
-@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.14,.9)}55%{transform:scale(.94,1.1)}80%{transform:scale(1.04,.98)}100%{transform:scale(1)}}
-@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
-@keyframes winner{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-4deg)}65%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
-@keyframes nope{0%,100%{transform:translateX(0)}20%{transform:translateX(-14px) translateY(-6px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px) translateY(-3px)}80%{transform:translateX(5px)}}
-@keyframes boardWin{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
-@keyframes bubbleIn{from{opacity:0;transform:translate(-50%,-70%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
-@keyframes bubbleOut{to{opacity:0;transform:translate(-50%,-130%) scale(.8)}}
-@keyframes splash{0%{transform:translate(-50%,-50%) scale(0);opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-body.calm *{animation-duration:.01s!important;animation-iteration-count:1!important}
-@media (prefers-reduced-motion:reduce){.parade span,#btnStart{animation:none}}
 </style>
 </head>
 <body>
+<!-- Shown only when scripts cannot run (for example the iPad/iPhone Files preview). -->
+<div id="nojs">
+  <h1>Tiny Talk</h1>
+  <p><b>This preview cannot run the app.</b> Tiny Talk is a web page that needs a real browser with JavaScript.</p>
+  <p><b>On an iPad or iPhone</b> Safari and Chrome cannot open HTML files from the Files app or from AirDrop – that is an iPadOS/iOS rule. Open Tiny Talk from its <b>web address</b> instead: on the Mac, open the page’s link in Safari and use Share → AirDrop to send the <b>link</b> (not the file). The iPad then opens it in Safari. Tap Share → <i>Add to Home Screen</i> to keep it like an app.</p>
+  <p><b>On a Mac, Windows PC, Chromebook or Android</b> open this file in Safari, Chrome, Edge or Firefox.</p>
+</div>
 <div id="app">
   <header id="topbar">
-    <button class="round" id="btnHome" aria-label="Home" hidden>
-      <svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2" fill="none" stroke="#1B1F3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h13V10" fill="#FF8A1F" stroke="#1B1F3B" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" fill="#fff" stroke="#1B1F3B" stroke-width="2.2"/></svg>
-    </button>
-    <button class="round" id="btnBack" aria-label="Back" hidden>
-      <svg viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8" fill="none" stroke="#1B1F3B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div id="stars" aria-label="Stars"><span class="emoji">⭐</span><span id="starCount">0</span></div>
+    <button class="round" id="btnHome" aria-label="Home" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button>
+    <button class="round" id="btnBack" aria-label="Back" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
     <div class="spacer"></div>
     <div id="flags" role="group" aria-label="Language">
       <button class="flag" data-lang="en" aria-label="British English">
@@ -292,20 +257,18 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
         <svg viewBox="0 0 60 60" preserveAspectRatio="none"><rect width="60" height="20" fill="#000"/><rect y="20" width="60" height="20" fill="#DD0000"/><rect y="40" width="60" height="20" fill="#FFCE00"/></svg>
       </button>
     </div>
-    <button id="btnAdmin" aria-label="Grown-ups: press and hold for 2 seconds" title="Grown-ups: press and hold for 2 seconds">⚙️</button>
+    <button id="btnAdmin" aria-label="Grown-ups: press and hold for 2 seconds" title="Grown-ups: press and hold for 2 seconds"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </header>
 
   <main>
-    <!-- Splash: one tap unlocks audio on every browser -->
+    <!-- Start: one tap unlocks audio on every browser -->
     <section class="screen active" id="scr-splash">
-      <div class="logo" aria-label="Tiny Talk"><span>T</span><span>i</span><span>n</span><span>y</span> Talk</div>
-      <div class="parade emoji" aria-hidden="true"><span>🐶</span><span>🦆</span><span>🦁</span><span>🐮</span><span>🐸</span></div>
-      <button id="btnStart" aria-label="Play">
-        <svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z" fill="#fff" stroke="#1B1F3B" stroke-width="2" stroke-linejoin="round"/></svg>
-      </button>
+      <div class="logo">Tiny Talk</div>
+      <div class="sub" id="splashSub">Letters · Numbers · Colours · Animals</div>
+      <button id="btnStart" aria-label="Start"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>
     </section>
 
-    <!-- Home: the four learning modes -->
+    <!-- Home: the learning modes -->
     <section class="screen" id="scr-home">
       <div class="tiles" id="modeTiles"></div>
     </section>
@@ -316,32 +279,33 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
       <div class="tiles" id="catTiles"></div>
     </section>
 
-    <!-- 1. Listen & Explore -->
+    <!-- 1. Listen & explore -->
     <section class="screen" id="scr-explore">
       <div class="scroll" style="flex:1"><div class="grid" id="exploreGrid"></div></div>
     </section>
 
-    <!-- 2. Listen & Select (quiz) -->
+    <!-- 2. Listen & find (quiz) -->
     <section class="screen" id="scr-quiz">
-      <button class="prompt chunky" id="quizPrompt" aria-label="Say it again">
-        <span class="speak"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff" stroke="#1B1F3B" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1B1F3B" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <button class="prompt panel" id="quizPrompt" aria-label="Say it again">
+        <span class="speak"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
+        <span class="show" id="quizShow"></span>
         <span class="ptext" id="quizText"></span>
       </button>
       <div class="choices" id="quizChoices"></div>
-      <div class="progress-stars emoji" id="quizStars" aria-hidden="true"></div>
     </section>
 
-    <!-- 3. Guided tracing  &  4. Writing & recognition (same board, different rules) -->
+    <!-- 3. Tracing, 4. Writing and 5. Challenge share one drawing board -->
     <section class="screen" id="scr-draw">
       <div class="draw-wrap">
         <div class="draw-head">
-          <button class="round nav-btn prev" id="drawPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="target chunky" id="drawTarget" aria-label="Say it again">
-            <span class="speak"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff" stroke="#1B1F3B" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1B1F3B" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <button class="round" id="drawPrev" aria-label="Previous"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+          <button class="target panel" id="drawTarget" aria-label="Say it again">
+            <span class="speak"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
             <span class="tv" id="drawTv"></span>
             <span class="ptext" id="drawText"></span>
           </button>
-          <button class="round nav-btn next" id="drawNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="reps" id="reps" hidden></div>
+          <button class="round" id="drawNext" aria-label="Next"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <div class="board" id="board">
           <canvas class="guide"></canvas>
@@ -358,18 +322,18 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
       <div class="scroll">
         <div class="admin">
           <div class="row" style="justify-content:space-between">
-            <h1>🔧 Grown-ups' settings</h1>
-            <button class="btn primary" id="adminLock">🔒 Lock &amp; play</button>
+            <h1>Grown-ups’ settings</h1>
+            <button class="btn primary" id="adminLock">Lock &amp; play</button>
           </div>
 
           <fieldset>
-            <legend>🔊 Voice engine</legend>
+            <legend>Voice engine</legend>
             <label class="opt"><input type="radio" name="engine" value="device"><span><b>Built-in device voices</b> – works offline using the voices already in macOS, Windows, iPadOS / iOS, Android or ChromeOS (Web Speech API). Nothing to install.</span></label>
             <label class="opt"><input type="radio" name="engine" value="openrouter"><span><b>OpenRouter AI voices</b> – natural voices from OpenRouter speech models (free models available, API key needed, online). Clips are saved on this device so each phrase is only downloaded once. If a request fails or is slow the app quietly uses the device voice instead.</span></label>
           </fieldset>
 
           <fieldset id="fsDevice">
-            <legend>💻 Device voices (offline)</legend>
+            <legend>Device voices (offline)</legend>
             <p class="hint">Pick a voice for each language. Voices marked “offline” are installed on this computer or tablet. Microsoft Edge also offers high quality “Online (Natural)” voices with no setup. If a language has no voice, use OpenRouter or Edge.</p>
             <label class="opt"><input type="checkbox" id="dvOffline"><span>Only list offline voices</span></label>
             <div id="dvRows" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -381,13 +345,13 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
           </fieldset>
 
           <fieldset id="fsOR">
-            <legend>🤖 OpenRouter AI voices (online)</legend>
-            <p class="hint">1) Create a key at openrouter.ai → Keys. 2) Paste it here. 3) Press “Find free voice models”. Free models have daily and per-minute limits (roughly 20 requests a minute; the daily allowance depends on your account), which is why every clip is saved after its first use. The key is stored only in this browser.</p>
+            <legend>OpenRouter AI voices (online)</legend>
+            <p class="hint">1) Create a key at openrouter.ai → Keys. 2) Paste it here. 3) Press “Find free voice models”. Free models have daily and per-minute limits (roughly 20 requests a minute; the daily allowance depends on your account), which is why every clip is saved after its first use. The key is stored only in this browser. Pages opened inside claude.ai cannot reach OpenRouter – use the downloaded file or your own web address for AI voices.</p>
             <label class="field">API key
-              <span class="row"><input type="password" id="orKey" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…" style="flex:1"><button class="btn" id="orKeyShow" type="button">👁 Show</button></span>
+              <span class="row"><input type="password" id="orKey" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…" style="flex:1"><button class="btn" id="orKeyShow" type="button">Show</button></span>
             </label>
             <div class="row">
-              <button class="btn blue" id="orLoad" type="button">🔎 Find free voice models</button>
+              <button class="btn blue" id="orLoad" type="button">Find free voice models</button>
               <label class="opt" style="align-items:center"><input type="checkbox" id="orPaid"><span>also list paid models</span></label>
             </div>
             <div class="grid2">
@@ -401,16 +365,16 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
               <label class="field">Wait for AI voice before using device voice (seconds) <input type="number" id="orTimeout" min="2" max="30" step="1"></label>
               <label class="field">Raw PCM sample rate (Hz, only for PCM-only models) <input type="number" id="orPcmRate" min="8000" max="48000" step="1000"></label>
             </div>
-            <div class="row"><span>Saved voice clips on this device: <b id="orCount">0</b></span><button class="btn danger" id="orClear" type="button">🗑 Delete saved clips</button></div>
+            <div class="row"><span>Saved voice clips on this device: <b id="orCount">0</b></span><button class="btn danger" id="orClear" type="button">Delete saved clips</button></div>
             <div class="langcard">
               <b>Download clips ahead of time (optional)</b>
               <div class="row">
                 <select id="orPreScope">
-                  <option value="core">Current language – letters, numbers, colours &amp; praise</option>
+                  <option value="core">Current language – letters, numbers, colours &amp; phrases</option>
                   <option value="all">Current language – everything (incl. 100+ animals)</option>
                 </select>
-                <button class="btn blue" id="orPre" type="button">⬇ Start</button>
-                <button class="btn" id="orPreStop" type="button" disabled>⏹ Stop</button>
+                <button class="btn blue" id="orPre" type="button">Start</button>
+                <button class="btn" id="orPreStop" type="button" disabled>Stop</button>
               </div>
               <progress id="orPreProg" value="0" max="1"></progress>
               <span class="hint" id="orPreMsg">Downloads one clip every few seconds to respect free-model limits.</span>
@@ -419,25 +383,31 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
           </fieldset>
 
           <fieldset>
-            <legend>🧸 Learning &amp; play</legend>
+            <legend>Learning</legend>
             <div class="grid2">
-              <div class="field">Tracing – how much must be covered
-                <div class="seg" id="segTrace"><label><input type="radio" name="trace" value="easy">Easy</label><label><input type="radio" name="trace" value="normal">Normal</label><label><input type="radio" name="trace" value="tricky">Tricky</label></div>
+              <div class="field">Tracing – how much of every stroke must be covered
+                <div class="seg"><label><input type="radio" name="trace" value="easy">Easy</label><label><input type="radio" name="trace" value="normal">Normal</label><label><input type="radio" name="trace" value="tricky">Tricky</label></div>
               </div>
-              <div class="field">Writing – how strict the shape check is
-                <div class="seg" id="segWrite"><label><input type="radio" name="write" value="easy">Easy</label><label><input type="radio" name="write" value="normal">Normal</label><label><input type="radio" name="write" value="tricky">Tricky</label></div>
+              <div class="field">Writing – how strict the stroke check is
+                <div class="seg"><label><input type="radio" name="write" value="easy">Easy</label><label><input type="radio" name="write" value="normal">Normal</label><label><input type="radio" name="write" value="tricky">Tricky</label></div>
               </div>
-              <div class="field">Quiz – number of pictures
-                <div class="seg" id="segChoices"><label><input type="radio" name="choices" value="2">2</label><label><input type="radio" name="choices" value="3">3</label><label><input type="radio" name="choices" value="4">4</label></div>
+              <div class="field">Challenge – times to write each one
+                <div class="seg"><label><input type="radio" name="reps" value="3">3</label><label><input type="radio" name="reps" value="5">5</label><label><input type="radio" name="reps" value="10">10</label></div>
               </div>
-              <div class="field">Quiz – animals used
-                <div class="seg" id="segAnimals"><label><input type="radio" name="animals" value="popular">50 favourites</label><label><input type="radio" name="animals" value="all">All</label></div>
+              <div class="field">Find – number of pictures
+                <div class="seg"><label><input type="radio" name="choices" value="2">2</label><label><input type="radio" name="choices" value="3">3</label><label><input type="radio" name="choices" value="4">4</label></div>
               </div>
-              <label class="field">Sound effects volume <input type="range" id="sfxVol" min="0" max="1" step="0.05"></label>
+              <div class="field">Find – animals used
+                <div class="seg"><label><input type="radio" name="animals" value="popular">50 favourites</label><label><input type="radio" name="animals" value="all">All</label></div>
+              </div>
             </div>
+            <p class="hint">Writing and the challenge check every stroke: an A needs both legs <i>and</i> the bar, an E all three bars. After a correct answer the next one starts by itself.</p>
             <label class="opt"><input type="checkbox" id="optLabels"><span>Show small word labels (for grown-ups reading along)</span></label>
-            <label class="opt"><input type="checkbox" id="optCalm"><span>Calm mode (less motion and fewer confetti)</span></label>
-            <div class="row"><button class="btn danger" id="resetStars" type="button">⭐ Reset stars</button></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Opening on iPad or iPhone</legend>
+            <p class="hint">Safari and Chrome on iPad/iPhone cannot open an HTML <i>file</i> (from AirDrop or the Files app) – iPadOS only shows a preview that cannot run the app. Put the page at a web address and send the <b>link</b> instead (on a Mac: open the link in Safari → Share → AirDrop). The iPad opens it straight in Safari; then Share → Add to Home Screen keeps it like an app.</p>
           </fieldset>
           <p class="hint">Tiny Talk runs entirely in this browser. Settings and voice clips are kept in this browser's storage.</p>
         </div>
@@ -446,78 +416,89 @@ body.calm *{animation-duration:.01s!important;animation-iteration-count:1!import
   </main>
 </div>
 
-<canvas id="fx"></canvas>
-
 <div class="overlay" id="loginOverlay" hidden>
   <form class="modal-card" id="loginForm" autocomplete="off">
-    <h2>🔒 Grown-ups only</h2>
+    <h2>Grown-ups only</h2>
     <label class="field">Username <input id="loginUser" autocapitalize="off" spellcheck="false"></label>
     <label class="field">Password <input id="loginPass" type="password"></label>
     <div class="err" id="loginErr"></div>
     <div class="row end"><button class="btn" type="button" id="loginCancel">Cancel</button><button class="btn primary" type="submit">Unlock</button></div>
   </form>
 </div>
-
-<div class="overlay" id="trophyOverlay" hidden>
-  <div class="trophy"><span class="emoji">🏆</span><div class="row10 emoji">⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐</div></div>
-</div>
 <script>
 'use strict';
 /* =====================================================================
-   Tiny Talk – a toddler app for letters, numbers, colours and animals
-   in British English (en-GB), Spanish (es-ES) and German (de-DE).
+   Tiny Talk – a calm toddler app for letters, numbers, colours and
+   animals in British English (en-GB), Spanish (es-ES) and German (de-DE).
    Everything runs in the browser: no build step, no server, no install.
    ===================================================================== */
 
-/* ---------------------------- LANGUAGES ---------------------------- */
+/* ---------------------------- LANGUAGES ----------------------------
+   it.say = the spoken name; it.low = lowercase form for mid-sentence use.
+   nm() names an item inside a sentence ("capital Bee", "la be minúscula"). */
 const LANGS = {
   en: {
     code: 'en-GB', name: 'English',
-    hello: "Hello! Let's play!",
-    modes: { explore: 'Listen and explore', quiz: 'Listen and pick', trace: 'Tracing', write: 'Drawing and writing' },
-    cats: { letters: 'Letters', numbers: 'Numbers', colours: 'Colours', animals: 'Animals' },
-    praise: ['Well done!', 'Brilliant!', 'Super!', 'Hooray!', 'Fantastic!', 'Clever you!', 'Lovely!'],
-    again: ['Oops! Try again!', 'Almost! Have another go!', 'Try again!'],
-    trace: 'Trace the dots with your finger!',
-    write: 'Can you draw this?',
-    trophy: 'Amazing! Ten stars!',
+    hello: 'Hello.',
+    sub: 'Letters · Numbers · Colours · Animals',
+    modes: { explore: 'Listen', quiz: 'Listen and find', trace: 'Trace', write: 'Write', challenge: 'Challenge' },
+    cats: { upper: 'Capital letters', lower: 'Small letters', pairs: 'Capital and small', numbers: 'Numbers', colours: 'Colours', animals: 'Animals' },
+    correct: 'Correct.',
+    again: 'Not quite. Try again.',
+    done: n => `That's ${NUMBERS.en[n]}.`,
+    nm: it => ({ upper: `capital ${it.say}`, lower: `small ${it.say}`, pairs: `capital and small ${it.say}`, numbers: `number ${it.low}`, animals: `the ${it.full}`, colours: it.low }[it.cat]),
+    trace: it => `Trace ${LANGS.en.nm(it)}.`,
+    write: it => `Write ${LANGS.en.nm(it)}.`,
+    challenge: (it, n) => `Write ${LANGS.en.nm(it)} ${NUMBERS.en[n]} times.`,
     quiz: {
-      letters: it => `Where is the letter ${it.say}?`,
-      numbers: it => `Where is number ${it.say}?`,
-      colours: it => `Which one is ${it.say}?`,
+      upper: it => `Where is the capital ${it.say}?`,
+      lower: it => `Where is the small ${it.say}?`,
+      pairs: () => 'Which small letter goes with this capital letter?',
+      numbers: it => `Where is number ${it.low}?`,
+      colours: it => `Which one is ${it.low}?`,
       animals: it => `Where is the ${it.full}?`,
     },
   },
   es: {
     code: 'es-ES', name: 'Español',
-    hello: '¡Hola! ¡Vamos a jugar!',
-    modes: { explore: 'Escucha y explora', quiz: 'Escucha y elige', trace: 'Repasa', write: 'Dibuja y escribe' },
-    cats: { letters: 'Letras', numbers: 'Números', colours: 'Colores', animals: 'Animales' },
-    praise: ['¡Muy bien!', '¡Genial!', '¡Bravo!', '¡Fantástico!', '¡Estupendo!', '¡Así se hace!', '¡Qué bien!'],
-    again: ['¡Uy! Inténtalo otra vez.', '¡Casi! Prueba otra vez.', '¡Otra vez!'],
-    trace: '¡Sigue los puntos con el dedo!',
-    write: '¿Puedes dibujar esto?',
-    trophy: '¡Increíble! ¡Diez estrellas!',
+    hello: 'Hola.',
+    sub: 'Letras · Números · Colores · Animales',
+    modes: { explore: 'Escucha', quiz: 'Escucha y busca', trace: 'Repasa', write: 'Escribe', challenge: 'Reto' },
+    cats: { upper: 'Mayúsculas', lower: 'Minúsculas', pairs: 'Mayúsculas y minúsculas', numbers: 'Números', colours: 'Colores', animals: 'Animales' },
+    correct: 'Correcto.',
+    again: 'Todavía no. Inténtalo otra vez.',
+    done: n => `Ya son ${NUMBERS.es[n]}.`,
+    nm: it => ({ upper: `la ${it.say} mayúscula`, lower: `la ${it.say} minúscula`, pairs: `la ${it.say} mayúscula y minúscula`, numbers: `el ${it.low}`, animals: it.full, colours: `el ${it.low}` }[it.cat]),
+    trace: it => `Repasa ${LANGS.es.nm(it)}.`,
+    write: it => `Escribe ${LANGS.es.nm(it)}.`,
+    challenge: (it, n) => `Escribe ${LANGS.es.nm(it)} ${NUMBERS.es[n]} veces.`,
     quiz: {
-      letters: it => `¿Dónde está la letra ${it.say}?`,
-      numbers: it => `¿Dónde está el número ${it.say}?`,
-      colours: it => `¿Dónde está el color ${it.say}?`,
+      upper: it => `¿Dónde está la ${it.say} mayúscula?`,
+      lower: it => `¿Dónde está la ${it.say} minúscula?`,
+      pairs: () => '¿Qué minúscula va con esta mayúscula?',
+      numbers: it => `¿Dónde está el número ${it.low}?`,
+      colours: it => `¿Dónde está el color ${it.low}?`,
       animals: it => `¿Dónde está ${it.full}?`,
     },
   },
   de: {
     code: 'de-DE', name: 'Deutsch',
-    hello: 'Hallo! Lass uns spielen!',
-    modes: { explore: 'Hören und entdecken', quiz: 'Hören und wählen', trace: 'Nachspuren', write: 'Malen und schreiben' },
-    cats: { letters: 'Buchstaben', numbers: 'Zahlen', colours: 'Farben', animals: 'Tiere' },
-    praise: ['Super gemacht!', 'Toll!', 'Prima!', 'Klasse!', 'Wunderbar!', 'Juhu!', 'Spitze!'],
-    again: ['Hoppla! Versuch es nochmal!', 'Fast! Nochmal!', 'Probier es nochmal!'],
-    trace: 'Fahr die Punkte mit dem Finger nach!',
-    write: 'Kannst du das malen?',
-    trophy: 'Wahnsinn! Zehn Sterne!',
+    hello: 'Hallo.',
+    sub: 'Buchstaben · Zahlen · Farben · Tiere',
+    modes: { explore: 'Hören', quiz: 'Hören und finden', trace: 'Nachspuren', write: 'Schreiben', challenge: 'Herausforderung' },
+    cats: { upper: 'Großbuchstaben', lower: 'Kleinbuchstaben', pairs: 'Groß und klein', numbers: 'Zahlen', colours: 'Farben', animals: 'Tiere' },
+    correct: 'Richtig.',
+    again: 'Noch nicht. Versuch es nochmal.',
+    done: n => `Das sind ${NUMBERS.de[n]}.`,
+    nm: it => ({ upper: `das große ${it.say}`, lower: `das kleine ${it.say}`, pairs: `das große und das kleine ${it.say}`, numbers: `die ${it.say}`, animals: it.full, colours: it.say }[it.cat]),
+    trace: it => it.cat === 'animals' ? `Spur das Bild nach: ${it.full}.` : `Spur ${LANGS.de.nm(it)} nach.`,
+    write: it => `Schreib ${LANGS.de.nm(it)}.`,
+    challenge: (it, n) => `Schreib ${LANGS.de.nm(it)} ${NUMBERS.de[n]}mal.`,
     quiz: {
-      letters: it => `Wo ist der Buchstabe ${it.say}?`,
-      numbers: it => `Wo ist die Zahl ${it.say}?`,
+      upper: it => `Wo ist das große ${it.say}?`,
+      lower: it => `Wo ist das kleine ${it.say}?`,
+      pairs: () => 'Welcher kleine Buchstabe gehört zu diesem großen?',
+      numbers: it => `Wo ist die Zahl ${it.low}?`,
       colours: it => `Wo ist die Farbe ${it.say}?`,
       animals: it => `Wo ist ${it.full}?`,
     },
@@ -567,20 +548,20 @@ const NUMBERS = {
 
 /* ----------------------------- COLOURS ----------------------------- */
 const COLOURS = [
-  { id:'red',       hex:'#E8262B', e:'🍓', en:'red',       es:'rojo',     de:'Rot' },
-  { id:'blue',      hex:'#1E63E9', e:'🐳', en:'blue',      es:'azul',     de:'Blau' },
-  { id:'yellow',    hex:'#FFD600', e:'🍌', en:'yellow',    es:'amarillo', de:'Gelb' },
-  { id:'green',     hex:'#1FA845', e:'🐸', en:'green',     es:'verde',    de:'Grün' },
-  { id:'orange',    hex:'#FF8A00', e:'🍊', en:'orange',    es:'naranja',  de:'Orange' },
-  { id:'purple',    hex:'#8A3FD1', e:'🍇', en:'purple',    es:'morado',   de:'Lila' },
-  { id:'pink',      hex:'#FF6FB5', e:'🐷', en:'pink',      es:'rosa',     de:'Rosa' },
-  { id:'brown',     hex:'#8B5A2B', e:'🐻', en:'brown',     es:'marrón',   de:'Braun' },
-  { id:'black',     hex:'#151515', e:'🎩', en:'black',     es:'negro',    de:'Schwarz' },
+  { id:'red',       hex:'#D2605A', e:'🍓', en:'red',       es:'rojo',     de:'Rot' },
+  { id:'blue',      hex:'#5E86C2', e:'🐳', en:'blue',      es:'azul',     de:'Blau' },
+  { id:'yellow',    hex:'#E8C85A', e:'🍌', en:'yellow',    es:'amarillo', de:'Gelb' },
+  { id:'green',     hex:'#6FAA72', e:'🐸', en:'green',     es:'verde',    de:'Grün' },
+  { id:'orange',    hex:'#E39B57', e:'🍊', en:'orange',    es:'naranja',  de:'Orange' },
+  { id:'purple',    hex:'#9479BE', e:'🍇', en:'purple',    es:'morado',   de:'Lila' },
+  { id:'pink',      hex:'#E5A3BA', e:'🐷', en:'pink',      es:'rosa',     de:'Rosa' },
+  { id:'brown',     hex:'#8E6B52', e:'🐻', en:'brown',     es:'marrón',   de:'Braun' },
+  { id:'black',     hex:'#33363A', e:'🎩', en:'black',     es:'negro',    de:'Schwarz' },
   { id:'white',     hex:'#FFFFFF', e:'☁️', en:'white',     es:'blanco',   de:'Weiß' },
-  { id:'grey',      hex:'#8E8E93', e:'🐘', en:'grey',      es:'gris',     de:'Grau' },
-  { id:'turquoise', hex:'#14C3C3', e:'🐬', en:'turquoise', es:'turquesa', de:'Türkis' },
-  { id:'gold',      hex:'#D4A017', e:'👑', en:'gold',      es:'dorado',   de:'Gold', cls:'gold' },
-  { id:'silver',    hex:'#C0C4CC', e:'🥄', en:'silver',    es:'plateado', de:'Silber', cls:'silver' },
+  { id:'grey',      hex:'#9C9FA3', e:'🐘', en:'grey',      es:'gris',     de:'Grau' },
+  { id:'turquoise', hex:'#5FB5B0', e:'🐬', en:'turquoise', es:'turquesa', de:'Türkis' },
+  { id:'gold',      hex:'#C9A951', e:'👑', en:'gold',      es:'dorado',   de:'Gold', cls:'gold' },
+  { id:'silver',    hex:'#C3C7CD', e:'🥄', en:'silver',    es:'plateado', de:'Silber', cls:'silver' },
 ];
 const COLOUR_LOOKALIKES = [['yellow','gold'],['grey','silver'],['white','silver'],['orange','gold']];
 
@@ -699,6 +680,7 @@ const ANIMALS = ANIMAL_TABLE.trim().split('\n').map((line, i) => {
   return { e, en, enS, es, esS, de, deS, popular: i < 50 };
 });
 
+
 /* ------------------------------ UTILS ------------------------------ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -708,29 +690,37 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PALETTE = ['#FF4D4F', '#2F7BFF', '#FFC81A', '#1FB25A', '#8E5CF7', '#FF8A1F', '#FF6FB5', '#14C3C3'];
 const ARTICLES = /^(el|la|los|las|der|die|das)\s+/i;
 function toast(msg, ms = 2600) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t); setTimeout(() => t.remove(), ms);
 }
+const ICON = {
+  listen: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  find: '<svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/></svg>',
+  trace: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 20 12 4l7 16M8.2 13.5h7.6" stroke-dasharray=".1 3.1"/></svg>',
+  write: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 4.5l4.5 4.5L9 19.5H4.5V15z"/><path d="M12.8 6.7l4.5 4.5"/></svg>',
+  challenge: '<svg class="ico" viewBox="0 0 24 24"><path d="M13.5 2.5l3 3L9.5 12.5h-3v-3z"/><circle cx="3.6" cy="19" r="1.3"/><circle cx="7.8" cy="19" r="1.3"/><circle cx="12" cy="19" r="1.3"/><circle cx="16.2" cy="19" r="1.3"/><circle cx="20.4" cy="19" r="1.3"/></svg>',
+  eye: '<svg class="ico" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  check: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  trash: '<svg class="ico" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.5 11v5.5M13.5 11v5.5"/></svg>',
+};
 
 /* ----------------------------- SETTINGS ---------------------------- */
 const STORE_KEY = 'tinytalk.settings.v1';
 const DEFAULTS = {
   lang: 'en',
   engine: 'device',
-  stars: 0,
-  device: { voices: { en: '', es: '', de: '' }, offlineOnly: false, rate: 0.85, pitch: 1.1 },
+  device: { voices: { en: '', es: '', de: '' }, offlineOnly: false, rate: 0.85, pitch: 1.05 },
   or: {
     key: '', model: '', meta: null, voices: { en: '', es: '', de: '' }, speed: 0.9, timeout: 7, pcmRate: 24000, includePaid: false,
     instructions: {
-      en: 'Speak slowly and warmly with a cheerful British English accent, like a friendly nursery teacher talking to a three-year-old.',
-      es: 'Habla despacio, con voz cálida y alegre y acento de España (castellano), como una maestra cariñosa hablando a un niño de tres años.',
-      de: 'Sprich langsam, warm und fröhlich in klarem Hochdeutsch, wie eine liebe Erzieherin, die mit einem dreijährigen Kind spricht.',
+      en: 'Speak slowly, clearly and calmly in a neutral British English accent, like a patient teacher talking to a three-year-old.',
+      es: 'Habla despacio, con claridad y calma, con acento neutro de España (castellano), como una maestra paciente hablando a un niño de tres años.',
+      de: 'Sprich langsam, deutlich und ruhig in klarem Hochdeutsch, wie eine geduldige Erzieherin, die mit einem dreijährigen Kind spricht.',
     },
   },
-  learn: { trace: 'easy', write: 'easy', choices: 3, animals: 'popular', sfx: 0.7, labels: true, calm: false },
+  learn: { trace: 'normal', write: 'normal', reps: 5, choices: 3, animals: 'popular', labels: true },
 };
 function deepMerge(base, over) {
   if (!over || typeof over !== 'object' || Array.isArray(over)) return over === undefined ? base : over;
@@ -741,65 +731,66 @@ function deepMerge(base, over) {
 let cfg;
 try { cfg = deepMerge(DEFAULTS, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch { cfg = deepMerge(DEFAULTS, {}); }
 if (!LANGS[cfg.lang]) cfg.lang = 'en';
+delete cfg.stars; if (cfg.learn) { delete cfg.learn.sfx; delete cfg.learn.calm; }
 function saveCfg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch {} }
 const L = () => LANGS[cfg.lang];
 
 /* --------------------------- CONTENT MODEL -------------------------
    Every learnable thing is an "item". Speech is a list of segments;
    each segment is cached separately when AI voices are used.        */
+const DIGITS = '0123456789'.split('');
+const LETTER_CATS = ['upper', 'lower', 'pairs'];
 function getItems(cat, lang = cfg.lang) {
   switch (cat) {
-    case 'letters': return LETTERS[lang].map(([ch, say, emoji, word]) => ({ cat, id: 'L' + ch, glyph: ch, say, emoji, word, color: PALETTE[(ch.normalize('NFD').charCodeAt(0) - 65) % PALETTE.length] }));
-    case 'numbers': return NUMBERS[lang].map((w, n) => ({ cat, id: 'N' + n, glyph: String(n), n, say: cap(w), low: w, color: PALETTE[n % PALETTE.length] }));
-    case 'colours': return COLOURS.map(c => ({ cat, id: 'C' + c.id, key: c.id, hex: c.hex, cls: c.cls || '', emoji: c.e, say: cap(c[lang]) , low: c[lang] }));
+    case 'upper': case 'lower': case 'pairs': {
+      const up = LETTERS[lang].map(l => l[0]), lo = up.map(c => c.toLowerCase());
+      return LETTERS[lang].map(([ch, say, emoji, word]) => {
+        const l = ch.toLowerCase(), glyph = cat === 'upper' ? ch : cat === 'lower' ? l : ch + l;
+        return { cat, id: cat[0] + ch, ch, lc: l, glyph, say, emoji, word, frame: cat, sets: cat === 'pairs' ? [up, lo] : [cat === 'upper' ? up : lo] };
+      });
+    }
+    case 'numbers': return NUMBERS[lang].map((w, n) => ({ cat, id: 'N' + n, glyph: String(n), n, say: cap(w), low: w, frame: 'numbers', sets: [DIGITS, DIGITS] }));
+    case 'colours': return COLOURS.map(c => ({ cat, id: 'C' + c.id, key: c.id, hex: c.hex, cls: c.cls || '', emoji: c.e, say: cap(c[lang]), low: c[lang] }));
     case 'animals': return ANIMALS.map((a, i) => ({ cat, id: 'A' + i, emoji: a.e, full: a[lang], say: cap(a[lang].replace(ARTICLES, '')), sound: a[lang + 'S'], popular: a.popular }));
   }
   return [];
 }
-const nameSeg = it => it.say;
+const isLetter = it => LETTER_CATS.includes(it.cat);
 function exploreSegs(it) {
-  if (it.cat === 'letters') return [it.say, it.word + '!'];
+  if (isLetter(it)) return [it.say, it.word];
   if (it.cat === 'animals') return [it.say, { t: it.sound, fx: 'sound' }];
   return [it.say];
 }
-function quizSeg(it) {
-  const lang = L();
-  // number words (and English/Spanish colour names) are lowercase inside a sentence
-  const it2 = (it.cat === 'numbers' || (it.cat === 'colours' && cfg.lang !== 'de')) ? { ...it, say: it.low } : it;
-  return lang.quiz[it.cat](it2);
-}
-const praiseSegs = it => [rand(L().praise), ...exploreSegs(it)];
+const quizSeg = (it, cat = it.cat) => L().quiz[cat](it);
+const correctSegs = it => [L().correct, it.say];
 const segText = s => typeof s === 'string' ? s : s.t;
 function itemVisual(it, where = 'card') {
-  const label = `<span class="label">${esc(it.cat === 'letters' ? it.word : it.cat === 'numbers' ? it.say : it.say)}</span>`;
+  const card = where === 'card', label = t => `<span class="label">${esc(t)}</span>`;
+  if (isLetter(it)) return Glyph.svg(it.glyph, FRAMES[it.frame]) + (card ? `<span class="mini emoji">${it.emoji}</span>` + label(it.word) : '');
   switch (it.cat) {
-    case 'letters':
-      return `<span class="gl"><span class="glyph" style="color:${it.color}">${it.glyph}</span>${where === 'card' ? `<span class="lower glyph" style="color:${it.color}">${it.glyph.toLowerCase()}</span>` : ''}</span>` +
-        (where === 'card' ? `<span class="mini emoji">${it.emoji}</span>` + label : '');
     case 'numbers': {
       let dots = '';
-      for (let i = 0; i < it.n; i++) dots += `<i class="${i >= 10 ? 'ten' : ''}" style="--c:${i >= 10 ? '#2F7BFF' : '#FF4D4F'}"></i>`;
-      return `<span class="glyph" style="color:${it.color}">${it.n}</span><span class="dots ${it.n > 10 ? 'many' : ''}">${dots}</span>` + (where === 'card' ? label : '');
+      for (let i = 0; i < it.n; i++) dots += `<i class="${i >= 10 ? 'ten' : ''}"></i>`;
+      return Glyph.svg(it.glyph, FRAMES.numbers) + `<span class="dots ${it.n > 10 ? 'many' : ''}">${dots}</span>` + (card ? label(it.say) : '');
     }
     case 'colours':
-      return `<span class="blob ${it.cls}" style="--c:${it.hex}"></span>` + (where === 'card' ? `<span class="mini emoji">${it.emoji}</span>` : '') + label;
+      return `<span class="blob ${it.cls}" style="--c:${it.hex}"></span>` + (card ? `<span class="mini emoji">${it.emoji}</span>` : '') + label(it.say);
     case 'animals':
-      return `<span class="big-emoji emoji">${it.emoji}</span>` + label;
+      return `<span class="big-emoji emoji">${it.emoji}</span>` + label(it.say);
   }
   return '';
 }
 
-/* --------------------------- SOUND EFFECTS -------------------------- */
-const SFX = {
-  ctx: null, master: null, speech: null,
+/* ------------------------------ AUDIO -------------------------------
+   Web Audio is only used to play AI voice clips (no sound effects).  */
+const AudioOut = {
+  ctx: null, speech: null,
   ensure() {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       this.ctx = new AC();
-      this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination);
       this.speech = this.ctx.createGain(); this.speech.connect(this.ctx.destination);
-      this.setVolume(cfg.learn.sfx);
     }
     if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     return this.ctx;
@@ -809,30 +800,6 @@ const SFX = {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
     const c = this.ensure(); if (!c) return;
     const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0);
-  },
-  setVolume(v) { if (this.master) this.master.gain.value = v * 0.9; },
-  tone({ f = 440, f2 = 0, t = 0, d = 0.2, type = 'sine', v = 0.25 }) {
-    const c = this.ensure(); if (!c || cfg.learn.sfx <= 0) return;
-    const now = c.currentTime + t, o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, now);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + d);
-    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
-    o.connect(g); g.connect(this.master); o.start(now); o.stop(now + d + 0.05);
-  },
-  tap() { this.tone({ f: 660, f2: 990, d: 0.09, type: 'triangle', v: 0.18 }); },
-  pop(p = 0) { this.tone({ f: 520 + p * 900, f2: 700 + p * 1100, d: 0.07, type: 'sine', v: 0.16 }); },
-  success() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone({ f, t: i * 0.11, d: 0.28, type: 'triangle', v: 0.26 }));
-    [1568, 2093, 2637].forEach((f, i) => this.tone({ f, t: 0.46 + i * 0.07, d: 0.22, type: 'sine', v: 0.09 }));
-  },
-  wrong() { // gentle, friendly "boing" – never harsh
-    this.tone({ f: 340, f2: 200, d: 0.22, type: 'sine', v: 0.22 });
-    this.tone({ f: 260, f2: 170, t: 0.18, d: 0.25, type: 'sine', v: 0.16 });
-  },
-  star() { [1318.5, 1760, 2349].forEach((f, i) => this.tone({ f, t: i * 0.06, d: 0.18, type: 'sine', v: 0.12 })); },
-  fanfare() {
-    const n = [[523, 0], [523, .14], [523, .28], [659, .42], [784, .7], [659, .9], [784, 1.04], [1047, 1.3]];
-    n.forEach(([f, t]) => { this.tone({ f, t, d: .3, type: 'triangle', v: .25 }); this.tone({ f: f * 2, t, d: .2, type: 'sine', v: .06 }); });
   },
 };
 
@@ -915,7 +882,7 @@ const OpenRouter = {
     return { buf, type, fmt: body.response_format };
   },
   async decode(rec) {
-    const c = SFX.ensure(); if (!c) throw new Error('No Web Audio');
+    const c = AudioOut.ensure(); if (!c) throw new Error('No Web Audio');
     const u8 = new Uint8Array(rec.buf, 0, 4), head = String.fromCharCode(...u8);
     const t = (rec.type || '').toLowerCase();
     const isPcm = !(head === 'RIFF' || head.startsWith('ID3') || head === 'OggS' || head === 'fLaC' || (u8[0] === 0xFF && (u8[1] & 0xE0) === 0xE0)) &&
@@ -1011,8 +978,8 @@ const Speech = {
   },
   playBuffer(buf, tok) {
     return new Promise(res => {
-      const c = SFX.ensure(); if (!c || tok !== this.token) return res();
-      const s = c.createBufferSource(); s.buffer = buf; s.connect(SFX.speech);
+      const c = AudioOut.ensure(); if (!c || tok !== this.token) return res();
+      const s = c.createBufferSource(); s.buffer = buf; s.connect(AudioOut.speech);
       s.onended = () => { if (this.src === s) this.src = null; res(); };
       this.src = s; s.start();
       setTimeout(res, buf.duration * 1000 + 800);
@@ -1051,11 +1018,383 @@ if ('speechSynthesis' in window) {
 }
 const speak = (segs, lang) => Speech.speak(segs, lang);
 
+/* ---------------------- SCHOOL-PRINT STROKE ALPHABET ----------------------
+   Every letter and digit is described as the strokes a child would write.
+   Units: capital/ascender top = 0, lowercase x-height = 45, baseline = 100,
+   descender = 140.  "width|stroke|stroke…"; a stroke starting with "?" is
+   optional (accepted but not required, e.g. the flag on a 1).
+   Commands: M x y · L x y · Q cx cy x y · C c1x c1y c2x c2y x y ·
+             E cx cy rx ry fromDeg toDeg (elliptical arc; 0° = right, 90° = down)
+   A list gives alternative ways of writing the same character.            */
+const GLYPH_SRC = {
+  A: '80|M 40 0 L 5 100|M 40 0 L 75 100|M 18 62 L 62 62',
+  B: '66|M 8 0 L 8 100|M 8 0 L 36 0 Q 60 0 60 24 Q 60 48 36 48 L 8 48|M 8 48 L 40 48 Q 64 48 64 74 Q 64 100 38 100 L 8 100',
+  C: '72|E 40 50 34 50 -42 -318',
+  D: '70|M 8 0 L 8 100|M 8 0 L 28 0 Q 64 0 64 50 Q 64 100 28 100 L 8 100',
+  E: '60|M 56 0 L 8 0 L 8 100 L 56 100|M 8 50 L 48 50',
+  F: '58|M 56 0 L 8 0 L 8 100|M 8 50 L 46 50',
+  G: '78|E 40 50 34 50 -42 -360 L 52 50',
+  H: '70|M 8 0 L 8 100|M 62 0 L 62 100|M 8 50 L 62 50',
+  I: '20|M 10 0 L 10 100',
+  J: '58|M 50 0 L 50 70 Q 50 100 27 100 Q 8 100 4 80',
+  K: '64|M 8 0 L 8 100|M 58 0 L 10 54 L 60 100',
+  L: '56|M 8 0 L 8 100 L 54 100',
+  M: ['82|M 6 100 L 6 0 L 41 64 L 76 0 L 76 100', '82|M 6 100 L 6 0 L 41 100 L 76 0 L 76 100'],
+  N: '68|M 8 100 L 8 0 L 60 100 L 60 0',
+  O: '76|E 38 50 34 50 -90 -450',
+  P: '64|M 8 100 L 8 0 L 34 0 Q 60 0 60 27 Q 60 54 34 54 L 8 54',
+  Q: '78|E 38 50 34 50 -90 -450|M 46 70 L 74 104',
+  R: '66|M 8 100 L 8 0 L 34 0 Q 60 0 60 27 Q 60 54 34 54 L 8 54|M 30 54 L 62 100',
+  S: '62|M 56 14 Q 48 0 31 0 Q 8 0 8 24 Q 8 44 32 50 Q 58 56 58 77 Q 58 100 31 100 Q 12 100 4 86',
+  T: '70|M 4 0 L 66 0|M 35 0 L 35 100',
+  U: '68|M 8 0 L 8 64 Q 8 100 34 100 Q 60 100 60 64 L 60 0',
+  V: '72|M 4 0 L 36 100 L 68 0',
+  W: '96|M 4 0 L 24 100 L 48 28 L 72 100 L 92 0',
+  X: '68|M 6 0 L 62 100|M 62 0 L 6 100',
+  Y: '70|M 4 0 L 35 50 L 66 0|M 35 50 L 35 100',
+  Z: '64|M 6 0 L 58 0 L 6 100 L 60 100',
+  a: ['56|E 26 72.5 21 27.5 -15 -375|M 47 45 L 47 100', '56|M 10 52 Q 18 45 28 45 Q 46 45 46 62 L 46 100|M 46 70 Q 40 64 27 64 Q 8 64 8 83 Q 8 100 26 100 Q 40 100 46 88'],
+  b: '56|M 8 0 L 8 100|E 29 72.5 21 27.5 180 -180',
+  c: '52|E 28 72.5 23 27.5 -42 -318',
+  d: '56|E 26 72.5 21 27.5 0 -360|M 47 0 L 47 100',
+  e: '56|M 6 73 L 50 73 Q 50 45 28 45 Q 6 45 6 73 Q 6 100 30 100 Q 44 100 50 90',
+  f: '44|M 42 6 Q 36 0 28 0 Q 16 0 16 16 L 16 100|M 4 45 L 36 45',
+  g: '56|E 26 72.5 21 27.5 -15 -375|M 47 45 L 47 118 Q 47 140 26 140 Q 10 140 5 130',
+  h: '56|M 8 0 L 8 100|M 8 66 Q 8 45 29 45 Q 49 45 49 66 L 49 100',
+  i: '20|M 10 45 L 10 100|M 10 24 L 10 25',
+  j: '36|M 28 45 L 28 120 Q 28 140 12 140 Q 4 140 0 134|M 28 24 L 28 25',
+  k: '52|M 8 0 L 8 100|M 46 45 L 9 76 L 48 100',
+  l: '20|M 10 0 L 10 100',
+  m: '76|M 6 45 L 6 100|M 6 64 Q 6 45 22 45 Q 38 45 38 62 L 38 100|M 38 62 Q 38 45 54 45 Q 70 45 70 62 L 70 100',
+  n: '56|M 8 45 L 8 100|M 8 66 Q 8 45 29 45 Q 49 45 49 66 L 49 100',
+  o: '56|E 28 72.5 23 27.5 -90 -450',
+  p: '56|M 8 45 L 8 140|E 29 72.5 21 27.5 180 -180',
+  q: '56|E 26 72.5 21 27.5 0 -360|M 47 45 L 47 140',
+  r: '46|M 8 45 L 8 100|M 8 68 Q 10 45 32 45 Q 40 45 44 49',
+  s: '50|M 44 53 Q 38 45 25 45 Q 7 45 7 58 Q 7 70 25 72 Q 45 75 45 87 Q 45 100 25 100 Q 10 100 4 92',
+  t: '44|M 18 12 L 18 88 Q 18 100 30 100 Q 38 100 42 95|M 4 45 L 38 45',
+  u: '56|M 8 45 L 8 78 Q 8 100 28 100 Q 48 100 48 78|M 48 45 L 48 100',
+  v: '56|M 4 45 L 28 100 L 52 45',
+  w: '72|M 4 45 L 18 100 L 36 58 L 54 100 L 68 45',
+  x: '56|M 6 45 L 50 100|M 50 45 L 6 100',
+  y: '56|M 4 45 L 32 100|M 52 45 L 22 132 Q 18 140 8 140',
+  z: '54|M 6 45 L 48 45 L 6 100 L 50 100',
+  0: '56|E 28 50 24 50 -90 -450',
+  1: '40|?M 8 20 L 30 0|M 30 0 L 30 100',
+  2: '58|M 8 22 Q 10 0 30 0 Q 52 0 52 24 Q 52 42 34 58 L 6 100 L 54 100',
+  3: '58|M 8 12 Q 18 0 30 0 Q 52 0 52 24 Q 52 48 26 48|M 26 48 Q 54 48 54 74 Q 54 100 28 100 Q 12 100 4 88',
+  4: ['60|M 42 100 L 42 0 L 4 68 L 58 68', '60|M 10 0 L 6 62 L 56 62|M 44 22 L 44 100'],
+  5: '58|M 50 0 L 12 0 L 8 44 Q 20 36 30 36 Q 54 36 54 66 Q 54 100 28 100 Q 12 100 4 90',
+  6: '58|M 48 6 Q 40 0 30 0 Q 6 0 6 50 Q 6 100 30 100 Q 54 100 54 70 Q 54 42 30 42 Q 8 42 6 62',
+  7: '58|M 4 0 L 54 0 L 20 100',
+  8: '60|M 30 48 Q 8 48 8 24 Q 8 0 30 0 Q 52 0 52 24 Q 52 48 30 48 Q 4 48 4 74 Q 4 100 30 100 Q 56 100 56 74 Q 56 48 30 48',
+  9: '58|E 28 27 23 27 0 -360|M 51 27 L 51 100',
+};
+/* accented letters = base letter + extra strokes */
+const GLYPH_MARKS = {
+  'Ñ': ['N', 'M 14 -14 Q 24 -24 34 -14 Q 44 -4 54 -14'],
+  'Ä': ['A', 'M 27 -16 L 27 -15|M 53 -16 L 53 -15'],
+  'Ö': ['O', 'M 26 -16 L 26 -15|M 50 -16 L 50 -15'],
+  'Ü': ['U', 'M 22 -16 L 22 -15|M 46 -16 L 46 -15'],
+  'ñ': ['n', 'M 10 30 Q 19 21 28 30 Q 37 39 46 30'],
+  'ä': ['a', 'M 16 30 L 16 31|M 37 30 L 37 31'],
+  'ö': ['o', 'M 18 30 L 18 31|M 38 30 L 38 31'],
+  'ü': ['u', 'M 18 30 L 18 31|M 38 30 L 38 31'],
+};
+
+/* =========================== GLYPH ENGINE ===========================
+   Turns the stroke alphabet into dense polylines, composes words such
+   as "Aa" or "17", and renders them as SVG (cards) or canvas (boards). */
+const FRAMES = { upper: [-24, 108], lower: [-8, 146], pairs: [-24, 146], numbers: [-8, 108] };
+const Glyph = {
+  STEP: 2, GAP: 14,
+  defs: new Map(), comp: new Map(),
+  parseStroke(src) {
+    const t = src.trim().split(/[\s,]+/), pts = [];
+    let i = 0, cx = null, cy = null;
+    const n = () => +t[i++];
+    const push = (x, y) => { pts.push([x, y]); cx = x; cy = y; };
+    const lineTo = (x, y) => {
+      const x0 = cx, y0 = cy, k = Math.max(1, Math.ceil(Math.hypot(x - x0, y - y0) / this.STEP));
+      for (let j = 1; j <= k; j++) push(x0 + (x - x0) * j / k, y0 + (y - y0) * j / k);
+    };
+    while (i < t.length) {
+      const c = t[i++];
+      if (c === 'M') push(n(), n());
+      else if (c === 'L') lineTo(n(), n());
+      else if (c === 'Q') {
+        const x0 = cx, y0 = cy, qx = n(), qy = n(), x = n(), y = n();
+        const k = Math.max(2, Math.ceil((Math.hypot(qx - x0, qy - y0) + Math.hypot(x - qx, y - qy)) / this.STEP));
+        for (let j = 1; j <= k; j++) { const u = j / k, a = (1 - u) ** 2, b = 2 * u * (1 - u), d = u * u; push(a * x0 + b * qx + d * x, a * y0 + b * qy + d * y); }
+      } else if (c === 'C') {
+        const x0 = cx, y0 = cy, ax = n(), ay = n(), bx = n(), by = n(), x = n(), y = n();
+        const k = Math.max(3, Math.ceil((Math.hypot(ax - x0, ay - y0) + Math.hypot(bx - ax, by - ay) + Math.hypot(x - bx, y - by)) / this.STEP));
+        for (let j = 1; j <= k; j++) { const u = j / k, v = 1 - u; push(v ** 3 * x0 + 3 * v * v * u * ax + 3 * v * u * u * bx + u ** 3 * x, v ** 3 * y0 + 3 * v * v * u * ay + 3 * v * u * u * by + u ** 3 * y); }
+      } else if (c === 'E') {
+        const ex = n(), ey = n(), rx = n(), ry = n(), a0 = n(), a1 = n();
+        const P = a => [ex + rx * Math.cos(a * Math.PI / 180), ey + ry * Math.sin(a * Math.PI / 180)], s = P(a0);
+        if (cx === null) push(s[0], s[1]); else if (Math.hypot(s[0] - cx, s[1] - cy) > 0.5) lineTo(s[0], s[1]);
+        const k = Math.max(4, Math.ceil(Math.abs(a1 - a0) * Math.PI / 180 * (rx + ry) / 2 / this.STEP));
+        for (let j = 1; j <= k; j++) { const p = P(a0 + (a1 - a0) * j / k); push(p[0], p[1]); }
+      }
+    }
+    let len = 0; for (let j = 1; j < pts.length; j++) len += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]);
+    return { pts, len, dot: len < 4 };
+  },
+  parseDef(s) { // "w|stroke|…"; a "?stroke" is optional, so it yields a second, simpler alternative
+    const [w, ...ss] = s.split('|'), req = [], opt = [];
+    for (const x of ss) (x.startsWith('?') ? opt : req).push(this.parseStroke(x.replace(/^\?/, '')));
+    const alts = [{ w: +w, strokes: req }];
+    if (opt.length) alts.unshift({ w: +w, strokes: [...opt, ...req] });
+    return alts;
+  },
+  get(ch) {
+    if (this.defs.has(ch)) return this.defs.get(ch);
+    let alts;
+    if (GLYPH_SRC[ch] !== undefined) alts = [].concat(GLYPH_SRC[ch]).flatMap(s => this.parseDef(s));
+    else if (GLYPH_MARKS[ch]) {
+      const [base, marks] = GLYPH_MARKS[ch], extra = marks.split('|').map(x => this.parseStroke(x));
+      extra.forEach(x => { x.mark = true; });
+      alts = this.get(base).map(a => ({ w: a.w, strokes: [...a.strokes, ...extra] }));
+    } else alts = [{ w: 40, strokes: [] }];
+    this.defs.set(ch, alts);
+    return alts;
+  },
+  compose(text) {
+    if (this.comp.has(text)) return this.comp.get(text);
+    const parts = []; let x = 0;
+    for (const ch of [...text]) { const alts = this.get(ch); parts.push({ ch, x, alts }); x += alts[0].w + this.GAP; }
+    const shift = (s, dx) => ({ ...s, pts: s.pts.map(p => [p[0] + dx, p[1]]) });
+    const out = { text, w: Math.max(1, x - this.GAP), parts, strokes: parts.flatMap(p => p.alts[0].strokes.map(s => shift(s, p.x))) };
+    this.comp.set(text, out);
+    return out;
+  },
+  svg(text, frame, cls = '') {
+    const g = this.compose(text), pad = 9, f = v => Math.round(v * 10) / 10;
+    let d = '';
+    for (const s of g.strokes) {
+      const p = s.pts;
+      if (s.dot) { d += `M${f(p[0][0])} ${f(p[0][1])}h.01`; continue; }
+      d += `M${f(p[0][0])} ${f(p[0][1])}`;
+      for (let j = 2; j < p.length - 1; j += 2) d += `L${f(p[j][0])} ${f(p[j][1])}`;
+      d += `L${f(p[p.length - 1][0])} ${f(p[p.length - 1][1])}`;
+    }
+    return `<svg class="gsvg ${cls}" viewBox="${-pad} ${frame[0]} ${f(g.w + 2 * pad)} ${frame[1] - frame[0]}" aria-hidden="true"><path d="${d}"/></svg>`;
+  },
+};
+
+/* ======================== HANDWRITING CHECK =========================
+   The drawing is compared with the school-print strokes of the target:
+   1. both are scaled to the same box (aspect corrected up to ×1.6);
+   2. every part of every stroke must be covered by ink running in the
+      same direction (so a missing crossbar on an A, or a missing middle
+      bar on an E, fails even though the legs pass close to it);
+   3. most of the ink must lie on the letter (precision);
+   4. another letter must not fit the drawing clearly better (O vs Q).  */
+const REC_LEVELS = {
+  easy:   { tol: 16, dir: 50, piece: 0.55, P: 0.62, maxLen: 2.6, aspect: 3.2, margin: 0.62, small: 0.92 },
+  normal: { tol: 14, dir: 45, piece: 0.65, P: 0.70, maxLen: 2.2, aspect: 2.7, margin: 0.72, small: 0.86 },
+  tricky: { tol: 11, dir: 40, piece: 0.75, P: 0.78, maxLen: 1.9, aspect: 2.3, margin: 0.8, small: 0.80 },
+};
+const Recog = {
+  models: new Map(),
+  bbox(pts) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of pts) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  },
+  /* Template model: samples every 3 units with their direction, grouped into
+     pieces of at most ~36 units, split at corners. Scaled so max(w,h) = 100. */
+  model(ch) {
+    if (this.models.has(ch)) return this.models.get(ch);
+    const out = Glyph.get(ch).map(alt => {
+      // the letter body (without dots and accents) decides size and position
+      const body = alt.strokes.filter(s => !s.mark && !s.dot), hasMarks = body.length < alt.strokes.length;
+      const bb = this.bbox((body.length ? body : alt.strokes).flatMap(s => s.pts)), f = 100 / Math.max(bb.w, bb.h, 1);
+      const S = (x, y) => [(x - bb.x) * f, (y - bb.y) * f];
+      const samples = [], pieces = []; let len = 0;
+      for (const st of alt.strokes) {
+        const p = st.pts.map(q => S(q[0], q[1]));
+        if (st.dot) { const c = p[0]; pieces.push({ dot: true }); samples.push({ x: c[0], y: c[1], dir: null, piece: pieces.length - 1 }); continue; }
+        // corners on the dense polyline
+        const cum = [0]; for (let j = 1; j < p.length; j++) cum.push(cum[j - 1] + Math.hypot(p[j][0] - p[j - 1][0], p[j][1] - p[j - 1][1]));
+        const L = cum[cum.length - 1]; len += L;
+        const cuts = [0];
+        for (let j = 1; j < p.length - 1; j++) {
+          const a = Math.atan2(p[j][1] - p[j - 1][1], p[j][0] - p[j - 1][0]), b = Math.atan2(p[j + 1][1] - p[j][1], p[j + 1][0] - p[j][0]);
+          let d = Math.abs(a - b); if (d > Math.PI) d = 2 * Math.PI - d;
+          if (d > Math.PI / 4 && cum[j] - cuts[cuts.length - 1] > 8 && L - cum[j] > 8) cuts.push(cum[j]);
+        }
+        cuts.push(L);
+        // pieces: each corner-to-corner segment in equal parts of ≤ ~36 units
+        const seg = [];
+        for (let k = 0; k < cuts.length - 1; k++) {
+          const a = cuts[k], b = cuts[k + 1], m = Math.max(1, Math.round((b - a) / 36));
+          for (let q = 0; q < m; q++) seg.push([a + (b - a) * q / m, a + (b - a) * (q + 1) / m]);
+        }
+        const base = pieces.length; seg.forEach(() => pieces.push({ dot: false }));
+        const ns = Math.max(2, Math.round(L / 3));
+        let j = 1;
+        for (let q = 0; q <= ns; q++) {
+          const s = L * q / ns;
+          while (j < p.length - 1 && cum[j] < s) j++;
+          const t = (s - cum[j - 1]) / Math.max(1e-6, cum[j] - cum[j - 1]);
+          const x = p[j - 1][0] + (p[j][0] - p[j - 1][0]) * t, y = p[j - 1][1] + (p[j][1] - p[j - 1][1]) * t;
+          let pi = seg.findIndex(r => s <= r[1] + 1e-6); if (pi < 0) pi = seg.length - 1;
+          samples.push({ x, y, dir: Math.atan2(p[j][1] - p[j - 1][1], p[j][0] - p[j - 1][0]), piece: base + pi });
+        }
+      }
+      return { samples, pieces, len: Math.max(len, 1), hasMarks, rawH: bb.h, bb: { x: 0, y: 0, w: bb.w * f, h: bb.h * f } };
+    });
+    this.models.set(ch, out);
+    return out;
+  },
+  /* The child's ink, mapped into the template box and resampled every 2 units. */
+  ink(strokes, ub, tb, marks) {
+    const uw = Math.max(ub.w, 1e-6), uh = Math.max(ub.h, 1e-6);
+    let sx, sy;
+    if (tb.h >= tb.w) { sy = tb.h / uh; sx = Math.min(Math.max(tb.w / uw, sy / 1.6), sy * 1.6); }
+    else { sx = tb.w / uw; sy = Math.min(Math.max(tb.h / uh, sx / 1.6), sx * 1.6); }
+    const ucx = ub.x + ub.w / 2, ucy = ub.y + ub.h / 2, tcx = tb.x + tb.w / 2, tcy = tb.y + tb.h / 2;
+    const samples = []; let len = 0;
+    for (const st of strokes) {
+      const mk = !!(marks && marks.includes(st));
+      const p = st.map(q => [tcx + (q[0] - ucx) * sx, tcy + (q[1] - ucy) * sy]), rs = [p[0]];
+      let L = 0, acc = 0;
+      for (let j = 1; j < p.length; j++) {
+        let [ax, ay] = p[j - 1]; const [bx, by] = p[j], d = Math.hypot(bx - ax, by - ay); L += d;
+        let rem = d;
+        while (acc + rem >= 2) { const t = (2 - acc) / rem; ax += (bx - ax) * t; ay += (by - ay) * t; rem -= 2 - acc; acc = 0; rs.push([ax, ay]); }
+        acc += rem;
+      }
+      if (L < 6) { // a tap or tiny dash: a dot with no direction
+        const c = p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]);
+        samples.push({ x: c[0], y: c[1], dir: null, mark: true }); continue;
+      }
+      len += L;
+      const last = p[p.length - 1]; if (Math.hypot(last[0] - rs[rs.length - 1][0], last[1] - rs[rs.length - 1][1]) > 0.5) rs.push(last);
+      for (let j = 0; j < rs.length; j++) {
+        const a = rs[Math.max(0, j - 3)], b = rs[Math.min(rs.length - 1, j + 3)];
+        samples.push({ x: rs[j][0], y: rs[j][1], dir: Math.atan2(b[1] - a[1], b[0] - a[0]), mark: mk });
+      }
+    }
+    return { samples, len };
+  },
+  angle(a, b) { let d = Math.abs(a - b) % Math.PI; return Math.min(d, Math.PI - d); },
+  match(T, U, lv) {
+    const tol2 = lv.tol * lv.tol, dot2 = tol2, dt = lv.dir * Math.PI / 180, pdt = (lv.dir + 5) * Math.PI / 180, cap = 2 * lv.tol;
+    const hit = new Float32Array(T.pieces.length), all = new Float32Array(T.pieces.length);
+    let fitT = 0, fitU = 0, wU = 0, ex = 0;
+    for (const t of T.samples) {
+      let ok = false, best = cap * cap;
+      for (const u of U.samples) {
+        const dx = u.x - t.x, dy = u.y - t.y, d2 = dx * dx + dy * dy;
+        if (t.dir === null && !u.mark) continue;
+        const same = t.dir === null || u.dir === null || this.angle(t.dir, u.dir) <= dt;
+        if (same && d2 < best) best = d2;
+        if (!ok && (t.dir === null ? d2 <= dot2 : d2 <= tol2 && same)) ok = true;
+      }
+      fitT += Math.sqrt(best);
+      all[t.piece]++; if (ok) hit[t.piece]++;
+    }
+    let minCov = 1, sum = 0;
+    for (let k = 0; k < all.length; k++) { const c = all[k] ? hit[k] / all[k] : 1; if (c < minCov) minCov = c; sum += c; }
+    let stray = 0;
+    for (const u of U.samples) {
+      const w = u.dir === null ? 6 : 1; // a stray dot counts like a short line
+      let ok = false, best = cap * cap;
+      for (const t of T.samples) {
+        const dx = u.x - t.x, dy = u.y - t.y, d2 = dx * dx + dy * dy;
+        const same = t.dir === null || u.dir === null || this.angle(t.dir, u.dir) <= pdt;
+        if (same && d2 < best) best = d2;
+        if (!ok && same && d2 <= (t.dir === null ? dot2 : tol2)) ok = true;
+      }
+      fitU += w * Math.sqrt(best); wU += w; if (ok) ex += w; else if (u.dir === null) stray++;
+    }
+    const cov = sum / Math.max(1, all.length), P = ex / Math.max(1, wU);
+    // fit: mean distance (template units) between drawing and letter, both ways
+    const fit = (fitT / Math.max(1, T.samples.length) + fitU / Math.max(1, wU)) / 2;
+    return { minCov, cov, P, fit, stray, lenR: U.len / T.len, score: 0.45 * cov + 0.35 * P + 0.2 * minCov - fit / 100 };
+  },
+  /* Strokes drawn above the rest (i-dots, umlauts, tildes) are "marks". */
+  splitMarks(strokes) {
+    if (strokes.length < 2) return { body: strokes, marks: [] };
+    const body = [], marks = [];
+    const thin = a => a.length > 40 ? a.filter((_, i) => i % Math.ceil(a.length / 40) === 0) : a;
+    strokes.forEach((s, i) => {
+      const others = strokes.filter((_, j) => j !== i).flat(), ob = this.bbox(others), sb = this.bbox(s), big = Math.max(ob.w, ob.h, 1e-6);
+      let above = sb.y + sb.h < ob.y + 0.15 * ob.h && Math.max(sb.w, sb.h) < 0.8 * big;
+      if (above) { // and not touching the letter (a T's bar touches its stem)
+        let d = Infinity; const A = thin(s), B = thin(others);
+        for (const a of A) for (const b of B) d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1]));
+        above = d > 0.08 * big;
+      }
+      (above ? marks : body).push(s);
+    });
+    return body.length ? { body, marks } : { body: strokes, marks: [] };
+  },
+  /* Best fit of one character (over its alternative shapes).
+     unit: px per template unit on the board, to catch drawings far too small or big. */
+  evalChar(strokes, ch, lv, unit) {
+    const pts = strokes.flat(); if (!pts.length) return { ok: false, score: 0, P: 0, cov: 0, minCov: 0 };
+    let best = null;
+    const split = this.splitMarks(strokes);
+    for (const T of this.model(ch)) {
+      const ub = this.bbox((T.hasMarks ? split.body : strokes).flat());
+      const ua = ub.w / Math.max(ub.h, 1e-6), ta = T.bb.w / Math.max(T.bb.h, 1e-6);
+      const aspectOk = Math.abs(Math.log((ua + 0.15) / (ta + 0.15))) <= Math.log(lv.aspect);
+      const sizeR = unit ? ub.h / (T.rawH * unit) : 1, sizeOk = sizeR >= 0.28 && sizeR <= 3.2;
+      if (!aspectOk || !sizeOk) { if (!best) best = { ok: false, score: -1, P: 0, cov: 0, minCov: 0, fit: 99 }; continue; }
+      const r = this.match(T, this.ink(strokes, ub, T.bb, T.hasMarks ? split.marks : null), lv);
+      r.ok = r.minCov >= lv.piece && r.P >= lv.P && r.lenR >= 0.45 && r.lenR <= lv.maxLen && r.stray === 0 && (T.hasMarks || !split.marks.length);
+      if (!best || (r.ok && !best.ok) || (r.ok === best.ok && r.score > best.score)) best = r;
+    }
+    return best || { ok: false, score: 0, P: 0, cov: 0, minCov: 0 };
+  },
+  recogniseChar(strokes, ch, cands, lv, unit) {
+    const me = { ch, ...this.evalChar(strokes, ch, lv, unit) };
+    if (!me.ok) return me;
+    for (const c of cands) {
+      if (c === ch) continue;
+      const o = this.evalChar(strokes, c, lv, unit);
+      // another character explains the ink clearly better while covering it just as well
+      if (o.ok && o.fit < me.fit * lv.margin) return { ...me, ok: false, looksLike: c };
+    }
+    return me;
+  },
+  /* strokes: arrays of [x, y] in any units; text: "A", "a", "Aa", "17"…;
+     sets: the candidate characters for each position. */
+  recognise(strokes, text, sets, level = 'easy', unit = 0) {
+    const lv = REC_LEVELS[level] || REC_LEVELS.easy, chars = [...text];
+    strokes = strokes.filter(s => s.length);
+    if (!strokes.length) return { ok: false, score: 0 };
+    if (chars.length === 1) return this.recogniseChar(strokes, chars[0], sets[0], lv, unit);
+    // two characters: split the strokes left/right at the best place
+    const sorted = strokes.map(s => ({ s, cx: s.reduce((a, p) => a + p[0], 0) / s.length })).sort((a, b) => a.cx - b.cx);
+    let best = null;
+    for (let k = 1; k < sorted.length; k++) {
+      const A = sorted.slice(0, k).map(o => o.s), B = sorted.slice(k).map(o => o.s);
+      const ra = this.evalChar(A, chars[0], lv, unit), rb = this.evalChar(B, chars[1], lv, unit);
+      const sc = (ra.ok && rb.ok ? 2 : 0) + Math.min(ra.score, rb.score);
+      if (!best || sc > best.sc) best = { sc, A, B };
+    }
+    if (!best) return { ok: false, score: 0, why: 'one part only' };
+    const ra = this.recogniseChar(best.A, chars[0], sets[0], lv, unit), rb = this.recogniseChar(best.B, chars[1], sets[1] || sets[0], lv, unit);
+    let ok = ra.ok && rb.ok, why = '';
+    // capital + small pair: a small x-height letter must be drawn smaller than its capital
+    if (ok && chars[0] !== chars[1] && chars[0].toLowerCase() === chars[1]) {
+      const ta = this.bbox(Glyph.get(chars[0])[0].strokes.flatMap(s => s.pts)), tb = this.bbox(Glyph.get(chars[1])[0].strokes.flatMap(s => s.pts));
+      const ua = this.bbox(best.A.flat()), ub = this.bbox(best.B.flat());
+      if (tb.h / ta.h < 0.7 && ub.h / Math.max(ua.h, 1e-6) > lv.small) { ok = false; why = 'small letter too big'; }
+    }
+    return { ok, why, score: Math.min(ra.score, rb.score), parts: [ra, rb] };
+  },
+};
+
 /* ========================= SHAPE ANALYSIS ==========================
-   Pure client-side image processing used by tracing and recognition:
-   glyph/emoji rasterising, thinning (Zhang–Suen) to get a centre line,
-   distance transforms, outline extraction and chamfer matching.     */
-const GLYPH_FONT = '"Andika","Fredoka","Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif';
+   Pure client-side image processing for tracing animal outlines:
+   emoji rasterising, distance transforms and outline extraction.    */
+const GLYPH_FONT = '"Nunito",system-ui,Arial,sans-serif';
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif';
 const Shape = {
   srcCache: new Map(),
@@ -1064,7 +1403,7 @@ const Shape = {
     if (!this.fontsReady) {
       const f = document.fonts;
       this.fontsReady = !f ? Promise.resolve() : Promise.race([
-        Promise.all([f.load('700 100px Andika', 'ABCÄÑ0123'), f.load('600 40px Fredoka', 'Aa')]).catch(() => {}),
+        Promise.all([f.load('700 20px Nunito', '123'), f.load('100px "Noto Color Emoji"', '🐶')]).catch(() => {}),
         sleep(2500),
       ]).then(() => { this.srcCache.clear(); });
     }
@@ -1125,29 +1464,6 @@ const Shape = {
     }
     return d;
   },
-  /* Zhang–Suen thinning → one-pixel centre line of each stroke. */
-  thin(src, w, h) {
-    const m = src.slice(); let changed = true; const del = [];
-    for (let y = 0; y < h; y++) { m[y * w] = 0; m[y * w + w - 1] = 0; }
-    for (let x = 0; x < w; x++) { m[x] = 0; m[(h - 1) * w + x] = 0; }
-    while (changed) {
-      changed = false;
-      for (let pass = 0; pass < 2; pass++) {
-        del.length = 0;
-        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-          const i = y * w + x; if (!m[i]) continue;
-          const p2 = m[i - w], p3 = m[i - w + 1], p4 = m[i + 1], p5 = m[i + w + 1], p6 = m[i + w], p7 = m[i + w - 1], p8 = m[i - 1], p9 = m[i - w - 1];
-          const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9; if (B < 2 || B > 6) continue;
-          const A = (!p2 && p3 ? 1 : 0) + (!p3 && p4 ? 1 : 0) + (!p4 && p5 ? 1 : 0) + (!p5 && p6 ? 1 : 0) + (!p6 && p7 ? 1 : 0) + (!p7 && p8 ? 1 : 0) + (!p8 && p9 ? 1 : 0) + (!p9 && p2 ? 1 : 0);
-          if (A !== 1) continue;
-          if (pass === 0 ? (p2 && p4 && p6) || (p4 && p6 && p8) : (p2 && p4 && p8) || (p2 && p6 && p8)) continue;
-          del.push(i);
-        }
-        if (del.length) { changed = true; for (const i of del) m[i] = 0; }
-      }
-    }
-    return m;
-  },
   nbrs(m, w, h, i) {
     const x = i % w, y = (i / w) | 0, out = [];
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -1155,25 +1471,6 @@ const Shape = {
       if (xx >= 0 && yy >= 0 && xx < w && yy < h && m[yy * w + xx]) out.push(yy * w + xx);
     }
     return out;
-  },
-  /* Remove short whiskers that thinning leaves at sharp corners. */
-  prune(m, w, h, len) {
-    for (let round = 0; round < 2; round++) {
-      const ends = [];
-      for (let i = 0; i < m.length; i++) if (m[i] && this.nbrs(m, w, h, i).length === 1) ends.push(i);
-      for (const e of ends) {
-        const path = [e]; let cur = e, prev = -1, junction = false;
-        while (path.length <= len) {
-          const n = this.nbrs(m, w, h, cur).filter(j => j !== prev && !path.includes(j));
-          if (n.length !== 1) { junction = n.length > 1; break; }
-          prev = cur; cur = n[0];
-          if (this.nbrs(m, w, h, cur).length > 2) { junction = true; break; }
-          path.push(cur);
-        }
-        if (junction && path.length < len) for (const p of path) m[p] = 0;
-      }
-    }
-    return m;
   },
   boundary(m, w, h) {
     const b = new Uint8Array(w * h);
@@ -1214,149 +1511,35 @@ const Shape = {
     for (let i = 0; i < m.length; i++) if (m[i] && this.nbrs(m, w, h, i).length === 1) { const x = i % w, y = (i / w) | 0; if (far(x, y, minD * 0.8)) dots.push([x, y]); }
     return dots;
   },
-  /* ------------- recognition (writing mode) ------------- */
-  N: 64, MARGIN: 6,
-  recCache: new Map(),
-  model(text) {
-    if (this.recCache.has(text)) return this.recCache.get(text);
-    const N = this.N, src = this.source(text, false), b = src.bbox;
-    const s = (N - 2 * this.MARGIN) / Math.max(b.w, b.h), r = { w: b.w * s, h: b.h * s }; r.x = (N - r.w) / 2; r.y = (N - r.h) / 2;
-    const m = this.mask(src, N, N, r, 100);
-    const sk = this.prune(this.thin(m, N, N), N, N, 3);
-    const pts = []; for (let i = 0; i < sk.length; i++) if (sk[i]) pts.push(i);
-    const out = { pts, dt: this.dist(sk, N, N) };
-    this.recCache.set(text, out);
-    return out;
-  },
-  userModel(strokes) {
-    const N = this.N, all = strokes.flat();
-    if (!all.length) return null;
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const p of all) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
-    const bw = Math.max(x1 - x0, 1), bh = Math.max(y1 - y0, 1), s = (N - 2 * this.MARGIN) / Math.max(bw, bh);
-    const ox = (N - bw * s) / 2 - x0 * s, oy = (N - bh * s) / 2 - y0 * s, m = new Uint8Array(N * N);
-    const set = (x, y) => { const xi = Math.round(x * s + ox), yi = Math.round(y * s + oy); if (xi >= 0 && yi >= 0 && xi < N && yi < N) m[yi * N + xi] = 1; };
-    for (const st of strokes) {
-      if (st.length === 1) set(st[0].x, st[0].y);
-      for (let i = 1; i < st.length; i++) {
-        const a = st[i - 1], b = st[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * s * 2));
-        for (let k = 0; k <= n; k++) set(a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n);
-      }
-    }
-    const pts = []; for (let i = 0; i < m.length; i++) if (m[i]) pts.push(i);
-    return { pts, dt: this.dist(m, N, N), size: Math.max(bw, bh) };
-  },
-  score(u, t, tol) {
-    let p = 0, r = 0;
-    for (const i of u.pts) if (t.dt[i] <= tol) p++;
-    for (const i of t.pts) if (u.dt[i] <= tol) r++;
-    const P = p / Math.max(1, u.pts.length), R = r / Math.max(1, t.pts.length);
-    return { P, R, F: P + R ? 2 * P * R / (P + R) : 0 };
-  },
-  LEVELS: { easy: { tol: 0.09, F: 0.72, rank: 99 }, normal: { tol: 0.08, F: 0.72, rank: 5 }, tricky: { tol: 0.07, F: 0.76, rank: 2 } }, // tuned on synthetic wobbly / sloppy / scribbled drawings
-  recognise(strokes, target, candidates, level = 'easy') {
-    const u = this.userModel(strokes); if (!u) return { ok: false, F: 0 };
-    const L = this.LEVELS[level] || this.LEVELS.easy, tol = L.tol * this.N;
-    const mine = this.score(u, this.model(target), tol);
-    let rank = 1;
-    if (L.rank < 99) for (const c of candidates) if (c !== target && this.score(u, this.model(c), tol).F > mine.F) rank++;
-    return { ok: mine.F >= L.F && rank <= L.rank, rank, ...mine };
-  },
+
 };
 
-/* ============================ EFFECTS ============================== */
-const FX = {
-  cv: $('#fx'), ctx: null, parts: [], running: false, dpr: 1,
-  resize() { this.dpr = Math.min(2, window.devicePixelRatio || 1); this.cv.width = innerWidth * this.dpr; this.cv.height = innerHeight * this.dpr; this.ctx = this.cv.getContext('2d'); },
-  colors: ['#FF4D4F', '#FFC81A', '#1FB25A', '#2F7BFF', '#8E5CF7', '#FF8A1F', '#FF6FB5', '#14C3C3'],
-  burst(x, y, n = 130, power = 1) {
-    if (cfg.learn.calm) n = Math.round(n * 0.25);
-    for (let i = 0; i < n; i++) {
-      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5, sp = (6 + Math.random() * 11) * power;
-      this.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.4, s: 7 + Math.random() * 9, c: rand(this.colors), k: rand(['rect', 'rect', 'circle', 'star']), t: 0, life: 90 + Math.random() * 60, g: 0.32 });
-    }
-    this.run();
-  },
-  rain(n = 160) {
-    if (cfg.learn.calm) n = Math.round(n * 0.25);
-    for (let i = 0; i < n; i++) this.parts.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.6, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, s: 8 + Math.random() * 10, c: rand(this.colors), k: rand(['rect', 'circle', 'star']), t: 0, life: 260, g: 0.05 });
-    this.run();
-  },
-  sparkle(x, y, color) {
-    const n = cfg.learn.calm ? 3 : 8;
-    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 3.5; this.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 0, vr: 0.2, s: 6 + Math.random() * 5, c: color || rand(this.colors), k: 'star', t: 0, life: 26 + Math.random() * 14, g: 0.05 }); }
-    this.run();
-  },
-  star(c, x, y, s) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? s * 0.45 : s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); },
-  run() { if (this.running) return; this.running = true; requestAnimationFrame(() => this.tick()); },
-  tick() {
-    const c = this.ctx; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight);
-    this.parts = this.parts.filter(p => p.t < p.life && p.y < innerHeight + 40);
-    for (const p of this.parts) {
-      p.t++; p.vy += p.g; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      c.globalAlpha = Math.min(1, (p.life - p.t) / 25); c.fillStyle = p.c;
-      c.save(); c.translate(p.x, p.y); c.rotate(p.r);
-      if (p.k === 'rect') c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
-      else if (p.k === 'circle') { c.beginPath(); c.arc(0, 0, p.s / 2.4, 0, 7); c.fill(); }
-      else this.star(c, 0, 0, p.s / 1.6);
-      c.restore();
-    }
-    c.globalAlpha = 1;
-    if (this.parts.length) requestAnimationFrame(() => this.tick()); else { this.running = false; c.clearRect(0, 0, innerWidth, innerHeight); }
-  },
-  center(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r }; },
-  bubble(el, text) {
-    $$('.bubble').forEach(b => b.remove());
-    const { x, r } = this.center(el), b = document.createElement('div');
-    const below = r.top < 190;
-    b.className = 'bubble' + (below ? ' below' : ''); b.innerHTML = text;
-    b.style.left = clamp(x, 120, innerWidth - 120) + 'px'; b.style.top = (below ? r.bottom + 18 : r.top - 4) + 'px';
-    document.body.appendChild(b);
-    setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 320); }, 1700);
-  },
-  splash(el, color) {
-    const { x, y } = this.center(el), d = Math.hypot(innerWidth, innerHeight) * 2, s = document.createElement('div');
-    s.className = 'splash'; Object.assign(s.style, { left: x + 'px', top: y + 'px', width: d + 'px', height: d + 'px', background: color });
-    document.body.appendChild(s); setTimeout(() => s.remove(), 950);
-  },
-  bounce(el, cls = 'boing') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener('animationend', () => el.classList.remove(cls), { once: true }); },
-};
-addEventListener('resize', () => { FX.resize(); if (typeof Quiz !== 'undefined' && App.screen === 'quiz') Quiz.layout(); }); FX.resize();
-
-/* ------------------------------- STARS ------------------------------ */
-function addStar(fromEl) {
-  cfg.stars++; saveCfg();
-  const target = $('#stars'), a = fromEl ? FX.center(fromEl) : { x: innerWidth / 2, y: innerHeight / 2 }, b = FX.center(target);
-  const s = document.createElement('div'); s.className = 'flystar'; s.textContent = '⭐';
-  Object.assign(s.style, { left: (a.x - 32) + 'px', top: (a.y - 32) + 'px' });
-  document.body.appendChild(s);
-  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${b.x - a.x}px,${b.y - a.y}px) scale(.45)`; s.style.opacity = '.4'; }));
-  setTimeout(() => { s.remove(); $('#starCount').textContent = cfg.stars; FX.bounce(target, 'bump'); SFX.star(); }, 900);
-}
-function celebrate(el, power = 1) { const { x, y } = FX.center(el); FX.burst(x, y, 140, power); SFX.success(); }
 
 /* =========================== NAVIGATION ============================ */
 const MODES = [
-  { id: 'explore', icon: '👂', cls: 'c-red', cats: ['letters', 'numbers', 'colours', 'animals'] },
-  { id: 'quiz', icon: '🎯', cls: 'c-green', cats: ['letters', 'numbers', 'colours', 'animals'] },
-  { id: 'trace', icon: '✏️', cls: 'c-blue', cats: ['letters', 'numbers', 'animals'] },
-  { id: 'write', icon: '🖍️', cls: 'c-yellow', cats: ['letters', 'numbers'] },
+  { id: 'explore', icon: 'listen', cls: 't-sky', cats: ['upper', 'lower', 'pairs', 'numbers', 'colours', 'animals'] },
+  { id: 'quiz', icon: 'find', cls: 't-sage', cats: ['upper', 'lower', 'pairs', 'numbers', 'colours', 'animals'] },
+  { id: 'trace', icon: 'trace', cls: 't-sand', cats: ['upper', 'lower', 'pairs', 'numbers', 'animals'] },
+  { id: 'write', icon: 'write', cls: 't-blush', cats: ['upper', 'lower', 'pairs', 'numbers'] },
+  { id: 'challenge', icon: 'challenge', cls: 't-lilac', cats: ['upper', 'lower', 'pairs', 'numbers'] },
 ];
-const CAT_LOOK = {
-  letters: { cls: 'c-purple', html: '<span class="abc"><b>A</b><b>B</b><b>C</b></span>' },
-  numbers: { cls: 'c-orange', html: '<span class="abc"><b>1</b><b>2</b><b>3</b></span>' },
-  colours: { cls: 'c-rainbow', html: '<span class="big emoji">🎨</span>' },
-  animals: { cls: 'c-green', html: '<span class="big emoji">🦁</span>' },
+const CAT_PIC = {
+  upper: () => Glyph.svg('ABC', FRAMES.upper),
+  lower: () => Glyph.svg('abc', FRAMES.lower),
+  pairs: () => Glyph.svg('Aa', FRAMES.pairs),
+  numbers: () => Glyph.svg('123', FRAMES.numbers),
+  colours: () => ['red', 'yellow', 'blue', 'green'].map(id => `<span class="sw" style="background:${COLOURS.find(c => c.id === id).hex}"></span>`).join(''),
+  animals: () => '<span class="emoji">🐻</span>',
 };
 const App = {
   screen: 'splash', mode: null, cat: null,
   show(id) {
     if (this.screen === 'draw' && id !== 'draw') Draw.leave();
+    if (this.screen === 'quiz' && id !== 'quiz') Quiz.round++;
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + id));
     this.screen = id;
     $('#btnHome').hidden = ['splash', 'home'].includes(id);
     $('#btnBack').hidden = ['splash', 'home'].includes(id);
-    $$('.bubble').forEach(b => b.remove());
   },
   home() { Speech.stop(); if (this.screen === 'admin') Admin.lock(); this.renderHome(); this.show('home'); },
   back() {
@@ -1366,16 +1549,17 @@ const App = {
     this.home();
   },
   renderHome() {
-    const l = L();
-    $('#modeTiles').innerHTML = MODES.map(m => `<button class="tile chunky ${m.cls}" data-mode="${m.id}" aria-label="${esc(l.modes[m.id])}"><span class="big emoji">${m.icon}</span><span class="lbl">${esc(l.modes[m.id])}</span></button>`).join('');
+    const l = L(), t = $('#modeTiles');
+    t.style.setProperty('--cols', 3); t.classList.toggle('five', MODES.length === 5);
+    t.innerHTML = MODES.map(m => `<button class="tile panel ${m.cls}" data-mode="${m.id}" aria-label="${esc(l.modes[m.id])}"><span class="pic">${ICON[m.icon]}</span><span class="lbl">${esc(l.modes[m.id])}</span></button>`).join('');
   },
   openMode(mode, quiet) {
     this.mode = mode;
     const m = MODES.find(x => x.id === mode), l = L();
     if (!quiet) speak(l.modes[mode]);
-    $('#catBadge').innerHTML = `<span class="emoji">${m.icon}</span><span>${esc(l.modes[mode])}</span>`;
-    const t = $('#catTiles'); t.classList.toggle('three', m.cats.length === 3);
-    t.innerHTML = m.cats.map(c => `<button class="tile chunky ${CAT_LOOK[c].cls}" data-cat="${c}" aria-label="${esc(l.cats[c])}">${CAT_LOOK[c].html}<span class="lbl">${esc(l.cats[c])}</span></button>`).join('');
+    $('#catBadge').innerHTML = `${ICON[m.icon]}<span>${esc(l.modes[mode])}</span>`;
+    const t = $('#catTiles'); t.style.setProperty('--cols', m.cats.length > 4 ? 3 : 2); t.classList.toggle('five', m.cats.length === 5);
+    t.innerHTML = m.cats.map(c => `<button class="tile panel" data-cat="${c}" aria-label="${esc(l.cats[c])}"><span class="pic">${CAT_PIC[c]()}</span><span class="lbl">${esc(l.cats[c])}</span></button>`).join('');
     this.show('cats');
   },
   openCat(cat) {
@@ -1390,6 +1574,7 @@ const App = {
     cfg.lang = lang; saveCfg();
     document.documentElement.lang = LANGS[lang].code;
     $$('.flag').forEach(f => f.classList.toggle('on', f.dataset.lang === lang));
+    $('#splashSub').textContent = LANGS[lang].sub;
   },
   refresh() { // re-render the current screen in the new language
     if (this.screen === 'home') this.renderHome();
@@ -1405,46 +1590,38 @@ const Explore = {
   items: [],
   render() {
     this.items = getItems(App.cat);
-    $('#exploreGrid').innerHTML = this.items.map((it, i) => `<button class="card chunky" data-i="${i}" aria-label="${esc(it.cat === 'letters' ? it.glyph : it.say)}">${itemVisual(it, 'card')}</button>`).join('');
+    $('#exploreGrid').innerHTML = this.items.map((it, i) => `<button class="card panel ${it.cat}" data-i="${i}" aria-label="${esc(isLetter(it) ? it.glyph : it.say)}">${itemVisual(it, 'card')}</button>`).join('');
     $('#exploreGrid').parentElement.scrollTop = 0;
   },
-  tap(card) {
-    const it = this.items[+card.dataset.i]; if (!it) return;
-    SFX.tap();
-    FX.bounce(card); if (it.cat === 'animals') FX.bounce(card, 'wiggle');
-    if (it.cat === 'animals') FX.bubble(card, `<span class="emoji">${it.emoji}</span> ${esc(it.sound)}`);
-    else if (it.cat === 'letters') FX.bubble(card, `<span class="emoji">${it.emoji}</span> ${esc(it.word)}`);
-    else if (it.cat === 'colours') FX.splash(card, it.hex);
-    else FX.bubble(card, `${it.n} <span class="emoji">${'⭐'.repeat(Math.min(it.n, 5))}${it.n > 5 ? '…' : ''}</span>`);
-    const { x, y } = FX.center(card); FX.sparkle(x, y);
-    speak(exploreSegs(it));
-  },
+  tap(card) { const it = this.items[+card.dataset.i]; if (it) speak(exploreSegs(it)); },
 };
 
-/* ===================== 2. LISTEN & SELECT (QUIZ) ==================== */
+/* ===================== 2. LISTEN & FIND (QUIZ) ======================
+   "pairs" shows a capital letter and asks for its small partner.     */
 const Quiz = {
-  cat: null, deck: [], target: null, choices: [], locked: false, round: 0, got: 0, lastId: null,
-  start(cat) { this.cat = cat; this.deck = []; this.got = 0; this.renderStars(); this.next(); },
-  pool() { let p = getItems(this.cat); if (this.cat === 'animals' && cfg.learn.animals !== 'all') p = p.filter(x => x.popular); return p; },
+  cat: null, itemCat: null, deck: [], target: null, choices: [], locked: false, round: 0, lastId: null,
+  start(cat) { this.cat = cat; this.itemCat = cat === 'pairs' ? 'lower' : cat; this.deck = []; this.next(); },
+  pool() { let p = getItems(this.itemCat); if (this.cat === 'animals' && cfg.learn.animals !== 'all') p = p.filter(x => x.popular); return p; },
   next() {
     const pool = this.pool();
     if (!this.deck.length) this.deck = shuffle(pool.map(x => x.id));
     let id = this.deck.pop(); if (id === this.lastId && this.deck.length) { this.deck.unshift(id); id = this.deck.pop(); }
     this.lastId = id;
     this.target = pool.find(x => x.id === id);
-    const n = clamp(+cfg.learn.choices || 3, 2, 4);
-    const bad = new Set([this.target.id]);
+    const n = clamp(+cfg.learn.choices || 3, 2, 4), bad = new Set([this.target.id]);
     if (this.cat === 'colours') COLOUR_LOOKALIKES.forEach(([a, b]) => { if (this.target.key === a) bad.add('C' + b); if (this.target.key === b) bad.add('C' + a); });
     const others = shuffle(pool.filter(x => !bad.has(x.id))).slice(0, n - 1);
     this.choices = shuffle([this.target, ...others]);
     this.locked = false; this.round++;
     this.render();
-    const r = this.round; setTimeout(() => { if (r === this.round && App.screen === 'quiz') this.ask(); }, 450);
+    const r = this.round; setTimeout(() => { if (r === this.round && App.screen === 'quiz') this.ask(); }, 350);
   },
+  text() { return this.cat === 'pairs' ? L().quiz.pairs(this.target) : quizSeg(this.target); },
   render() {
     const box = $('#quizChoices'); this.layout();
-    box.innerHTML = this.choices.map((it, i) => `<button class="choice chunky" data-i="${i}" aria-label="${esc(it.cat === 'letters' ? it.glyph : it.say)}">${itemVisual(it, 'choice')}</button>`).join('');
-    $('#quizText').textContent = quizSeg(this.target);
+    box.innerHTML = this.choices.map((it, i) => `<button class="choice panel" data-i="${i}" aria-label="${esc(isLetter(it) ? it.glyph : it.say)}">${itemVisual(it, 'choice')}</button>`).join('');
+    $('#quizShow').innerHTML = this.cat === 'pairs' ? Glyph.svg(this.target.ch, FRAMES.upper) : '';
+    $('#quizText').textContent = this.text();
   },
   layout() { // tall phone screens: stack the pictures so each one is bigger
     const box = $('#quizChoices'), n = this.choices.length || 3, tall = box.clientHeight > box.clientWidth * 1.15;
@@ -1452,60 +1629,39 @@ const Quiz = {
     box.style.setProperty('--cols', cols); box.style.setProperty('--rows', Math.ceil(n / cols));
   },
   relang() { // same pictures, new language
-    const pool = getItems(this.cat), map = new Map(pool.map(x => [x.id, x]));
+    const pool = getItems(this.itemCat), map = new Map(pool.map(x => [x.id, x]));
     this.target = map.get(this.target.id) || pool[0]; this.choices = this.choices.map(c => map.get(c.id) || c);
     const wrong = $$('#quizChoices .choice.wrong').map(b => +b.dataset.i);
     this.render(); wrong.forEach(i => $(`#quizChoices .choice[data-i="${i}"]`)?.classList.add('wrong'));
-    this.ask();
+    if (!this.locked) this.ask();
   },
-  async ask() {
-    const p = $('#quizPrompt'); p.classList.add('talking');
-    await speak(quizSeg(this.target));
-    p.classList.remove('talking');
-  },
-  renderStars() { $('#quizStars').innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="${i < this.got ? 'on' : ''}">⭐</span>`).join(''); },
+  ask() { return speak(this.text()); },
   async pick(btn) {
     if (this.locked) return;
     const it = this.choices[+btn.dataset.i], r = this.round;
     if (it.id === this.target.id) {
       this.locked = true;
-      btn.classList.add('correct'); celebrate(btn);
-      this.got++; this.renderStars(); addStar(btn);
-      await sleep(350);
-      const said = speak(praiseSegs(it));
-      await Promise.all([said, sleep(1700)]);
-      if (r !== this.round || App.screen !== 'quiz') return;
-      if (this.got >= 10) { await Trophy.show(); if (App.screen !== 'quiz') return; this.got = 0; this.renderStars(); }
-      this.next();
+      btn.classList.add('correct');
+      await speak(correctSegs(it));
+      await sleep(500);
+      if (r === this.round && App.screen === 'quiz') this.next();
     } else {
-      btn.classList.add('wrong'); SFX.wrong();
-      speak([rand(L().again), quizSeg(this.target)]);
+      btn.classList.add('wrong');
+      speak([L().again, this.text()]);
     }
   },
 };
-const Trophy = {
-  show() {
-    return new Promise(res => {
-      const o = $('#trophyOverlay'); o.hidden = false;
-      SFX.fanfare(); FX.rain(220); setTimeout(() => FX.burst(innerWidth / 2, innerHeight * 0.7, 160, 1.2), 500);
-      speak(L().trophy);
-      const close = () => { o.hidden = true; o.removeEventListener('click', close); res(); };
-      setTimeout(() => o.addEventListener('click', close), 900);
-      setTimeout(() => { if (!o.hidden) close(); }, 7000);
-    });
-  },
-};
 
-/* ================ 3 & 4. DRAWING BOARD (trace / write) ============== */
-const BRUSHES = ['#FF3B30', '#1E63E9', '#FFC400', '#1FB25A', '#8E44D6', 'rainbow'];
+/* ============ 3, 4 & 5. DRAWING BOARD (trace / write / challenge) ============ */
+const BRUSHES = ['#4A4F57', '#5C7BA8', '#B4775F', '#6F9A6B']; // graphite, slate blue, terracotta, sage
 class Board {
   constructor(el, hooks) {
     this.el = el; this.hooks = hooks;
     [this.guide, this.ink, this.top] = ['.guide', '.ink', '.top'].map(s => el.querySelector(s));
     this.g = this.guide.getContext('2d'); this.i = this.ink.getContext('2d'); this.t = this.top.getContext('2d');
-    this.color = BRUSHES[0]; this.hue = 0;
-    this.ptrs = new Map(); this.strokes = []; this.samples = []; this.dots = [];
-    this.item = null; this.mode = 'trace'; this.done = false; this.W = 0; this.H = 0;
+    this.color = BRUSHES[0];
+    this.ptrs = new Map(); this.strokes = []; this.samples = []; this.dots = []; this.tpl = [];
+    this.item = null; this.mode = 'trace'; this.done = false; this.W = 0; this.H = 0; this.s = 1;
     const tp = this.top;
     tp.addEventListener('pointerdown', e => this.down(e));
     tp.addEventListener('pointermove', e => this.move(e));
@@ -1513,6 +1669,7 @@ class Board {
     tp.addEventListener('contextmenu', e => e.preventDefault());
     new ResizeObserver(() => this.resize()).observe(el);
   }
+  get isEmoji() { return this.item && this.item.cat === 'animals'; }
   resize(force) {
     const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return;
     if (!force && Math.abs(w - this.W) < 24 && Math.abs(h - this.H) < 24) return;
@@ -1520,83 +1677,133 @@ class Board {
     if (!force && this.strokes.length && Math.abs(w / this.W - 1) < 0.15 && Math.abs(h / this.H - 1) < 0.15) return;
     this.W = w; this.H = h; this.dpr = Math.min(2, devicePixelRatio || 1);
     for (const c of [this.guide, this.ink, this.top]) { c.width = Math.round(this.W * this.dpr); c.height = Math.round(this.H * this.dpr); c.getContext('2d').setTransform(this.dpr, 0, 0, this.dpr, 0, 0); }
-    this.brush = clamp(Math.min(this.W, this.H) * 0.06, 16, 46);
     if (this.item) this.build();
   }
   async load(item, mode) {
     this.item = item; this.mode = mode;
-    await Shape.ensureFonts();
+    if (item.cat === 'animals') await Shape.ensureFonts();
     if (this.item !== item) return;
     this.resize(true);
   }
-  /* Build the template: shape, analysis grid, dotted guide. */
+  /* Template: letter strokes (or an animal outline), dots and a distance field. */
   build() {
-    const it = this.item, W = this.W, H = this.H, isEmoji = it.cat === 'animals';
-    this.clearInk(); this.done = false; this.el.classList.remove('faded');
-    const src = Shape.source(isEmoji ? it.emoji : it.glyph, isEmoji);
-    this.src = src;
-    const fit = Shape.fit(src.bbox, W, H - 26, isEmoji ? 0.74 : 0.78); this.fit = fit;
-    const k = Math.max(fit.w, fit.h) / (isEmoji ? 170 : 150), aw = Math.ceil(W / k), ah = Math.ceil(H / k);
-    const rr = { x: fit.x / k, y: fit.y / k, w: fit.w / k, h: fit.h / k };
-    let m = Shape.mask(src, aw, ah, rr, isEmoji ? 60 : 110), line;
-    if (isEmoji) { m = Shape.close(m, aw, ah, 2.5); line = Shape.boundary(m, aw, ah); }
-    else {
-      const inv = m.map(v => v ? 0 : 1), half = Shape.dist(inv, aw, ah);
-      let mx = 0; for (let j = 0; j < half.length; j++) if (m[j] && half[j] > mx) mx = half[j];
-      line = Shape.prune(Shape.thin(m, aw, ah), aw, ah, Math.max(3, Math.round(mx * 1.3)));
-    }
+    this.done = false;
+    if (this.isEmoji) this.buildEmoji(); else this.buildGlyph();
+    this.clearInk();
+  }
+  buildGlyph() {
+    const it = this.item, W = this.W, H = this.H, g = Glyph.compose(it.glyph), fr = FRAMES[it.frame], fh = fr[1] - fr[0];
+    const padX = Math.max(22, W * 0.05), padY = Math.max(14, H * 0.04), bottom = this.mode === 'trace' ? 16 : 0;
+    const s = Math.min((W - 2 * padX) / g.w, (H - 2 * padY - bottom) / fh);
+    const ox = (W - g.w * s) / 2, oy = padY + (H - 2 * padY - bottom - fh * s) / 2 - fr[0] * s;
+    this.s = s;
+    const P = (x, y) => ({ x: ox + x * s, y: oy + y * s });
+    this.brush = clamp(s * 11, 12, 48);
+    this.dotR = clamp(this.brush * 0.2, 3.5, 8);
+    const ys = it.frame === 'lower' || it.frame === 'pairs' ? [[0], [45, 1], [100], [140, 2]] : [[0], [50, 1], [100]];
+    this.lines = ys.map(([v, kind]) => ({ y: oy + v * s, kind: kind || 0 }));
+    this.lineX = [Math.max(8, padX * 0.4), W - Math.max(8, padX * 0.4)];
+    this.tpl = g.strokes.map(st => ({ pts: st.pts.map(p => P(p[0], p[1])), dot: st.dot }));
+    // dots along every stroke (each dot remembers its stroke)
+    const sp = clamp(this.brush * 1.2, 16, 42); this.dots = [];
+    this.tpl.forEach((st, si) => {
+      const first = st.pts[0]; this.dots.push({ x: first.x, y: first.y, si, hit: false });
+      if (st.dot) return;
+      let acc = 0, prev = first;
+      for (const p of st.pts.slice(1)) { acc += Math.hypot(p.x - prev.x, p.y - prev.y); prev = p; if (acc >= sp) { this.dots.push({ x: p.x, y: p.y, si, hit: false }); acc = 0; } }
+      const last = st.pts[st.pts.length - 1], near = this.dots.filter(d => d.si === si).some(d => Math.hypot(d.x - last.x, d.y - last.y) < sp * 0.45);
+      if (!near) this.dots.push({ x: last.x, y: last.y, si, hit: false });
+    });
+    // distance field of the letter (used to check that tracing stayed on it)
+    const k = Math.max(3, Math.min(W, H) / 160), aw = Math.ceil(W / k), ah = Math.ceil(H / k), m = new Uint8Array(aw * ah);
+    const set = (x, y) => { const xi = Math.floor(x / k), yi = Math.floor(y / k); if (xi >= 0 && yi >= 0 && xi < aw && yi < ah) m[yi * aw + xi] = 1; };
+    for (const st of this.tpl) { set(st.pts[0].x, st.pts[0].y); for (let j = 1; j < st.pts.length; j++) { const a = st.pts[j - 1], b = st.pts[j], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / k) + 1; for (let q = 0; q <= n; q++) set(a.x + (b.x - a.x) * q / n, a.y + (b.y - a.y) * q / n); } }
     this.k = k; this.aw = aw; this.ah = ah; this.dt = Shape.dist(m, aw, ah);
+  }
+  buildEmoji() {
+    const it = this.item, W = this.W, H = this.H, src = Shape.source(it.emoji, true);
+    this.src = src; this.brush = clamp(Math.min(W, H) * 0.05, 14, 40); this.dotR = clamp(this.brush * 0.22, 4, 9);
+    const fit = Shape.fit(src.bbox, W, H - 26, 0.74); this.fit = fit;
+    const k = Math.max(fit.w, fit.h) / 170, aw = Math.ceil(W / k), ah = Math.ceil(H / k);
+    let m = Shape.mask(src, aw, ah, { x: fit.x / k, y: fit.y / k, w: fit.w / k, h: fit.h / k }, 60);
+    m = Shape.close(m, aw, ah, 2.5);
+    const line = Shape.boundary(m, aw, ah);
+    this.k = k; this.aw = aw; this.ah = ah; this.dt = Shape.dist(m, aw, ah); this.tpl = []; this.lines = [];
     const spacing = clamp(Math.min(W, H) * 0.05, 20, 44);
-    this.dotR = clamp(this.brush * 0.28, 6, 12);
-    this.dots = Shape.sample(line, aw, ah, spacing / k).map(([x, y]) => ({ x: (x + 0.5) * k, y: (y + 0.5) * k, hit: false }));
-    this.drawGuide(); this.drawDots(); this.meter(0);
+    this.dots = Shape.sample(line, aw, ah, spacing / k).map(([x, y]) => ({ x: (x + 0.5) * k, y: (y + 0.5) * k, si: 0, hit: false }));
   }
-  drawPaper() { // handwriting lines for writing mode
-    const g = this.g, f = this.fit; g.clearRect(0, 0, this.W, this.H);
-    g.save(); g.lineWidth = 3; g.strokeStyle = 'rgba(47,123,255,.28)';
-    const lines = [f.y, f.y + f.h / 2, f.y + f.h];
-    lines.forEach((y, n) => { g.setLineDash(n === 1 ? [14, 12] : []); g.beginPath(); g.moveTo(18, y); g.lineTo(this.W - 18, y); g.stroke(); });
-    g.restore();
-  }
-  drawShape(alpha = 1, fill = '#E4E9FF') {
-    const g = this.g, f = this.fit, b = this.src.bbox;
-    g.save(); g.globalAlpha = alpha;
-    if (this.src.isEmoji) g.drawImage(this.src.canvas, b.x, b.y, b.w, b.h, f.x, f.y, f.w, f.h);
-    else g.drawImage(Shape.tinted(this.src, fill), b.x, b.y, b.w, b.h, f.x, f.y, f.w, f.h);
-    g.restore();
-  }
-  drawGuide() {
-    this.g.clearRect(0, 0, this.W, this.H);
-    if (this.mode === 'write') { this.drawPaper(); return; }
-    this.drawShape(this.src.isEmoji ? 0.2 : 1);
-  }
-  drawDots(onGuide) {
-    const c = onGuide ? this.g : this.t; if (!onGuide) c.clearRect(0, 0, this.W, this.H);
-    if (this.mode === 'write' && !onGuide) return;
-    for (const d of this.dots) {
-      if (d.hit) continue;
-      c.beginPath(); c.arc(d.x, d.y, this.dotR + 3, 0, 7); c.fillStyle = '#fff'; c.fill();
-      c.beginPath(); c.arc(d.x, d.y, this.dotR, 0, 7); c.fillStyle = '#1B1F3B'; c.fill();
+  strokePath(c, color, width) {
+    c.save(); c.strokeStyle = color; c.lineWidth = width; c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const st of this.tpl) {
+      c.beginPath(); c.moveTo(st.pts[0].x, st.pts[0].y);
+      if (st.dot) c.lineTo(st.pts[0].x + 0.01, st.pts[0].y); else for (const p of st.pts) c.lineTo(p.x, p.y);
+      c.stroke();
     }
+    c.restore();
+  }
+  drawStarts(c) { // numbered circles where each stroke begins (pushed apart when strokes share a start)
+    const r = clamp(this.brush * 0.42, 9, 17), cl = (v, max) => clamp(v, r + 2, max - r - 2);
+    const bs = this.tpl.map(st => {
+      const p = st.pts[0], q = st.pts[Math.min(st.pts.length - 1, 4)];
+      let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+      if (d < 0.5) { dx = 0.7; dy = 0.7; d = 1; }
+      return { x: cl(p.x - dx / d * r * 1.5, this.W), y: cl(p.y - dy / d * r * 1.5, this.H) };
+    });
+    for (let it = 0; it < 6; it++) for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+      const a = bs[i], b = bs[j]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d >= r * 2.3) continue;
+      if (d < 0.5) { dx = 1; dy = 0; d = 1; }
+      const push = (r * 2.3 - d) / 2;
+      a.x = cl(a.x - dx / d * push, this.W); a.y = cl(a.y - dy / d * push, this.H);
+      b.x = cl(b.x + dx / d * push, this.W); b.y = cl(b.y + dy / d * push, this.H);
+    }
+    c.save(); c.font = `700 ${Math.round(r * 1.2)}px Nunito, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    bs.forEach((b, i) => {
+      c.beginPath(); c.arc(b.x, b.y, r, 0, 7); c.fillStyle = '#FFFFFF'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#9AA6B2'; c.stroke();
+      c.fillStyle = '#5E6873'; c.fillText(String(i + 1), b.x, b.y + 1);
+    });
+    c.restore();
+  }
+  drawGuide(hint) {
+    const g = this.g; g.clearRect(0, 0, this.W, this.H);
+    if (this.isEmoji) {
+      const f = this.fit, b = this.src.bbox;
+      g.save(); g.globalAlpha = 0.16; g.drawImage(this.src.canvas, b.x, b.y, b.w, b.h, f.x, f.y, f.w, f.h); g.restore();
+      return;
+    }
+    g.save(); g.lineWidth = 2;
+    for (const l of this.lines) {
+      g.strokeStyle = l.kind === 2 ? '#EEEAE4' : '#E2DCD3'; g.setLineDash(l.kind === 1 ? [10, 10] : []);
+      g.beginPath(); g.moveTo(this.lineX[0], l.y); g.lineTo(this.lineX[1], l.y); g.stroke();
+    }
+    g.restore();
+    if (this.mode === 'trace' || hint) { this.strokePath(g, '#EEE9E2', this.brush * 1.25); this.drawStarts(g); }
+  }
+  drawDots(c = this.t, force) {
+    if (c === this.t) c.clearRect(0, 0, this.W, this.H);
+    if (this.mode !== 'trace' && !force) return;
+    c.save(); c.fillStyle = '#A9AFB6';
+    for (const d of this.dots) { if (d.hit) continue; c.beginPath(); c.arc(d.x, d.y, this.dotR, 0, 7); c.fill(); }
+    c.restore();
   }
   meter(p) { const m = this.el.querySelector('.meter'); m.style.display = this.mode === 'trace' ? '' : 'none'; m.firstElementChild.style.width = Math.round(p * 100) + '%'; }
   clearInk() {
+    clearTimeout(this.hintT);
     this.i.clearRect(0, 0, this.W, this.H); this.strokes = []; this.samples = []; this.ptrs.clear();
     for (const d of this.dots) d.hit = false;
     this.el.classList.remove('faded'); this.done = false;
-    if (this.item && this.fit) { this.drawGuide(); this.drawDots(); this.meter(0); }
+    if (this.item) { this.drawGuide(); this.drawDots(); this.meter(0); }
   }
   pos(e) { const r = this.rect || this.top.getBoundingClientRect(); return { x: (e.clientX - r.left) * this.W / r.width, y: (e.clientY - r.top) * this.H / r.height }; }
   stroke(a, b, ctrl) {
-    const c = this.i; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = this.brush;
-    if (this.color === 'rainbow') { this.hue = (this.hue + 4) % 360; c.strokeStyle = `hsl(${this.hue},95%,52%)`; } else c.strokeStyle = this.color;
+    const c = this.i; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = this.brush; c.strokeStyle = this.color;
     c.beginPath(); c.moveTo(a.x, a.y);
     if (ctrl) c.quadraticCurveTo(ctrl.x, ctrl.y, b.x, b.y); else c.lineTo(b.x + 0.01, b.y);
     c.stroke();
   }
   down(e) {
     e.preventDefault();
-    if (this.ptrs.size >= 2) return; // ignore extra palms/fingers
+    if (this.done || this.ptrs.size >= 2) return; // finished, or extra palms/fingers
     try { this.top.setPointerCapture(e.pointerId); } catch {}
     this.rect = this.top.getBoundingClientRect();
     const p = this.pos(e), st = [p];
@@ -1622,7 +1829,6 @@ class Board {
     this.hooks.onEnd && this.hooks.onEnd();
   }
   hits(a, b) {
-    // remember ink samples (used to check the child stayed near the shape)
     const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 6));
     for (let k = 1; k <= n; k++) this.samples.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n });
     if (this.mode !== 'trace' || this.done) return;
@@ -1631,15 +1837,19 @@ class Board {
     for (const d of this.dots) {
       if (d.hit) continue;
       const t = L2 ? clamp(((d.x - a.x) * dx + (d.y - a.y) * dy) / L2, 0, 1) : 0;
-      if (Math.hypot(a.x + dx * t - d.x, a.y + dy * t - d.y) <= R) { d.hit = true; any = true; const r = this.rect || this.top.getBoundingClientRect(); FX.sparkle(r.left + d.x * r.width / this.W, r.top + d.y * r.height / this.H, this.color === 'rainbow' ? null : this.color); }
+      if (Math.hypot(a.x + dx * t - d.x, a.y + dy * t - d.y) <= R) { d.hit = true; any = true; }
     }
-    if (any) {
-      const p = this.progress(); this.drawDots(); this.meter(p);
-      const now = performance.now(); if (!this.lastPop || now - this.lastPop > 55) { SFX.pop(p); this.lastPop = now; }
-      this.hooks.onProgress && this.hooks.onProgress(p);
-    }
+    if (any) { const p = this.progress(); this.drawDots(); this.meter(p); this.hooks.onProgress && this.hooks.onProgress(p); }
   }
   progress() { return this.dots.length ? this.dots.filter(d => d.hit).length / this.dots.length : 0; }
+  strokeCover() { // the least-covered stroke decides (so no stroke can be skipped)
+    let min = 1;
+    for (let si = 0; si < Math.max(1, this.tpl.length); si++) {
+      const ds = this.dots.filter(d => d.si === si); if (!ds.length) continue;
+      min = Math.min(min, ds.filter(d => d.hit).length / ds.length);
+    }
+    return min;
+  }
   precision(tolPx) { // share of ink that landed on or near the shape
     if (!this.samples.length) return 0;
     let ok = 0; const tol = tolPx / this.k;
@@ -1647,95 +1857,115 @@ class Board {
     return ok / this.samples.length;
   }
   inkLength() { let L = 0; for (const s of this.strokes) for (let i = 1; i < s.length; i++) L += Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y); return L; }
-  win() {
-    this.done = true;
-    const it = this.item;
-    this.t.clearRect(0, 0, this.W, this.H);
-    this.g.clearRect(0, 0, this.W, this.H);
-    if (this.src.isEmoji) this.drawShape(1);
-    else this.drawShape(1, (x, b) => { const gr = x.createLinearGradient(b.x, 0, b.x + b.w, 0); ['#FF4D4F', '#FFC81A', '#1FB25A', '#2F7BFF', '#8E5CF7'].forEach((c, i) => gr.addColorStop(i / 4, c)); return gr; });
-    this.el.classList.add('faded'); FX.bounce(this.el, 'win'); this.meter(1);
-    return it;
+  win() { // show the correct shape over the faded ink
+    this.done = true; clearTimeout(this.hintT); this.ptrs.clear();
+    const t = this.t; t.clearRect(0, 0, this.W, this.H);
+    if (this.isEmoji) { const f = this.fit, b = this.src.bbox; t.drawImage(this.src.canvas, b.x, b.y, b.w, b.h, f.x, f.y, f.w, f.h); }
+    else { this.drawGuide(); this.strokePath(t, '#7E9A7A', Math.max(6, this.brush * 0.55)); }
+    this.el.classList.add('faded'); this.meter(1);
   }
-  hint() { // writing mode: flash the dotted template for a moment
-    if (!this.fit) return;
-    this.drawPaper(); this.drawShape(0.9); this.drawDots(true);
-    clearTimeout(this.hintT); this.hintT = setTimeout(() => { if (!this.done) this.drawGuide(); }, 2600);
+  hint() { // writing: show the letter with its numbered strokes for a moment
+    if (!this.tpl.length || this.done) return;
+    this.drawGuide(true); this.drawDots(this.g, true);
+    clearTimeout(this.hintT); this.hintT = setTimeout(() => { if (!this.done) this.drawGuide(); }, 2800);
   }
 }
 
-const TRACE_LEVELS = { easy: { cover: 0.75, prec: 0 }, normal: { cover: 0.85, prec: 0.35 }, tricky: { cover: 0.93, prec: 0.55 } };
+const TRACE_LEVELS = { easy: { cover: 0.7, prec: 0 }, normal: { cover: 0.82, prec: 0.45 }, tricky: { cover: 0.92, prec: 0.6 } };
 const Draw = {
-  board: null, mode: 'trace', cat: null, items: [], idx: 0, idleT: null,
+  board: null, mode: 'trace', cat: null, items: [], idx: 0, idleT: null, tok: 0, reps: 0,
   init() {
     this.board = new Board($('#board'), {
       onStart: () => { clearTimeout(this.idleT); },
-      onEnd: () => { if (this.mode === 'write') { clearTimeout(this.idleT); this.idleT = setTimeout(() => this.check(true), 1700); } },
-      onProgress: p => this.traceProgress(p),
+      onEnd: () => { if (this.mode !== 'trace') { clearTimeout(this.idleT); this.idleT = setTimeout(() => this.check(true), 1400); } },
+      onProgress: () => this.traceProgress(),
     });
     const pal = $('#palette');
-    pal.innerHTML = BRUSHES.map((c, i) => `<button class="swatch ${c === 'rainbow' ? 'rainbow' : ''} ${i === 0 ? 'on' : ''}" data-c="${c}" style="--c:${c}" aria-label="Brush colour"></button>`).join('') +
-      `<span class="sep"></span><button class="tool hint" id="toolHint" aria-label="Show me"><span class="emoji">💡</span></button>` +
-      `<button class="tool check" id="toolCheck" aria-label="Check"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` +
-      `<button class="tool trash" id="toolTrash" aria-label="Clear"><span class="emoji">🗑️</span></button>`;
+    pal.innerHTML = BRUSHES.map((c, i) => `<button class="swatch ${i === 0 ? 'on' : ''}" data-c="${c}" style="--c:${c}" aria-label="Pencil colour"></button>`).join('') +
+      `<span class="sep"></span><button class="tool hint" id="toolHint" aria-label="Show me">${ICON.eye}</button>` +
+      `<button class="tool check" id="toolCheck" aria-label="Check">${ICON.check}</button>` +
+      `<button class="tool trash" id="toolTrash" aria-label="Clear">${ICON.trash}</button>`;
     pal.addEventListener('click', e => {
       const sw = e.target.closest('.swatch');
-      if (sw) { $$('.swatch', pal).forEach(s => s.classList.toggle('on', s === sw)); this.board.color = sw.dataset.c; SFX.tap(); return; }
-      if (e.target.closest('#toolTrash')) { SFX.tone({ f: 500, f2: 180, d: 0.25, type: 'triangle', v: 0.18 }); this.board.clearInk(); $('#drawNext').classList.remove('ready'); }
+      if (sw) { $$('.swatch', pal).forEach(s => s.classList.toggle('on', s === sw)); this.board.color = sw.dataset.c; return; }
+      if (e.target.closest('#toolTrash')) { clearTimeout(this.idleT); if (!this.board.done) this.board.clearInk(); }
       if (e.target.closest('#toolCheck')) this.check(false);
-      if (e.target.closest('#toolHint')) { SFX.tap(); this.board.hint(); speak(nameSeg(this.item())); }
+      if (e.target.closest('#toolHint')) { this.board.hint(); this.prompt(); }
     });
     $('#drawPrev').addEventListener('click', () => this.go(-1));
     $('#drawNext').addEventListener('click', () => this.go(1));
     $('#drawTarget').addEventListener('click', () => this.prompt());
   },
   item() { return this.items[this.idx]; },
+  need() { return clamp(+cfg.learn.reps || 5, 1, 20); },
   start(mode, cat) {
     this.mode = mode; this.cat = cat; this.items = getItems(cat); this.idx = 0;
-    $('#toolCheck').style.display = mode === 'write' ? '' : 'none';
-    $('#toolHint').style.display = mode === 'write' ? '' : 'none';
+    const writing = mode !== 'trace';
+    $('#toolCheck').style.display = writing ? '' : 'none';
+    $('#toolHint').style.display = writing ? '' : 'none';
+    $('#reps').hidden = mode !== 'challenge';
     this.load(true);
   },
-  leave() { clearTimeout(this.idleT); },
-  relang() { const id = this.item() && this.item().id; this.items = getItems(this.cat); const j = this.items.findIndex(x => x.id === id); this.idx = j >= 0 ? j : Math.min(this.idx, this.items.length - 1); this.load(false); },
-  go(d) { SFX.tap(); this.idx = (this.idx + d + this.items.length) % this.items.length; this.load(false); },
-  async load(first) {
+  leave() { clearTimeout(this.idleT); this.tok++; },
+  relang() { // same letter if the new alphabet has it, otherwise reload the board
+    const id = this.item() && this.item().id; this.items = getItems(this.cat);
+    const j = this.items.findIndex(x => x.id === id);
+    if (j >= 0) { this.idx = j; this.renderHead(); if (!this.board.done) this.prompt(); }
+    else { this.idx = Math.min(this.idx, this.items.length - 1); this.load(false); }
+  },
+  go(d) { this.idx = (this.idx + d + this.items.length) % this.items.length; this.load(false); },
+  renderHead() {
     const it = this.item();
-    $('#drawNext').classList.remove('ready');
-    $('#drawTv').innerHTML = it.cat === 'animals' ? `<span class="emoji">${it.emoji}</span>` : `<span class="glyph" style="color:${it.color}">${it.glyph}</span>`;
-    $('#drawText').textContent = it.cat === 'letters' ? `${it.glyph} – ${it.word}` : it.say;
+    $('#drawTv').innerHTML = it.cat === 'animals' ? `<span class="emoji">${it.emoji}</span>` : Glyph.svg(it.glyph, FRAMES[it.frame]);
+    $('#drawText').textContent = isLetter(it) ? it.word : it.say;
+  },
+  renderReps() { $('#reps').innerHTML = Array.from({ length: this.need() }, (_, i) => `<i class="${i < this.reps ? 'on' : ''}"></i>`).join(''); },
+  async load(first) {
+    clearTimeout(this.idleT); this.tok++; this.reps = 0;
+    const it = this.item();
+    this.renderHead(); this.renderReps();
     await this.board.load(it, this.mode);
-    if (!first) this.prompt(); else setTimeout(() => this.prompt(), 900);
+    if (!first) this.prompt(); else setTimeout(() => { if (this.item() === it && App.screen === 'draw') this.prompt(); }, 700);
   },
-  async prompt() {
-    const it = this.item(), t = $('#drawTarget'); t.classList.add('talking');
-    await speak(this.mode === 'trace' ? [nameSeg(it), L().trace] : [L().write, nameSeg(it)]);
-    t.classList.remove('talking');
+  promptText() {
+    const it = this.item(), l = L();
+    return this.mode === 'trace' ? l.trace(it) : this.mode === 'write' ? l.write(it) : l.challenge(it, this.need());
   },
-  traceProgress(p) {
-    const lv = TRACE_LEVELS[cfg.learn.trace] || TRACE_LEVELS.easy, b = this.board;
-    const need = lv.cover * (this.item().cat === 'animals' ? 0.92 : 1);
-    if (p >= need && !b.done) {
-      if (lv.prec && b.precision(b.brush * 1.1) < lv.prec) return;
-      this.success();
-    }
+  prompt() { return speak(this.promptText()); },
+  traceProgress() {
+    const lv = TRACE_LEVELS[cfg.learn.trace] || TRACE_LEVELS.normal, b = this.board;
+    if (b.done) return;
+    const ok = b.isEmoji ? b.progress() >= lv.cover * 0.92 : b.strokeCover() >= lv.cover;
+    if (!ok) return;
+    if (lv.prec && b.precision(b.brush * 1.1) < lv.prec) return;
+    this.success();
   },
   check(auto) {
     clearTimeout(this.idleT);
-    const b = this.board; if (b.done || this.mode !== 'write') return;
-    if (b.inkLength() < Math.min(b.W, b.H) * 0.25) { if (!auto) { SFX.wrong(); b.hint(); speak([L().write, nameSeg(this.item())]); } return; }
-    const glyphs = this.items.map(x => x.glyph);
-    const res = Shape.recognise(b.strokes, this.item().glyph, glyphs, cfg.learn.write);
+    const b = this.board; if (b.done || this.mode === 'trace' || b.ptrs.size) return;
+    const it = this.item();
+    if (b.inkLength() < b.s * 30) { if (!auto) { b.hint(); this.prompt(); } return; }
+    const res = Recog.recognise(b.strokes.map(st => st.map(p => [p.x, p.y])), it.glyph, it.sets, cfg.learn.write, b.s);
     this.lastScore = res;
     if (res.ok) this.success();
-    else if (!auto) { SFX.wrong(); FX.bounce(b.el, 'boing'); b.hint(); speak([rand(L().again)]); }
+    else if (!auto) { b.hint(); speak(L().again); }
   },
   async success() {
-    const it = this.board.win();
-    celebrate(this.board.el, 1.1); addStar(this.board.el);
-    $('#drawNext').classList.add('ready');
-    await sleep(380);
-    speak(praiseSegs(it));
+    const b = this.board, it = this.item(), tok = ++this.tok;
+    b.win();
+    if (this.mode === 'challenge') {
+      this.reps++; this.renderReps();
+      const n = this.need();
+      if (this.reps < n) {
+        speak(cap(NUMBERS[cfg.lang][this.reps] || String(this.reps)) + '.');
+        await sleep(1100);
+        if (tok === this.tok) b.clearInk();
+        return;
+      }
+      await speak(L().done(n));
+    } else await speak(correctSegs(it));
+    await sleep(600);
+    if (tok === this.tok && App.screen === 'draw') this.go(1); // straight on to the next one
   },
 };
 
@@ -1759,7 +1989,7 @@ const Admin = {
       e.preventDefault();
       if ($('#loginUser').value.trim().toLowerCase() === ADMIN_USER && $('#loginPass').value === ADMIN_PASS) {
         $('#loginOverlay').hidden = true; this.unlocked = true; Speech.stop(); this.open();
-      } else { $('#loginErr').textContent = 'Wrong username or password.'; FX.bounce($('#loginForm'), 'shake'); $('#loginPass').value = ''; }
+      } else { $('#loginErr').textContent = 'Wrong username or password.'; $('#loginPass').value = ''; }
     });
     $('#loginCancel').addEventListener('click', () => { $('#loginOverlay').hidden = true; });
   },
@@ -1778,8 +2008,8 @@ const Admin = {
     $('#orSpeed').value = cfg.or.speed; $('#orTimeout').value = cfg.or.timeout; $('#orPcmRate').value = cfg.or.pcmRate;
     $('#orModelCustom').value = cfg.or.model;
     const setSeg = (name, v) => $$(`input[name=${name}]`).forEach(r => r.checked = r.value === String(v));
-    setSeg('trace', cfg.learn.trace); setSeg('write', cfg.learn.write); setSeg('choices', cfg.learn.choices); setSeg('animals', cfg.learn.animals);
-    $('#sfxVol').value = cfg.learn.sfx; $('#optLabels').checked = cfg.learn.labels; $('#optCalm').checked = cfg.learn.calm;
+    setSeg('trace', cfg.learn.trace); setSeg('write', cfg.learn.write); setSeg('reps', cfg.learn.reps); setSeg('choices', cfg.learn.choices); setSeg('animals', cfg.learn.animals);
+    $('#optLabels').checked = cfg.learn.labels;
     this.showVals(); this.renderDeviceRows(); this.renderModelSelect(); this.renderORLangs();
   },
   showVals() { $('#dvRateV').textContent = (+cfg.device.rate).toFixed(2) + '×'; $('#dvPitchV').textContent = (+cfg.device.pitch).toFixed(2); $('#orSpeedV').textContent = (+cfg.or.speed).toFixed(2) + '×'; },
@@ -1804,7 +2034,7 @@ const Admin = {
   renderModelSelect() {
     const sel = $('#orModel'), list = OpenRouter.models.filter(m => m.free || cfg.or.includePaid);
     const cur = cfg.or.model;
-    let html = '<option value="">– choose a model –</option>' + list.map(m => `<option value="${esc(m.id)}" ${m.id === cur ? 'selected' : ''}>${m.free ? '🆓 ' : '💲 '}${esc(m.name || m.id)}</option>`).join('');
+    let html = '<option value="">– choose a model –</option>' + list.map(m => `<option value="${esc(m.id)}" ${m.id === cur ? 'selected' : ''}>${m.free ? '(free) ' : '(paid) '}${esc(m.name || m.id)}</option>`).join('');
     if (cur && !list.some(m => m.id === cur)) html += `<option value="${esc(cur)}" selected>${esc(cur)}</option>`;
     sel.innerHTML = html;
     const p = OpenRouter.params(), info = $('#orModelInfo');
@@ -1832,7 +2062,7 @@ const Admin = {
     }).join('');
   },
   async loadModels() {
-    const btn = $('#orLoad'); btn.disabled = true; btn.textContent = '⏳ Loading…';
+    const btn = $('#orLoad'); btn.disabled = true; btn.textContent = 'Loading…';
     try {
       const [sm, pm] = await Promise.allSettled([
         fetch(`${OR_BASE}/audio/speech/models`).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))),
@@ -1857,7 +2087,7 @@ const Admin = {
       saveCfg();
       toast(`${list.filter(m => m.free).length} free voice models found (${list.length} in total).`);
     } catch (e) { toast('Could not load models: ' + e.message); OpenRouter.status('Loading models failed: ' + e.message, 'bad'); }
-    btn.disabled = false; btn.textContent = '🔎 Find free voice models';
+    btn.disabled = false; btn.textContent = 'Find free voice models';
     this.fill();
   },
   chooseModel(id) {
@@ -1873,9 +2103,9 @@ const Admin = {
     OpenRouter.status(`Testing ${LANGS[lang].name}…`);
     try {
       const t0 = performance.now(), buf = await OpenRouter.getClip(sample, lang);
-      OpenRouter.status(`✅ ${LANGS[lang].name} works (${Math.round(performance.now() - t0)} ms, ${buf.duration.toFixed(1)} s of audio).`, 'good');
+      OpenRouter.status(`${LANGS[lang].name} works (${Math.round(performance.now() - t0)} ms, ${buf.duration.toFixed(1)} s of audio).`, 'good');
       Speech.stop(); Speech.playBuffer(buf, Speech.token);
-    } catch (e) { OpenRouter.cooldownUntil = 0; OpenRouter.status(`❌ ${LANGS[lang].name}: ${e.message}`, 'bad'); }
+    } catch (e) { OpenRouter.cooldownUntil = 0; OpenRouter.status(`${LANGS[lang].name}: ${e.message}`, 'bad'); }
   },
   async refreshCount() { const c = $('#orCount'); if (c) c.textContent = await IDB.count(); },
   allSegments(lang, scope) {
@@ -1883,9 +2113,16 @@ const Admin = {
     const add = segs => (Array.isArray(segs) ? segs : [segs]).forEach(s => set.add(segText(s)));
     const prev = cfg.lang; cfg.lang = lang;
     try {
-      add([l.hello, l.trace, l.write, l.trophy, l.name, ...l.praise, ...l.again, ...Object.values(l.modes), ...Object.values(l.cats)]);
-      const cats = scope === 'all' ? ['letters', 'numbers', 'colours', 'animals'] : ['letters', 'numbers', 'colours'];
-      for (const c of cats) for (const it of getItems(c, lang)) { add(exploreSegs(it)); add(quizSeg(it)); }
+      const n = clamp(+cfg.learn.reps || 5, 1, 20);
+      add([l.hello, l.name, l.correct, l.again, l.done(n), l.quiz.pairs(), ...Object.values(l.modes), ...Object.values(l.cats)]);
+      for (let k = 1; k < n; k++) add(cap(NUMBERS[lang][k]) + '.');
+      const cats = ['upper', 'lower', 'pairs', 'numbers', 'colours'].concat(scope === 'all' ? ['animals'] : []);
+      for (const c of cats) for (const it of getItems(c, lang)) {
+        add(exploreSegs(it)); add(correctSegs(it));
+        if (c !== 'pairs') add(quizSeg(it));
+        if (c !== 'colours') add(l.trace(it));
+        if (c !== 'colours' && c !== 'animals') { add(l.write(it)); add(l.challenge(it, n)); }
+      }
     } finally { cfg.lang = prev; }
     return [...set];
   },
@@ -1942,54 +2179,45 @@ const Admin = {
     $('#orPre').addEventListener('click', () => this.precache());
     $('#orPreStop').addEventListener('click', () => { this.preAbort = true; });
     const seg = (name, fn) => $$(`input[name=${name}]`).forEach(r => r.addEventListener('change', () => { fn(r.value); S(); }));
-    seg('trace', v => cfg.learn.trace = v); seg('write', v => cfg.learn.write = v); seg('choices', v => cfg.learn.choices = +v); seg('animals', v => cfg.learn.animals = v);
-    $('#sfxVol').addEventListener('input', e => { cfg.learn.sfx = +e.target.value; SFX.setVolume(cfg.learn.sfx); S(); });
-    $('#sfxVol').addEventListener('change', () => SFX.success());
+    seg('trace', v => cfg.learn.trace = v); seg('write', v => cfg.learn.write = v); seg('reps', v => cfg.learn.reps = +v); seg('choices', v => cfg.learn.choices = +v); seg('animals', v => cfg.learn.animals = v);
     $('#optLabels').addEventListener('change', e => { cfg.learn.labels = e.target.checked; applyLook(); S(); });
-    $('#optCalm').addEventListener('change', e => { cfg.learn.calm = e.target.checked; applyLook(); S(); });
-    $('#resetStars').addEventListener('click', e => confirmTap(e.currentTarget, () => { cfg.stars = 0; S(); $('#starCount').textContent = 0; toast('Stars reset.'); }));
   },
 };
 function confirmTap(btn, action) { // first tap arms the button, second tap within 3 s runs it
   if (btn.dataset.armed) { clearTimeout(btn._t); btn.textContent = btn.dataset.label; delete btn.dataset.armed; return action(); }
-  btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = '⚠️ Tap again to confirm';
+  btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = 'Tap again to confirm';
   btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; delete btn.dataset.armed; }, 3000);
 }
-function applyLook() { document.body.classList.toggle('nolabels', !cfg.learn.labels); document.body.classList.toggle('calm', !!cfg.learn.calm); }
+function applyLook() { document.body.classList.toggle('nolabels', !cfg.learn.labels); }
 
 /* =============================== START ============================== */
 function init() {
-  applyLook(); App.setLang(cfg.lang); $('#starCount').textContent = cfg.stars;
+  applyLook(); App.setLang(cfg.lang);
   Draw.init(); Admin.initGate(); Admin.bind();
   Shape.ensureFonts();
-  $('#btnStart').addEventListener('click', () => {
-    SFX.unlock(); SFX.success();
-    speak(L().hello);
-    FX.burst(innerWidth / 2, innerHeight * 0.65, 120);
-    App.renderHome(); App.show('home');
-  });
-  $('#btnHome').addEventListener('click', () => { SFX.tap(); App.home(); });
-  $('#btnBack').addEventListener('click', () => { SFX.tap(); App.back(); });
+  $('#btnStart').addEventListener('click', () => { AudioOut.unlock(); speak(L().hello); App.home(); });
+  $('#btnHome').addEventListener('click', () => App.home());
+  $('#btnBack').addEventListener('click', () => App.back());
   $('#flags').addEventListener('click', e => {
     const f = e.target.closest('.flag'); if (!f) return;
-    SFX.unlock(); SFX.tap(); FX.bounce(f, 'boing');
+    AudioOut.unlock();
     App.setLang(f.dataset.lang);
-    const { x, y } = FX.center(f); FX.sparkle(x, y);
     if (App.screen === 'quiz' || App.screen === 'draw') App.refresh();
     else { speak(L().name); App.refresh(); }
     if (App.screen === 'admin') Admin.fill();
   });
-  $('#modeTiles').addEventListener('click', e => { const t = e.target.closest('[data-mode]'); if (t) { SFX.tap(); FX.bounce(t); setTimeout(() => App.openMode(t.dataset.mode), 120); } });
-  $('#catTiles').addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) { SFX.tap(); FX.bounce(t); setTimeout(() => App.openCat(t.dataset.cat), 120); } });
+  $('#modeTiles').addEventListener('click', e => { const t = e.target.closest('[data-mode]'); if (t) App.openMode(t.dataset.mode); });
+  $('#catTiles').addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) App.openCat(t.dataset.cat); });
   $('#exploreGrid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) Explore.tap(c); });
   $('#quizChoices').addEventListener('click', e => { const c = e.target.closest('.choice'); if (c) Quiz.pick(c); });
   $('#quizPrompt').addEventListener('click', () => Quiz.ask());
+  addEventListener('resize', () => { if (App.screen === 'quiz') Quiz.layout(); });
   // no pinch-zoom / double-tap zoom surprises for little fingers
   document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('dblclick', e => { if (!e.target.closest('input,textarea,select')) e.preventDefault(); }, { passive: false });
   // a long-press "copy/save image" menu would interrupt play
   document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea,select,.admin')) e.preventDefault(); });
-  window.TinyTalk = { cfg, Shape, Speech, OpenRouter, Draw, Quiz, App, getItems }; // handy for grown-ups debugging
+  window.TinyTalk = { cfg, Glyph, Recog, Shape, Speech, OpenRouter, Draw, Quiz, App, getItems }; // handy for grown-ups debugging
 }
 init();
 </script>
