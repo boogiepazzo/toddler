@@ -8,6 +8,9 @@ The child gets plain spoken feedback (“Correct.” / “Not quite. Try again.�
 
 Everything lives in [`index.html`](index.html). There is no build step, server or install.
 
+**Open it online:** <https://boogiepazzo.github.io/toddler/> (GitHub Pages; on an iPad, AirDrop this link and then
+use Share → Add to Home Screen).
+
 ## How to run
 
 * **Mac, Windows, Chromebook, Android:** double-click `index.html` (Safari, Chrome, Edge or Firefox).
